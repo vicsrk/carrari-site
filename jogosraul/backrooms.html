@@ -813,13 +813,13 @@ function randomScare(){ // sudden entity in front of the player
 const STA={v:1,tired:false};const JMP={y:0,v:0};
 function doJump(){if(state!=='play'||HIDE.on||JMP.y>.001||STA.tired)return;JMP.v=UPG.jump;JMP.y=.001;STA.v=Math.max(0,STA.v-.06);thump(130,.12,.1)}
 const FL={cd:0};const AIR={v:1,cool:0};const HIDE={on:false,f:null,save:null,mode:'locker'};const NOHIDE={smiler:1,moth:1,guide:1};let furn=[];
-function mkFurn(kind){const g=new THREE.Group();
-  if(kind==='locker'){const m=mat(0x4d5b56,{roughness:.5,metalness:.4});const b=new THREE.Mesh(new THREE.BoxGeometry(.9,2.1,.7),m);b.position.y=1.05;g.add(b);
-    const dk=mat(0x0b0f0e);for(let q=0;q<4;q++){const v=new THREE.Mesh(new THREE.BoxGeometry(.5,.03,.02),dk);v.position.set(0,1.75-q*.07,.355);g.add(v)}
-    const hd=new THREE.Mesh(new THREE.BoxGeometry(.04,.2,.04),mat(0xaaaaaa,{metalness:.8}));hd.position.set(.3,1.1,.37);g.add(hd);
+function mkFurn(kind){const g=new THREE.Group();const ds=DSTYLE[L.id]||DSTYLE['0'],wdn=ds.k==='wood',hc=wdn?0xc9a94a:0xaaaaaa;
+  if(kind==='locker'){const m=mat(ds.p,{roughness:wdn?.85:ds.r,metalness:wdn?0:(ds.m||.3)});const b=new THREE.Mesh(new THREE.BoxGeometry(.9,2.1,.7),m);b.position.y=1.05;g.add(b);
+    const dk=mat(ds.f);for(let q=0;q<(wdn?0:4);q++){const v=new THREE.Mesh(new THREE.BoxGeometry(.5,.03,.02),dk);v.position.set(0,1.75-q*.07,.355);g.add(v)}
+    const hd=new THREE.Mesh(new THREE.BoxGeometry(.04,.2,.04),mat(hc,{metalness:.8}));hd.position.set(.3,1.1,.37);g.add(hd);
     const ln=new THREE.Mesh(new THREE.BoxGeometry(.02,1.9,.01),dk);ln.position.set(0,1.05,.355);g.add(ln)}
-  else{const b=new THREE.Mesh(new THREE.BoxGeometry(1.1,.95,.55),mat(0x5b3b21));b.position.y=.475;g.add(b);
-    for(let q=0;q<3;q++){const d=new THREE.Mesh(new THREE.BoxGeometry(1.0,.26,.03),mat(0x7a5232));d.position.set(0,.2+q*.3,.28);g.add(d);const kb=sph(.03,mat(0xc9a94a,{metalness:.8}));kb.position.set(0,.2+q*.3,.31);g.add(kb)}}
+  else{const b=new THREE.Mesh(new THREE.BoxGeometry(1.1,.95,.55),mat(ds.i,{roughness:ds.r,metalness:ds.m||0}));b.position.y=.475;g.add(b);
+    for(let q=0;q<3;q++){const d=new THREE.Mesh(new THREE.BoxGeometry(1.0,.26,.03),mat(ds.p,{roughness:ds.r,metalness:ds.m||0}));d.position.set(0,.2+q*.3,.28);g.add(d);const kb=sph(.03,mat(hc,{metalness:.8}));kb.position.set(0,.2+q*.3,.31);g.add(kb)}}
   return g}
 function los(x0,z0,x1,z1){const n=Math.ceil(Math.hypot(x1-x0,z1-z0)/.6);for(let k=1;k<n;k++){const t=k/n;if(solid(Math.floor((x0+(x1-x0)*t)/T),Math.floor((z0+(z1-z0)*t)/T)))return false}return true}
 function doFlash(){
@@ -1147,7 +1147,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 77 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 78 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
