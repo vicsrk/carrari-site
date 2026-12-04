@@ -962,13 +962,18 @@ const VM=new THREE.Group();
  const fw=new THREE.Mesh(new THREE.BoxGeometry(.05,.03,.01),VMat.wh);fw.position.set(.065,.04,-.044);cb.add(fw);
  const led=sph(.008,VMat.led);led.position.set(-.075,.045,-.044);cb.add(led);
  const fl=glow(0xffffff,1);fl.position.set(.065,.04,-.07);fl.scale.setScalar(.001);cb.add(fl);
- VM.add(cb);VM.userData={fl,rc:0,fT:0};
+ VM.add(cb);VM.userData={fl,rc:0,fT:0,cb};
  let o=1;VM.traverse(m=>{if(m.material){m.material.depthTest=false;m.renderOrder=900+o++}});}
 cam.add(VM);
 function applySkin(){const s=SKINS[OPT.skin|0]||SKINS[0];VMat.sl.color.set(s.j);VMat.gl.color.set(s.g);VMat.ac.color.set(s.a)}
 function updVM(dt,mv){const u=VM.userData;VM.visible=!HIDE.on;const m=mv?1:0;u.rc=Math.max(0,u.rc-dt*6);u.fT=Math.max(0,u.fT-dt);
  VM.position.set(Math.cos(P.bob*.5)*.012*m,Math.sin(P.bob)*.014*m-JMP.y*.03,u.rc*.08);
- u.fl.scale.setScalar(u.fT>0?.5*(u.fT/.18)+.05:.001);VMat.led.color.set(FL.cd>0?0xff3030:0x30ff60)}
+ u.fl.scale.setScalar(u.fT>0?.5*(u.fT/.18)+.05:.001);VMat.led.color.set(FL.cd>0?0xff3030:0x30ff60);
+ {const A=updVM.A||(updVM.A={s:BAT.on?1:0});const tg=BAT.on?1:0;A.s+=Math.sign(tg-A.s)*Math.min(Math.abs(tg-A.s),dt*2.2);
+  const s=A.s,ec=x=>x*x*(3-2*x),dn=ec(Math.min(1,s*2)),up=ec(Math.max(0,s*2-1));
+  u.cb.position.y=-.29-.55*dn;u.cb.rotation.x=.9*dn;u.cb.visible=dn<.98;
+  FLM.visible=s>.5;FLM.position.set(.3,-.3-(1-up)*.6,-.5+(1-up)*.12);FLM.rotation.set(.02+(1-up)*.8,.02,(1-up)*.3);
+  if(s>0&&s<1)VM.position.y-=Math.sin(s*Math.PI)*.05}}
 function renderSkins(){const g=$('skg');g.innerHTML='';SKINS.forEach((s,i)=>{const d=document.createElement('div');d.className='sk'+(i===(OPT.skin|0)?' on':'');d.style.setProperty('--c',s.a);const c=document.createElement('canvas');c.width=90;c.height=120;drawSkin(c,s);d.appendChild(c);const t=document.createElement('div');t.textContent=s.n;t.style.cssText='text-align:center;margin-top:4px';d.appendChild(t);d.onclick=()=>{OPT.skin=i;saveOpt();applySkin();renderSkins()};g.appendChild(d)})}
 $('ss').onclick=()=>{renderSkins();$('skn').style.display='flex'};$('skb').onclick=()=>{$('skn').style.display='none'};
 const CODES={'0':'LBY-4821','1':'HAB-7305','2':'PIP-1962','3':'ELE-5547','4':'OFC-3318','37':'POL-9026','!':'RUN-6674','9':'SUB-2149','94':'MOT-8853','188':'JAN-4407','118':'CMP-7791','7':'MAR-3076','6':'LUZ-0606','43':'AQU-4343','66':'EXH-6666','91':'FLD-9191','58':'WTR-5858'};
@@ -1042,7 +1047,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 60 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 61 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
@@ -1080,7 +1085,7 @@ const FLM=new THREE.Group();
  const halo=glow(0xfff0c0,.2);halo.position.z=-.22;FLM.add(halo);FLM.halo=halo;
  let o=1;FLM.traverse(m=>{if(m.material){m.material.depthTest=false;m.renderOrder=950+o++}});
  VM.add(FLM);}
-function toggleFL(){if(state!=='play')return;BAT.on=!BAT.on;burst(.08,3000,.04,'bandpass',3);toast(BAT.on?(BAT.v>0?'Lanterna ligada':'Sem bateria!'):'Lanterna desligada',900)}
+function toggleFL(){if(state!=='play')return;BAT.on=!BAT.on;burst(.08,3000,.04,'bandpass',3);setTimeout(()=>burst(.05,1200,.05,'bandpass',3),240);toast(BAT.on?(BAT.v>0?'Lanterna ligada':'Sem bateria!'):'Lanterna desligada',900)}
 bindTap('kL',toggleFL);addEventListener('keydown',e=>{if(e.code==='KeyL'&&!e.repeat)toggleFL()});
 // ===== PUZZLE DO SILENCIO (embaixo do carro) =====
 const UQ={on:false,m:0,dir:1,c:.5,w:.24,noise:.2,loud:0,streak:0,ui:null};
