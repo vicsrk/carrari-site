@@ -244,8 +244,24 @@ function placeDoors(n){DOORS=[];DS=new Set();RECTS=[];if(!n)return;
     if(ok!==tot-1){grid[c.j][c.k]=0;continue}
     const [a,b]=c.nb[ri(0,c.nb.length-1)],cx=(c.k+.5)*T,cz=(c.j+.5)*T;
     DOORS.push({i:c.k,j:c.j,dx:a,dz:b,cx,cz,fx:cx+a*T/2,fz:cz+b*T/2,open:false,ang:0,t:0,piv:null});DS.add(c.k+','+c.j)}}
+const DSTYLE={'0':{p:0x8a7a4a,i:0x6e6038,f:0x5a4c20,r:.8,k:'wood'},'1':{p:0x7a7d80,i:0x55585a,f:0x3a3a3a,r:.5,m:.6,k:'steel'},'2':{p:0x6b3a22,i:0x4a2814,f:0x2a2a28,r:.6,m:.5,k:'hatch'},'3':{p:0x555a62,i:0x3a3f46,f:0x222226,r:.5,m:.6,k:'elec'},'4':{p:0x6a5038,i:0x54402c,f:0x3a3d44,r:.7,k:'office'},'37':{p:0xe8f2f0,i:0xbfd8d6,f:0x9fd3d0,r:.3,k:'pool'},'9':{p:0xf0efe8,i:0xd7d5cc,f:0x6a5a4a,r:.6,k:'house'},'94':{p:0xe7a59b,i:0xa8c8a0,f:0xd9c9a0,r:1,k:'clay'},'188':{p:0x3a2a1c,i:0x2a1c12,f:0x555555,r:.9,k:'old'},'118':{p:0x5a3d22,i:0x3d2814,f:0x3a2a18,r:1,k:'planks'}};
+function doorDeco(piv,ds){
+ const add=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);piv.add(o);return o};const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+ const brass=mat(0xc9a94a,{metalness:.8,roughness:.4}),steel=mat(0x9aa0a6,{metalness:.8,roughness:.35}),dd=mat(ds.i,{roughness:.9,metalness:ds.m||0});const k=ds.k;const both=fn=>{fn(1);fn(-1)};
+ if(k==='wood'||k==='old'||k==='office'||k==='house'||k==='clay'){for(const yy of [.65,1.65])if(!(k==='office'&&yy===1.65))add(B(1.15,.8,.1),dd,-.775,yy,0)}
+ if(k==='wood'||k==='house'){both(s=>add(new THREE.SphereGeometry(.04,10,8),brass,-1.35,1.1,.08*s))}
+ if(k==='house'){add(B(.4,.06,.02),mat(0x222222),-.775,1.0,.055);add(B(.18,.12,.02),brass,-.775,1.9,.055)}
+ if(k==='old'){const ir=mat(0x1a1a1a,{metalness:.7});both(s=>{const t=add(new THREE.TorusGeometry(.09,.015,6,14),ir,-1.3,1.1,.07*s);for(let a=0;a<6;a++)add(new THREE.SphereGeometry(.025,6,5),ir,-.775+(a%3-1)*.4,.2+(a>2?1.8:0),.06*s)})}
+ if(k==='office'){const gl=new THREE.MeshStandardMaterial({color:0x9fc8d8,transparent:true,opacity:.45,roughness:.1,emissive:0x182830});add(B(.9,.7,.04),gl,-.775,1.6,0);add(B(.2,.07,.02),steel,-.775,1.1,.055);both(s=>add(B(.14,.025,.03),steel,-1.38,.95,.08*s))}
+ if(k==='steel'||k==='elec'){const yy=k==='elec'?1.75:.5,yel=mat(k==='elec'?0xffd020:0xd8b81c,{roughness:.7}),blk=mat(0x111111);add(B(1.5,.22,.1),yel,-.775,yy,0);for(let a=0;a<5;a++){const s2=add(B(.12,.24,.11),blk,-1.4+a*.3,yy,0);s2.rotation.z=.6}
+  both(s=>{const bar=cyl(.03,.03,1.0,steel);bar.rotation.z=Math.PI/2;bar.position.set(-.85,1.1,.1*s);piv.add(bar)})}
+ if(k==='hatch'){const rd=mat(0xb02a22,{metalness:.5}),rm=mat(0x3a2a20,{metalness:.7,roughness:.5});both(s=>{add(new THREE.TorusGeometry(.26,.04,6,16),rd,-.775,1.15,.09*s);add(B(.52,.05,.04),rd,-.775,1.15,.09*s);add(B(.05,.52,.04),rd,-.775,1.15,.09*s)});for(let a=0;a<10;a++)for(const y of[.15,2.15])add(new THREE.SphereGeometry(.03,6,5),rm,-1.45+a*.15,y,.06)}
+ if(k==='pool'){const gl=new THREE.MeshStandardMaterial({color:0x5fc8c8,transparent:true,opacity:.55,roughness:.1,emissive:0x0a3a3a});both(s=>{add(new THREE.TorusGeometry(.22,.035,6,16),steel,-.775,1.6,.06*s);const c=add(new THREE.CircleGeometry(.2,16),gl,-.775,1.6,.05*s);if(s<0)c.rotation.y=Math.PI;const bar=cyl(.025,.025,.5,steel);bar.position.set(-1.35,1.1,.1*s);piv.add(bar)})}
+ if(k==='clay'){const kn=mat(0xe8d38a,{roughness:1});both(s=>add(new THREE.SphereGeometry(.1,10,8),kn,-1.35,1.1,.1*s))}
+ if(k==='planks'){const gr=mat(0x241508);for(let a=-4;a<=4;a++)add(B(.02,2.3,.11),gr,-.775+a*.17,1.15,0);const rp=mat(0x9a8a60);both(s=>{add(new THREE.SphereGeometry(.05,8,6),rp,-1.35,1.1,.1*s);add(B(.02,.3,.02),rp,-1.35,1.25,.1*s)})}
+}
 function buildDoors(){
-  const h=Math.min(L.wallH,3.2),wm=new THREE.MeshStandardMaterial({map:tex(L.wall,1,1),roughness:.9}),dm=mat(0x5a4028,{roughness:.8}),dd=mat(0x3d2b1a,{roughness:.9}),fm=mat(0x4a3b2c,{roughness:1});
+  const h=Math.min(L.wallH,3.2),wm=new THREE.MeshStandardMaterial({map:tex(L.wall,1,1),roughness:.9}),ds=DSTYLE[L.id]||DSTYLE['0'],dm=mat(ds.p,{roughness:ds.r,metalness:ds.m||0}),fm=mat(ds.f,{roughness:1});
   const foods=['Pão francês','Maçã','Barra de cereal','Lata de feijão','Biscoito','Garrafa de água'];
   for(const d of DOORS){
     const g=new THREE.Group();g.position.set(d.cx,0,d.cz);g.rotation.y=Math.atan2(d.dx,d.dz);
@@ -255,8 +271,7 @@ function buildDoors(){
     const fl=new THREE.Mesh(new THREE.PlaneGeometry(T-.6,T-.6),fm);fl.rotation.x=-Math.PI/2;fl.position.set(0,.03,0);g.add(fl);
     const lp=new THREE.Mesh(new THREE.PlaneGeometry(.5,.5),new THREE.MeshBasicMaterial({color:0xffe9b0}));lp.rotation.x=Math.PI/2;lp.position.set(0,h-.31,0);g.add(lp);
     const piv=new THREE.Group();piv.position.set(.8,0,T/2-.15);const pn=new THREE.Mesh(new THREE.BoxGeometry(1.55,2.3,.09),dm);pn.position.set(-.775,1.15,0);piv.add(pn);
-    for(const yy of [.65,1.65]){const ins=new THREE.Mesh(new THREE.BoxGeometry(1.15,.8,.1),dd);ins.position.set(-.775,yy,0);piv.add(ins)}
-    const kn=sph(.04,mat(0xc9a94a,{metalness:.8}));kn.position.set(-1.35,1.1,.08);piv.add(kn);g.add(piv);d.piv=piv;
+    doorDeco(piv,ds);g.add(piv);d.piv=piv;
     const fu=mkFurn('drawer');fu.position.set(0,0,-T/2+.6);g.add(fu);const food=Math.random()<.8?foods[ri(0,foods.length-1)]:null;if(food){const gl=glow(0xffc070,1.1);gl.position.set(0,1.15,.3);fu.add(gl)}
     S.add(g);furn.push({kind:'drawer',g:fu,x:d.cx-d.dx*(T/2-.6),z:d.cz-d.dz*(T/2-.6),fx:d.dx,fz:d.dz,used:false,food});
     const R=(a0,a1,b0,b1)=>{const c=[[a0,b0],[a1,b0],[a0,b1],[a1,b1]].map(([a,b])=>[d.cx+a*d.dz+b*d.dx,d.cz-a*d.dx+b*d.dz]);RECTS.push({x0:Math.min(...c.map(p=>p[0])),x1:Math.max(...c.map(p=>p[0])),z0:Math.min(...c.map(p=>p[1])),z1:Math.max(...c.map(p=>p[1]))})};
@@ -957,7 +972,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 50 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 51 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
