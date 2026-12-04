@@ -347,7 +347,19 @@ function build(type){
   if(type==='smiler'){g=humanoid({h:1.85,col:0x0b0b0e,hr:.105,grin:1,arm:1.35});g.userData.sp=2.7;g.userData.sight=10}
   else if(type==='stealer'){g=humanoid({h:2.5,col:0xd9c682,hr:.075,hy:1.5,hu:.06,arm:1.3,eyes:1});g.userData.sp=2.3;g.userData.sight=9;g.userData.head.scale.set(.8,1.7,.8)}
   else if(type==='faceling'){g=humanoid({h:1.8,col:0xcdb7a6,hr:.11,hy:1.2,arm:1});g.userData.sp=1.5;g.userData.sight=6}
-  else if(type==='hound'||type==='deer'){
+  else if(type==='hound'){
+    g=new THREE.Group();const sk=mat(0x8d8f8a,{roughness:.9}),hr=mat(0x0a0a0a,{roughness:1});
+    const torso=sph(.3,sk,.9,.75,1.7);torso.position.y=.85;torso.rotation.x=-.28;g.add(torso);const legs=[];
+    for(const [x,z,ln,y] of [[-.22,.5,.85,.98],[.22,.5,.85,.98],[-.17,-.5,.7,.72],[.17,-.5,.7,.72]]){const l=limb(ln,.065,.04,sk,x,y,z);g.add(l);legs.push(l);const hd=sph(.06,sk,1,.6,1.4);hd.position.set(0,-ln,.04);l.add(hd)}
+    const head=new THREE.Group();head.position.set(0,.9,1.0);g.add(head);head.add(sph(.17,sk,1,1.05,1.15));
+    for(let q=0;q<9;q++){const c=new THREE.Mesh(new THREE.ConeGeometry(.045,.5,4),hr);const a=q/9*Math.PI;c.position.set(Math.cos(a)*.14,.12+Math.sin(a)*.08,-.1);c.rotation.x=-1.9;c.rotation.z=-Math.cos(a)*.6;head.add(c)}
+    for(let q=0;q<7;q++){const c=new THREE.Mesh(new THREE.ConeGeometry(.035,.28,4),hr);c.position.set((q%2-.5)*.1,1.08,.5-q*.2);c.rotation.x=-.3;g.add(c)}
+    const mo=new THREE.Mesh(new THREE.BoxGeometry(.2,.09,.08),new THREE.MeshBasicMaterial({color:0x120000}));mo.position.set(0,-.07,.17);head.add(mo);
+    const tm=new THREE.MeshBasicMaterial({color:0xf2efe0});for(let k=-4;k<=4;k++)for(const s of [-1,1]){const t=new THREE.Mesh(new THREE.ConeGeometry(.012,.05,4),tm);t.position.set(k*.022,-.07+s*.04,.215);t.rotation.x=s>0?Math.PI:0;head.add(t)}
+    const em=new THREE.MeshBasicMaterial({color:0xff2a1a});for(const sx of [-1,1]){const e=sph(.025,em);e.position.set(sx*.07,.05,.16);head.add(e)}const gl=glow(0xff3020,.5);gl.position.set(0,.05,.18);head.add(gl);
+    g.scale.setScalar(1.25);g.userData={legs,four:1,sp:3.3,sight:12};
+  }
+  else if(type==='deer'){
     const deer=type==='deer';const m=mat(deer?0x6b4a2e:0x101010,{roughness:.8});g=new THREE.Group();
     const body=sph(.3,m,1,.8,1.9);body.position.y=.65;const head=sph(.14,m,1,1,1.3);head.position.set(0,.95,.62);const snout=cyl(.04,.07,.34,m);snout.rotation.x=Math.PI/2;snout.position.set(0,.88,.88);
     g.add(body,head,snout);const legs=[];for(const [x,z] of [[-.14,.35],[.14,.35],[-.14,-.4],[.14,-.4]]){const l=limb(.62,.04,.028,m,x,.62,z);g.add(l);legs.push(l)}
@@ -584,9 +596,11 @@ function drawFace(type,cv0){
     if(type==='stealer'){g.fillStyle='#000';for(const s of [-1,1]){g.beginPath();g.ellipse(cx+s*38,cy-40,17,24,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(cx+s*38,cy-38,4,0,7);g.fill();g.fillStyle='#000'}g.beginPath();g.ellipse(cx,cy+75,28,48,0,0,7);g.fill()}
     else{g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.ellipse(cx,cy+70,12,22,0,0,7);g.fill();g.beginPath();g.ellipse(cx-38,cy-30,10,5,0,0,7);g.ellipse(cx+38,cy-30,10,5,0,0,7);g.fill()}
   }else if(type==='hound'){
-    g.fillStyle='#0c0c0c';g.beginPath();g.ellipse(cx,cy+10,150,130,0,0,7);g.fill();g.beginPath();g.moveTo(cx-120,cy-80);g.lineTo(cx-90,cy-200);g.lineTo(cx-50,cy-100);g.moveTo(cx+120,cy-80);g.lineTo(cx+90,cy-200);g.lineTo(cx+50,cy-100);g.fill();
-    g.fillStyle='#e8f4ff';g.shadowColor='#bfe0ff';g.shadowBlur=24;for(const s of [-1,1]){g.beginPath();g.ellipse(cx+s*60,cy-30,14,10,0,0,7);g.fill()}g.shadowBlur=0;
-    g.fillStyle='#000';g.fillRect(cx-60,cy+30,120,70);g.fillStyle='#fff';for(let x=-56;x<56;x+=16){g.beginPath();g.moveTo(cx+x,cy+30);g.lineTo(cx+x+8,cy+62);g.lineTo(cx+x+16,cy+30);g.fill();g.beginPath();g.moveTo(cx+x,cy+100);g.lineTo(cx+x+8,cy+68);g.lineTo(cx+x+16,cy+100);g.fill()}
+    g.fillStyle='#8d8f8a';g.beginPath();g.ellipse(cx,cy+20,125,150,0,0,7);g.fill();
+    g.fillStyle='#0a0a0a';g.beginPath();g.moveTo(cx-140,cy+60);for(let i=0;i<14;i++){const a=Math.PI+i/13*Math.PI;g.lineTo(cx+Math.cos(a)*150+(i%2?-12:10),cy-40+Math.sin(a)*150-(i%2?30:0))}g.lineTo(cx+140,cy+60);g.lineTo(cx+95,cy-50);g.lineTo(cx-95,cy-50);g.fill();
+    g.strokeStyle='#0a0a0a';g.lineWidth=6;for(let i=0;i<9;i++){const x=cx-130+i*32;g.beginPath();g.moveTo(x,cy-70);g.lineTo(x+rnd(-14,14),cy+rnd(40,150));g.stroke()}
+    g.fillStyle='#ff2a1a';g.shadowColor='#ff3020';g.shadowBlur=26;for(const s of [-1,1]){g.beginPath();g.ellipse(cx+s*55,cy-10,13,9,0,0,7);g.fill()}g.shadowBlur=0;
+    g.fillStyle='#120000';g.beginPath();g.ellipse(cx,cy+95,95,62,0,0,7);g.fill();g.fillStyle='#f2efe0';for(let x=-80;x<=80;x+=14){g.beginPath();g.moveTo(cx+x-7,cy+55+Math.abs(x)*.12);g.lineTo(cx+x,cy+88);g.lineTo(cx+x+7,cy+55+Math.abs(x)*.12);g.fill();g.beginPath();g.moveTo(cx+x-7,cy+140-Math.abs(x)*.12);g.lineTo(cx+x,cy+104);g.lineTo(cx+x+7,cy+140-Math.abs(x)*.12);g.fill()}
   }else if(type==='window'){
     g.fillStyle='#2a1a0e';g.fillRect(70,10,340,340);g.fillStyle='#ffc060';g.fillRect(90,30,300,300);
     g.fillStyle='#050505';g.beginPath();g.ellipse(cx,cy+20,75,105,0,0,7);g.fill();g.beginPath();g.ellipse(cx,cy-65,50,58,0,0,7);g.fill();
@@ -828,7 +842,7 @@ const BES=[
 {t:'deer',n:'Cervo',r:0,sp:'Média',dg:0,d:'Animal calmo que aparece nas sombras da floresta. Inofensivo, mas denuncia que algo está por perto.'},
 {t:'smiler',n:'Smiler',r:0,sp:'Média',dg:3,d:'Corpo escuro e um sorriso enorme que brilha no escuro. Aparece de repente e persegue de longe.'},
 {t:'stealer',n:'Skin-Stealer',r:1,sp:'Média',dg:4,d:'Humanoide alto e amarelado, olhos fundos e brancos. Anda curvado pelos corredores.'},
-{t:'hound',n:'Hound',r:1,sp:'Rápida',dg:4,d:'Quadrúpede preto de olhos brilhantes. Corre mais que a média e fareja de longe.'},
+{t:'hound',n:'Hound',r:1,sp:'Rápida',dg:4,d:'Humanoide cinzento e magro, sem roupa, que anda de quatro como um cão. Cabelo preto desgrenhado, olhos vermelhos e uma boca enorme cheia de dentes.'},
 {t:'moth',n:'Deathmoth',r:1,sp:'Voadora',dg:3,d:'Mariposa grande atraída pela luz. Voa em volta dos postes e ataca quem chega perto.'},
 {t:'anim',n:'Animation',r:2,sp:'Média',dg:3,d:'Criatura de desenho animado que se move aos soluos, como stop-motion. Parece inofensiva até chegar perto.'},
 {t:'watcher',n:'Neighborhood Watch',r:2,sp:'Lenta',dg:4,d:'Olho gigante em três pernas finas que vigia as ruas do subúrbio e vira para seguir você.'},
@@ -974,7 +988,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 52 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 53 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
