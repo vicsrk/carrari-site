@@ -423,6 +423,19 @@ function loadLevel(i){
       else if(t===3){S.add(mkCar(x,z,pal[ri(0,5)]));CARS.push({x,z})}}
     for(let k=2;k<GW;k+=4){const bm=new THREE.Mesh(new THREE.BoxGeometry(.5,.45,H),cc);bm.position.set(k*T,L.wallH-.22,H/2);S.add(bm)}
     const pm=mat(0x888880,{metalness:.6,roughness:.5});for(let j=2;j<GH;j+=6){const pp=cyl(.12,.12,W,pm);pp.rotation.z=Math.PI/2;pp.position.set(W/2,L.wallH-.35,j*T);S.add(pp)}}
+  if(L.id==='2'){
+    const pcol=[0x6b3a22,0x8a5a30,0x4a4a48,0xb5733c],pmt=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.55,emissive:0x2a1408});
+    const hp=(x,y,z,len,r,ax,c)=>{const m=cyl(r,r,len,pmt(c));if(ax==='x')m.rotation.z=Math.PI/2;else if(ax==='z')m.rotation.x=Math.PI/2;m.position.set(x,y,z);S.add(m);return m};
+    for(let j=1;j<GH;j+=3)hp(W/2,L.wallH-.3-(j%2)*.25,(j+.5)*T,W,.1+(j%2)*.08,'x',pcol[j%4]);
+    for(let k=2;k<GW;k+=4)hp((k+.5)*T,L.wallH-.35,H/2,H,.13,'z',pcol[(k+1)%4]);
+    let n=0;const flg=pmt(0x3a3a38),vm=pmt(0xb02a22);
+    for(let j=1;j<GH-1;j++)for(let k=1;k<GW-1;k++){if(solid(k,j))continue;const [cx,cz]=ctr(k,j);
+      for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){if(!solid(k+dx,j+dz)||Math.random()>.55)continue;n++;const ax=dx!==0?'z':'x',px=cx+dx*(T/2-.2),pz=cz+dz*(T/2-.2),y=n%2?.9:1.9,r=.06+(n%3)*.02;
+        hp(px,y,pz,T,r,ax,pcol[n%4]);const fg=hp(px,y,pz,.1,r*1.6,ax,0x3a3a38);
+        if(n%5===0){const tv=new THREE.Mesh(new THREE.TorusGeometry(.15,.03,6,12),vm);tv.position.set(cx+dx*(T/2-.36),y,cz+dz*(T/2-.36));if(dx!==0)tv.rotation.y=Math.PI/2;S.add(tv);const st=cyl(.02,.02,.2,flg);if(dx!==0)st.rotation.z=Math.PI/2;else st.rotation.x=Math.PI/2;st.position.copy(tv.position);S.add(st)}
+        if(n%7===0){const sg=glow(0x999999,.45);sg.position.set(px-dx*.1,y+.2,pz-dz*.1);S.add(sg)}
+        if(n%4===0){const vp=hp(px,L.wallH/2,pz,L.wallH,r*1.2,'y',pcol[(n+1)%4]);vp.position.x+=dz?0:0}}}
+  }
   // start / reachable
   const sx=1,sz=L.type==='corridor'?1:1;const [px,pz]=ctr(sx,sz);P.x=px;P.z=pz;P.pitch=0;P.yaw=L.type==='corridor'?-Math.PI/2:(L.type==='maze'?0:Math.PI);
   if(L.type!=='corridor'){const d0=bfs(sx,sz);let far=[sx,sz],md=0;for(let j=0;j<GH;j++)for(let k=0;k<GW;k++)if(d0[j][k]>md){md=d0[j][k];far=[k,j]}exitTile=far;
@@ -944,7 +957,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 49 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 50 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
