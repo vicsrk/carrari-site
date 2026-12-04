@@ -974,7 +974,7 @@ function drawSkin(c,s){const g=c.getContext('2d'),w=c.width,h=c.height,cx=w/2,u=
  else if(s.gear==='hood'){g.fillStyle=s.j;g.beginPath();g.arc(cx,hy,hr+4*u,0,7);g.fill();g.fillStyle='#d8b79a';g.beginPath();g.arc(cx,hy+1*u,hr-2*u,0,7);g.fill()}
  g.fillStyle='#000';g.fillRect(cx-6*u,hy+1*u,2*u,2*u);g.fillRect(cx+4*u,hy+1*u,2*u,2*u);}
 function limbB(a,b,r,m){const d=new THREE.Vector3().subVectors(b,a),len=d.length();const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r*1.15,len,10),m);c.position.copy(a).addScaledVector(d,.5);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return c}
-const VMat={sl:new THREE.MeshStandardMaterial({roughness:.9}),gl:new THREE.MeshStandardMaterial({roughness:.7}),cm:new THREE.MeshStandardMaterial({color:0x151515,roughness:.5,metalness:.3}),ac:new THREE.MeshBasicMaterial({color:0xffffff}),wh:new THREE.MeshBasicMaterial({color:0xffffff}),led:new THREE.MeshBasicMaterial({color:0x30ff60}),lens:new THREE.MeshStandardMaterial({color:0x223344,roughness:.1,metalness:.8})};
+const VMat={sl:new THREE.MeshStandardMaterial({roughness:.9,fog:false}),gl:new THREE.MeshStandardMaterial({roughness:.7,fog:false}),cm:new THREE.MeshStandardMaterial({color:0x151515,roughness:.5,metalness:.3}),ac:new THREE.MeshBasicMaterial({color:0xffffff}),wh:new THREE.MeshBasicMaterial({color:0xffffff}),led:new THREE.MeshBasicMaterial({color:0x30ff60}),lens:new THREE.MeshStandardMaterial({color:0x223344,roughness:.1,metalness:.8})};
 const VM=new THREE.Group();
 {const V=(x,y,z)=>new THREE.Vector3(x,y,z);
  VM.add(limbB(V(-.32,-.75,.1),V(-.04,-.36,-.62),.05,VMat.sl),limbB(V(.52,-.75,.1),V(.24,-.36,-.62),.05,VMat.sl));
@@ -986,12 +986,12 @@ const VM=new THREE.Group();
  const led=sph(.008,VMat.led);led.position.set(-.075,.045,-.044);cb.add(led);
  const fl=glow(0xffffff,1);fl.position.set(.065,.04,-.07);fl.scale.setScalar(.001);cb.add(fl);
  VM.add(cb);VM.userData={fl,rc:0,fT:0,cb};
- let o=1;VM.traverse(m=>{if(m.material){m.material.depthTest=false;m.renderOrder=900+o++}});}
+ let o=1;VM.traverse(m=>{if(m.material){m.material.depthTest=false;m.material.transparent=true;m.renderOrder=900+o++}});}
 cam.add(VM);
 function applySkin(){const s=SKINS[OPT.skin|0]||SKINS[0];VMat.sl.color.set(s.j);VMat.gl.color.set(s.g);VMat.ac.color.set(s.a)}
 function updVM(dt,mv){const u=VM.userData;VM.visible=!HIDE.on;const m=mv?1:0;u.rc=Math.max(0,u.rc-dt*6);u.fT=Math.max(0,u.fT-dt);
  VM.position.set(Math.cos(P.bob*.5)*.012*m,Math.sin(P.bob)*.014*m-JMP.y*.03,u.rc*.08);
- u.fl.scale.setScalar(u.fT>0?.5*(u.fT/.18)+.05:.001);VMat.led.color.set(FL.cd>0?0xff3030:0x30ff60);
+ u.fl.scale.setScalar(u.fT>0?.5*(u.fT/.18)+.05:.001);VMat.led.color.set(FL.cd>0?0xff3030:0x30ff60);VMat.gl.emissive.copy(VMat.gl.color).multiplyScalar(.85);VMat.sl.emissive.copy(VMat.sl.color).multiplyScalar(.85);
  {const A=updVM.A||(updVM.A={s:BAT.on?1:0});const tg=BAT.on?1:0;A.s+=Math.sign(tg-A.s)*Math.min(Math.abs(tg-A.s),dt*2.2);
   const s=A.s,ec=x=>x*x*(3-2*x),dn=ec(Math.min(1,s*2)),up=ec(Math.max(0,s*2-1));
   u.cb.position.y=-.29-.55*dn;u.cb.rotation.x=.9*dn;u.cb.visible=dn<.98;
@@ -1070,7 +1070,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 64 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 66 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
@@ -1106,7 +1106,7 @@ const FLM=new THREE.Group();
  const ls=cyl(.045,.045,.008,lm);ls.rotation.x=Math.PI/2;ls.position.z=-.2;FLM.add(ls);
  const sw=new THREE.Mesh(new THREE.BoxGeometry(.02,.012,.03),new THREE.MeshBasicMaterial({color:0xd33}));sw.position.set(0,.036,0);FLM.add(sw);
  const halo=glow(0xfff0c0,.2);halo.position.z=-.22;FLM.add(halo);FLM.halo=halo;
- let o=1;FLM.traverse(m=>{if(m.material){m.material.depthTest=false;m.renderOrder=950+o++}});
+ let o=1;FLM.traverse(m=>{if(m.material){m.material.depthTest=false;m.material.transparent=true;m.renderOrder=950+o++}});
  VM.add(FLM);}
 function toggleFL(){if(state!=='play')return;BAT.on=!BAT.on;burst(.08,3000,.04,'bandpass',3);setTimeout(()=>burst(.05,1200,.05,'bandpass',3),240);toast(BAT.on?(BAT.v>0?'Lanterna ligada':'Sem bateria!'):'Lanterna desligada',900)}
 bindTap('kL',toggleFL);addEventListener('keydown',e=>{if(e.code==='KeyL'&&!e.repeat)toggleFL()});
