@@ -420,8 +420,7 @@ function dress(g,type){const U=g.userData,M=(c,r)=>mat(c,{roughness:r||.9}),B=c=
     hang(M(0x6a2018),.5,3)}
   else if(type==='duller'){const dk=new THREE.MeshBasicMaterial({color:0x020202,side:THREE.DoubleSide});const ck=new THREE.Mesh(new THREE.CylinderGeometry(.17,.34,U.h*.95,10,1,true),dk);ck.position.y=U.h*.5;g.add(ck);const hd2=new THREE.Mesh(new THREE.ConeGeometry(.2,.5,8),dk);hd2.position.y=U.h*.98;g.add(hd2);for(let q=0;q<14;q++){const a=q/14*Math.PI*2,t=cone(.04,rnd(.2,.5),dk,Math.cos(a)*.32,U.h*.07,Math.sin(a)*.32,Math.PI,0);g.add(t)}g.traverse(o=>{if(o.isMesh&&o!==ck&&o!==hd2&&o.material&&o.material.color&&!o.material.isMeshBasicMaterial)o.material=dk})}
   else if(type==='tall'){const dk=M(0x040404);fingers(.55,dk,4);const nk=cyl(.035,.045,U.h*.12,dk);nk.position.y=U.h*.85;g.add(nk);hang(dk,.9,3)}
-  else if(type==='stealer'){const sk=M(0xd4bc62),red=M(0x8a1a14,.6);fingers(.42,sk,4);ribs(5,.1,U.h*.64,-.02,.0,bone,.1);for(let k=0;k<5;k++)for(const s of [-1,1]){const r=new THREE.Mesh(new THREE.BoxGeometry(.012,.09,.03),bone);r.position.set(s*.115,U.h*.58+k*.04,.03);r.rotation.z=s*.35;g.add(r)}
-    for(let q=0;q<4;q++){const p=sph(rnd(.03,.05),red,1,1,.3);p.position.set(rnd(-.08,.08),U.h*rnd(.55,.72),.12);g.add(p)}}
+  else if(type==='stealer'){const red=M(0x8a2a20,.6);for(let q=0;q<4;q++){const p=sph(rnd(.03,.05),red,1,1,.3);p.position.set(rnd(-.08,.08),U.h*rnd(.55,.72),.12);g.add(p)}}
   else if(type==='faceling'){const sk=M(0xd8c4b4,.35),H=U.head,hr=U.hr;H.material=sk;const nb=sph(hr*.12,sk,1,1.2,.8);nb.position.set(0,-hr*.1,hr*.98);H.add(nb);const sh=M(0x14141a,.8),pt=M(0x6b6e5e,.9),bk=M(0x0a0a0a,.5),hr2=M(0xb89a7a,1);const h=U.h;
     const tx=cyl(.15,.13,h*.36,sh);tx.position.y=h*.66;g.add(tx);const bl=cyl(.14,.14,.03,bk);bl.position.y=h*.49;g.add(bl);const cl=cyl(.07,.07,.05,sh);cl.position.y=h*.83;g.add(cl);
     const La=h*.42;for(const a of U.arms){const sl=cyl(.052,.043,La*.92,sh);sl.position.y=-La*.46;a.add(sl)}
@@ -473,12 +472,11 @@ function build(type){
   else if(type==='wretch'){g=humanoid({h:2.1,col:0x6a2420,hr:.11,hy:1.78,hu:.08,arm:1.15,eyes:0});g.userData.sp=2.0;g.userData.sight=13}
   else if(type==='duller'){g=humanoid({h:2.1,col:0x020202,hr:.1,arm:1.2,eyes:0});const U=g.userData;U.sp=1.9;U.sight=14}
   else if(type==='tall'){g=humanoid({h:3.5,col:0x040404,hr:.1,hy:2.4,hu:.07,arm:1.9,eyes:0});const U=g.userData;U.sp=1.6;U.sight=18;U.head.scale.set(.8,1.5,.8)}
-  else if(type==='stealer'){g=humanoid({h:2.5,col:0xd4bc62,hr:.075,hy:1.6,hu:.06,arm:1.5,eyes:0});const U=g.userData;U.sp=2.3;U.sight=9;U.head.scale.set(.85,1.8,.85);
-    const fl=mat(0xe6d27a,{roughness:.9,side:THREE.DoubleSide}),bk=new THREE.MeshBasicMaterial({color:0x050000}),wh=new THREE.MeshBasicMaterial({color:0xf4f4ee});
-    for(const a of U.arms)for(let k=0;k<3;k++){const f=new THREE.Mesh(new THREE.PlaneGeometry(.13,.38),fl);f.position.set(0,-.3-k*.35,0);f.rotation.y=k*1.1;a.add(f)}
-    for(let k=0;k<5;k++){const f=new THREE.Mesh(new THREE.PlaneGeometry(.2,.55),fl);f.position.set((k-2)*.07,1.5,.1);f.rotation.y=(k-2)*.45;g.add(f)}
-    for(const sx of [-1,1]){const eb=sph(.026,bk,1,1.3,.6);eb.position.set(sx*.034,.02,.062);U.head.add(eb);const e=sph(.012,wh,1,1.3,.6);e.position.set(sx*.034,.02,.075);U.head.add(e)}
-    const mo=sph(.03,bk,1,1.8,.5);mo.position.set(0,-.045,.068);U.head.add(mo)}
+  else if(type==='stealer'){g=humanoid({h:2.3,col:0xd9a592,hr:.06,hy:1.5,hu:.03,arm:1.8,eyes:0});const U=g.userData;U.sp=2.3;U.sight=9;
+    const sk=mat(0xd9a592,{roughness:.6}),gn=mat(0x8a8a4c,{roughness:.9}),rd=mat(0xc02a22,{roughness:.5}),bk=new THREE.MeshBasicMaterial({color:0x1a0505});
+    const La=U.h*.42*1.8;for(const a of U.arms){const fa=cyl(.11,.075,La*.52,sk);fa.position.y=-La*.74;a.add(fa);const bp=sph(.07,gn,1,1.4,.5);bp.position.set(0,-La*.7,.07);a.add(bp);for(const fx of [-.03,.03]){const cw=new THREE.Mesh(new THREE.ConeGeometry(.018,.16,4),rd);cw.position.set(fx,-La-.04,0);cw.rotation.x=Math.PI;a.add(cw)}}
+    for(const l of U.legs){const th=cyl(.07,.05,U.h*.2,sk);th.position.y=-U.h*.12;l.add(th)}
+    const hh=U.head;hh.scale.set(.9,1.3,.9);for(const sx of [-1,1]){const e=sph(.012,bk,1,1.2,.6);e.position.set(sx*.028,.035,.052);hh.add(e)}const mo=sph(.022,bk,.9,1.8,.5);mo.position.set(0,-.03,.055);hh.add(mo)}
   else if(type==='faceling'){g=humanoid({h:1.8,col:0xcdb7a6,hr:.11,hy:1.2,arm:1});g.userData.sp=1.5;g.userData.sight=6}
   else if(type==='neander'){g=humanoid({h:1.55,col:0x9c7653,hr:.13,hy:.95,hu:0,arm:1.15,eyes:0});const U=g.userData;U.sp=2.6;U.sight=10;
     const hair=mat(0x2a1a10,{roughness:1}),fur=mat(0x6b4a2a,{roughness:1});U.head.scale.set(1.15,.95,1.1);
@@ -1271,7 +1269,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 100 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 101 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
