@@ -119,9 +119,9 @@ function tex(kind,rx=1,ry=1){
   else if(kind==='ceil'){g.strokeStyle='rgba(40,40,35,.7)';g.lineWidth=3;for(let i=0;i<=256;i+=64){g.beginPath();g.moveTo(i,0);g.lineTo(i,256);g.moveTo(0,i);g.lineTo(256,i);g.stroke()}speck(2500,.1)}
   else if(kind==='concrete'||kind==='asphalt'){speck(7000,.18);g.strokeStyle='rgba(0,0,0,.4)';for(let i=0;i<5;i++){g.beginPath();let x=Math.random()*256,y=Math.random()*256;g.moveTo(x,y);for(let j=0;j<6;j++){x+=rnd(-30,30);y+=rnd(-30,30);g.lineTo(x,y)}g.stroke()}}
   else if(kind==='rust'){for(let x=0;x<256;x+=4){g.fillStyle=`rgba(${ri(0,90)},${ri(0,40)},0,.25)`;g.fillRect(x,0,ri(1,4),256)}speck(3000,.15);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,120,256,10)}
-  else if(kind==='bld84'){g.fillStyle='rgba(255,255,255,.1)';g.fillRect(0,0,256,16);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,16,256,3);g.fillRect(0,240,256,16);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(0,0,14,256);g.fillRect(242,0,14,256);
-    for(const x of [38,150]){g.fillStyle='#c9c5b4';g.fillRect(x-6,50,80,150);g.fillStyle=Math.random()<.3?'#e8c870':'#27374a';g.fillRect(x,56,68,138);g.fillStyle='#c9c5b4';g.fillRect(x+32,56,4,138);g.fillRect(x,120,68,4);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x-6,200,80,6)}speck(2500,.1)}
-  else if(kind==='sky84'){const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#8da3b5');gr.addColorStop(1,'#cfd8de');g.fillStyle=gr;g.fillRect(0,0,256,256);for(let i=0;i<14;i++){g.fillStyle='rgba(255,255,255,.18)';g.beginPath();g.ellipse(rnd(0,256),rnd(0,256),rnd(30,70),rnd(8,20),0,0,7);g.fill()}}
+  else if(kind==='bld84'){g.fillStyle='#c8a496';g.fillRect(0,0,256,256);g.fillStyle='rgba(255,235,220,.16)';for(const x of [0,128])g.fillRect(x,0,10,256);g.fillStyle='rgba(90,50,40,.2)';g.fillRect(0,0,256,6);g.fillRect(0,126,256,4);
+    for(let r=0;r<4;r++)for(let c=0;c<4;c++){const x=14+c*60,y=12+r*62;g.fillStyle='#e0c4b6';g.fillRect(x-3,y-3,38,50);g.fillStyle=Math.random()<.12?'#e6c47a':'#4a3a40';g.fillRect(x,y,32,44);g.fillStyle='rgba(230,210,200,.5)';g.fillRect(x+14,y,3,44);g.fillRect(x,y+20,32,3)}speck(2500,.1)}
+  else if(kind==='sky84'){const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#8b8683');gr.addColorStop(1,'#c9c2bd');g.fillStyle=gr;g.fillRect(0,0,256,256);for(let i=0;i<14;i++){g.fillStyle='rgba(255,255,255,.18)';g.beginPath();g.ellipse(rnd(0,256),rnd(0,256),rnd(30,70),rnd(8,20),0,0,7);g.fill()}}
   else if(kind==='shipw'){g.fillStyle='#1a2c4a';g.fillRect(0,214,256,42);g.fillStyle='rgba(255,255,255,.06)';g.fillRect(0,0,256,6);g.strokeStyle='rgba(90,100,90,.35)';g.lineWidth=2;g.beginPath();g.moveTo(0,120);g.lineTo(256,120);g.stroke();g.fillStyle='#b0221e';g.font='bold 22px monospace';g.fillText('FR 104',150,70);g.fillText('FIRE',14,60);speck(2500,.08)}
   else if(kind==='shipf'){speck(5000,.35);g.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<60;i++)g.fillRect(rnd(0,256),rnd(0,256),2,2)}
   else if(kind==='shipc'){g.fillStyle='#e4e6de';g.fillRect(0,30,256,34);g.fillRect(0,150,256,22);g.fillStyle='#2a2c2a';for(let i=0;i<9;i++){g.fillRect(0,80+i*6,256,3)}g.fillStyle='rgba(0,0,0,.2)';g.fillRect(0,64,256,4);g.fillRect(0,172,256,4);speck(1500,.1)}
@@ -241,7 +241,7 @@ const LV=[
 {id:'50',name:'LEVEL 50',sub:'The Moribund Highway',type:'open',n:26,wallH:3,wall:'house',floor:'sand',fog:[0xb9b6ac,.03],amb:1,pl:[0xfff0d0,.2],hum:20,day:1,item:'Galão de água',need:3,ents:[['stealer',2],['neander',1],['smiler',1]]},
 {id:'29',name:'LEVEL 29',sub:'Hyperian',type:'open',n:24,wallH:3,wall:'house',floor:'grass2',fog:[0xb59aa3,.032],amb:.8,pl:[0xffd8e0,.2],hum:20,day:1,item:'Pergaminho da ilha',need:3,ents:[['hound',1],['smiler',2],['stealer',1]]},
 {id:'80',name:'LEVEL 80',sub:'Endless Highway (infinito)',type:'open',n:26,wallH:3,wall:'house',floor:'plain',fog:[0xc6c9cd,.02],amb:1,pl:[0xffffff,.2],hum:20,day:1,item:'Cone de trânsito',need:3,ents:[['stealer',1],['smiler',2],['hound',1]]},
-{id:'84',name:'LEVEL 84',sub:'Amalgamation',type:'maze',n:14,wallH:16,wall:'bld84',floor:'asphalt',ceil:'sky84',fog:[0x8a9097,.05],amb:.65,pl:[0xfff2dc,.25],hum:20,item:'Chave de apartamento',need:3,ents:[['faceling',1],['smiler',1]]},
+{id:'84',name:'LEVEL 84',sub:'Amalgamation',type:'maze',n:14,wallH:16,wall:'bld84',floor:'asphalt',ceil:'sky84',fog:[0x9a918c,.045],amb:.72,pl:[0xffe6d0,.25],hum:20,item:'Chave de apartamento',need:3,ents:[['faceling',1],['smiler',1]]},
 {id:'76',name:'LEVEL 76',sub:'The Boarding School',type:'maze',n:12,wallH:3.2,wall:'hostel',floor:'linol',ceil:'ceil',fog:[0x1e2018,.07],amb:.55,pl:[0xe8f0d0,1.0],hum:34,flick:1,item:'Chave do quarto',need:3,ents:[['smiler',1],['faceling',1]]},
 {id:'87',name:'LEVEL 87',sub:'Tropical Paradise',type:'open',n:24,wallH:3,wall:'house',floor:'pinks',fog:[0xf0a8b0,.012],amb:1,pl:[0xffe0d0,.2],hum:10,day:1,item:'Coco rosa',need:3,ents:[]},
 {id:'65',name:'LEVEL 65',sub:'Foggy Forest',type:'open',n:24,wallH:3,wall:'house',floor:'leaves',fog:[0x4a1c22,.06],amb:.5,pl:[0xff9a8a,.3],hum:20,item:'Fruto estranho',need:3,ents:[['smiler',1],['hound',1],['faceling',1],['fog',1]]},
@@ -1345,7 +1345,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 116 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 117 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
