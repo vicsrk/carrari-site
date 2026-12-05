@@ -212,7 +212,7 @@ function pickSnd(){if(!AC)return;const o=AC.createOscillator();o.type='triangle'
 /* ---------- levels ---------- */
 const LV=[
 {id:'0',name:'LEVEL 0',sub:'The Lobby',type:'maze',n:10,wallH:3,wall:'yellow',floor:'carpet',ceil:'ceil',fog:[0x1a1508,.075],amb:.8,pl:[0xffe8a0,1.0],hum:58,flick:1,item:'Água de Amêndoa',need:4,ents:[['smiler',2],['hound',1],['stealer',1],['duller',1],['bact',1]]},
-{id:'1',name:'LEVEL 1',sub:'Habitable Zone',type:'garage',n:25,wallH:3.4,wall:'garagew',floor:'garagef',ceil:'garagec',fog:[0x060606,.085],amb:.45,pl:[0xfff2d8,1.3],hum:45,flick:1,item:'Peça de rádio',need:3,ents:[['smiler',2],['stealer',2],['hound',1],['hairworm',2],['party',1]]},
+{id:'1',name:'LEVEL 1',sub:'Habitable Zone',type:'garage',n:25,wallH:3.4,wall:'garagew',floor:'garagef',ceil:'garagec',fog:[0x060606,.085],amb:.45,pl:[0xfff2d8,1.3],hum:45,flick:1,item:'Peça de rádio',need:3,ents:[['smiler',2],['stealer',2],['hound',1],['hairworm',2],['party',1],['fog',1]]},
 {id:'2',name:'LEVEL 2',sub:'Pipe Dreams',type:'maze',n:9,wallH:2.6,wall:'rust',floor:'metal',ceil:'rust',fog:[0x1a0d05,.1],amb:.4,pl:[0xffb070,1.3],hum:72,item:'Válvula',need:3,ents:[['stealer',3],['smiler',1],['clump',1],['wretch',1]],steam:1},
 {id:'3',name:'LEVEL 3',sub:'Electrical Station',type:'maze',n:10,wallH:3.4,wall:'metal',floor:'concrete',ceil:'metal',fog:[0x020204,.12],amb:.3,pl:[0xaad0ff,1.1],hum:120,flick:2,item:'Fusível',need:3,ents:[['smiler',3],['hound',1],['duller',1],['party',1]]},
 {id:'4',name:'LEVEL 4',sub:'Abandoned Office',type:'maze',n:10,wallH:3,wall:'office',floor:'carpet',ceil:'ceil',fog:[0x0a0d12,.09],amb:.5,pl:[0xdfe8ff,1.0],hum:50,flick:1,item:'Chave de sala',need:3,ents:[['faceling',3],['smiler',1],['clump',1],['wretch',1],['bact',1]]},
@@ -235,7 +235,7 @@ const LV=[
 {id:'80',name:'LEVEL 80',sub:'Endless Highway (infinito)',type:'open',n:26,wallH:3,wall:'house',floor:'plain',fog:[0xc6c9cd,.02],amb:1,pl:[0xffffff,.2],hum:20,day:1,item:'Cone de trânsito',need:3,ents:[['stealer',1],['smiler',2],['hound',1]]},
 {id:'76',name:'LEVEL 76',sub:'The Boarding School',type:'maze',n:12,wallH:3.2,wall:'hostel',floor:'linol',ceil:'ceil',fog:[0x1e2018,.07],amb:.55,pl:[0xe8f0d0,1.0],hum:34,flick:1,item:'Chave do quarto',need:3,ents:[['smiler',1],['faceling',1]]},
 {id:'87',name:'LEVEL 87',sub:'Tropical Paradise',type:'open',n:24,wallH:3,wall:'house',floor:'pinks',fog:[0xf0a8b0,.012],amb:1,pl:[0xffe0d0,.2],hum:10,day:1,item:'Coco rosa',need:3,ents:[]},
-{id:'65',name:'LEVEL 65',sub:'Foggy Forest',type:'open',n:24,wallH:3,wall:'house',floor:'leaves',fog:[0x4a1c22,.06],amb:.5,pl:[0xff9a8a,.3],hum:20,item:'Fruto estranho',need:3,ents:[['smiler',1],['hound',1],['faceling',1]]},
+{id:'65',name:'LEVEL 65',sub:'Foggy Forest',type:'open',n:24,wallH:3,wall:'house',floor:'leaves',fog:[0x4a1c22,.06],amb:.5,pl:[0xff9a8a,.3],hum:20,item:'Fruto estranho',need:3,ents:[['smiler',1],['hound',1],['faceling',1],['fog',1]]},
 {id:'99',name:'LEVEL 99',sub:'Anemoia',type:'maze',n:13,wallH:3.6,wall:'dream',floor:'dreamf',ceil:'dream',fog:[0x9a88b8,.055],amb:.85,pl:[0xffd8f0,.9],hum:26,item:'Lembrança',need:3,ents:[['faceling',1],['smiler',1],['stealer',1]]},
 {id:'974',name:'LEVEL 974',sub:"Kitty's House",type:'maze',n:9,wallH:3,wall:'pinkh',floor:'plushf',ceil:'plushf',fog:[0xe6a4c0,.04],amb:1.05,pl:[0xfff0f6,.9],hum:14,item:'Água de Amêndoa',need:3,ents:[['tall',1]]},
 {id:'91',name:'LEVEL 91',sub:'Endless Field',type:'open',n:26,wallH:3,wall:'house',floor:'grass2',fog:[0xbcd8ea,.03],amb:.95,pl:[0xffffff,.2],hum:20,day:1,item:'Água de Amêndoa',need:3,ents:[['hound',2],['stealer',1],['smiler',1]]},
@@ -243,7 +243,7 @@ const LV=[
 {id:'188',name:'LEVEL 188',sub:'Courtyard of Windows',type:'court',wallH:14,wall:'windows',floor:'concrete',fog:[0x161c28,.045],amb:.55,pl:[0xffe0b0,1.1],hum:44,item:'Chave de quarto',need:3,ents:[['window',6]]},
 {id:'118',name:'LEVEL 118',sub:'Camp',type:'open',n:26,wallH:7,wall:'bark',floor:'grass',fog:[0x000000,.09],amb:.32,pl:[0xffd29a,2.2],hum:36,lamps:7,item:'Lampião',need:3,ents:[['hound',2],['faceling',2],['moth',4],['guide',4],['deer',2]]}
 ];
-const NAMES={bact:'Bacteria (Howler)',wretch:'Wretch',party:'Partygoer',hairworm:'Hair Worm',clump:'Clump',duller:'Duller',smiler:'Smiler',hound:'Hound',stealer:'Skin-Stealer',tall:'Homem Alto',neander:'Neandertal',faceling:'Faceling',watcher:'Neighborhood Watch',window:'Window',anim:'Animation',moth:'Deathmoth',guide:'Light Guide',deer:'Cervo',angler:'Peixe-Abissal'};
+const NAMES={fog:'Fog',bact:'Bacteria (Howler)',wretch:'Wretch',party:'Partygoer',hairworm:'Hair Worm',clump:'Clump',duller:'Duller',smiler:'Smiler',hound:'Hound',stealer:'Skin-Stealer',tall:'Homem Alto',neander:'Neandertal',faceling:'Faceling',watcher:'Neighborhood Watch',window:'Window',anim:'Animation',moth:'Deathmoth',guide:'Light Guide',deer:'Cervo',angler:'Peixe-Abissal'};
 
 /* ---------- three setup ---------- */
 const cv=$('c');
@@ -474,6 +474,12 @@ function build(type){
     for(let q=0;q<2;q++){const hd=sph(.12,sk,1,1.1,1);hd.position.set(rnd(-.2,.2),rnd(.8,1.1),rnd(-.2,.2));g.add(hd)}
     g.scale.setScalar(1.15);g.userData={sp:1.7,sight:12,limbs:LM}}
   else if(type==='bact'){g=humanoid({h:3.0,col:0x0a0806,hr:.09,hy:1.1,hu:.03,arm:1.3,eyes:0});g.userData.sp=2.6;g.userData.sight=14}
+  else if(type==='fog'){g=new THREE.Group();const PF=[];const fm=()=>new THREE.MeshBasicMaterial({color:0xc4a692,transparent:true,opacity:.2,depthWrite:false});
+    for(let q=0;q<16;q++){const p=sph(rnd(.4,.8),fm(),1,rnd(.9,1.6),1);p.position.set(rnd(-.5,.5),rnd(.5,1.9),rnd(-.5,.5));p.userData.b=p.scale.clone();p.userData.o=rnd(0,6);g.add(p);PF.push(p)}
+    const cr=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,2.1,8),new THREE.MeshBasicMaterial({color:0x1a0f0c,transparent:true,opacity:.55,depthWrite:false}));cr.position.y=1.05;g.add(cr);const hd=sph(.2,new THREE.MeshBasicMaterial({color:0x1a0f0c,transparent:true,opacity:.55,depthWrite:false}),1,1.2,1);hd.position.y=2.2;g.add(hd);
+    for(const sx of [-1,1]){const e=sph(.035,new THREE.MeshBasicMaterial({color:0xffb060}));e.position.set(sx*.08,2.25,.17);g.add(e)}
+    for(let q=0;q<6;q++){const w=new THREE.Mesh(new THREE.ConeGeometry(.12,rnd(1.2,2),5),fm());w.position.set(rnd(-.8,.8),rnd(.3,1),rnd(-.8,.8));w.rotation.set(rnd(-.5,.5),0,rnd(-.8,.8));g.add(w)}
+    g.userData={sp:1.5,sight:16,puffs:PF}}
   else if(type==='wretch'){g=humanoid({h:2.1,col:0x6a2420,hr:.11,hy:1.78,hu:.08,arm:1.15,eyes:0});g.userData.sp=2.0;g.userData.sight=13}
   else if(type==='duller'){g=humanoid({h:2.1,col:0x020202,hr:.1,arm:1.2,eyes:0});const U=g.userData;U.sp=1.9;U.sight=14}
   else if(type==='tall'){g=humanoid({h:3.5,col:0x040404,hr:.1,hy:2.4,hu:.07,arm:1.9,eyes:0});const U=g.userData;U.sp=1.6;U.sight=18;U.head.scale.set(.8,1.5,.8)}
@@ -827,6 +833,7 @@ function updateEnts(dt,tm){
     if(u.legs){u.legs.forEach((l,q)=>{l.rotation.x=Math.sin(ph+(q%2?Math.PI:0)+(u.four&&q>1?1.6:0))*(u.four?.7:.6)});if(u.arms)u.arms.forEach((a,q)=>a.rotation.x=Math.sin(ph+(q%2?0:Math.PI))*.5)}
     if(u.limbs){u.limbs.forEach((l,q)=>{l.rotation.z=l.userData.bz+Math.sin(ph*1.3+q*1.7)*.35;l.rotation.x=l.userData.bx+Math.cos(ph*1.1+q*2.3)*.35});e.g.scale.set(1.15,1.15*(1+Math.sin(ph*1.2)*.07),1.15);e.g.position.y=Math.abs(Math.sin(ph*.6))*.12}
     if(u.segs){u.segs.forEach((sg,q)=>{sg.position.x=Math.sin(ph*1.6-q*.55)*(.05+q*.012)})}
+    if(u.puffs){u.puffs.forEach(p=>{const b=p.userData.b,k=1+Math.sin(tm*1.2+p.userData.o)*.12;p.scale.set(b.x*k,b.y*k,b.z*k);p.position.x+=Math.sin(tm*.8+p.userData.o)*.002})}
     if(u.eye){e.g.rotation.y=Math.atan2(dx,dz)}
     if(ign){let sr=HIDE.mode==='under'?3.2:2.4,st=HIDE.mode==='under'?3:5;if(UQ.loud>0){sr=9;st=2}if(hostile&&pd<sr){e.sn=(e.sn||0)+dt;if(e.sn>st&&state==='play'){HIDE.on=false;$('hid').style.display='none';caught(e);return}}else e.sn=0}
     else if(hostile&&pd<.9&&!(e.stun>0)&&state==='play'){caught(e);return}
@@ -850,6 +857,7 @@ function drawFace(type,cv0){
     g.fillStyle='#f4f2ea';for(let k=0;k<=34;k++){const t=k/34,[x,y]=MP(t,0),w=4+4*Math.sin(t*Math.PI),h=20+26*Math.sin(t*Math.PI);g.beginPath();g.moveTo(x-w,y+6);g.lineTo(x+rnd(-1,1),y-h);g.lineTo(x+w,y+6);g.fill()}
     for(let k=0;k<=30;k++){const t=k/30,[x,y]=MP(t,-34-30*Math.sin(t*Math.PI)),w=3+3*Math.sin(t*Math.PI),h=10+14*Math.sin(t*Math.PI);g.beginPath();g.moveTo(x-w,y);g.lineTo(x,y+h);g.lineTo(x+w,y);g.fill()}
     g.globalCompositeOperation='source-over';
+  }else if(type==='fog'){const gr=g.createRadialGradient(cx,cy,10,cx,cy,230);gr.addColorStop(0,'rgba(210,175,150,.9)');gr.addColorStop(1,'rgba(60,35,28,0)');g.fillStyle=gr;g.fillRect(0,0,480,360);g.fillStyle='#1a0f0c';g.beginPath();g.ellipse(cx,cy-20,55,110,0,0,7);g.fill();g.fillStyle='#ffb060';for(const s of [-1,1]){g.beginPath();g.ellipse(cx+s*26,cy-50,10,7,0,0,7);g.fill()}
   }else if(type==='bact'){g.fillStyle='#0a0806';g.fillRect(cx-8,cy-30,16,260);g.beginPath();g.ellipse(cx,cy-100,70,18,0,0,7);g.fill();g.beginPath();g.ellipse(cx,cy-125,38,32,0,0,7);g.fill();g.strokeStyle='#0a0806';g.lineWidth=5;for(let i=0;i<14;i++){g.beginPath();g.moveTo(cx+rnd(-12,12),cy-60+i*8);g.lineTo(cx+rnd(-190,190),cy+rnd(-100,200));g.stroke()}g.fillStyle='rgba(255,230,120,.1)';g.fillRect(0,0,480,360)
   }else if(type==='wretch'){g.fillStyle='#4a1510';g.beginPath();g.ellipse(cx,cy-40,95,125,0,0,7);g.fill();g.fillStyle='#7a2a22';g.beginPath();g.ellipse(cx,cy-40,80,110,0,0,7);g.fill();g.fillStyle='#000';for(const s of [-1,1]){g.beginPath();g.ellipse(cx+s*34,cy-80,14,9,0,0,7);g.fill()}g.fillStyle='#aebbd2';g.fillRect(cx-55,cy+5,110,30);g.fillStyle='#222';for(let i=-5;i<=5;i++)g.fillRect(cx+i*10,cy+5,2,30);g.fillStyle='#6a2018';g.fillRect(cx-35,cy+60,70,170);g.fillStyle='rgba(60,20,0,.3)';g.fillRect(0,0,480,40)
   }else if(type==='party'){g.fillStyle='#7d9230';g.fillRect(cx-70,cy-120,140,330);g.fillStyle='#e2a63c';g.beginPath();g.ellipse(cx,cy-120,70,90,0,0,7);g.fill();g.fillStyle='#2a1a08';for(const s of [-1,1]){g.beginPath();g.arc(cx+s*28,cy-130,11,0,7);g.fill()}g.fillRect(cx-35,cy-80,70,8);g.fillStyle='#d01820';g.beginPath();g.ellipse(cx+190,cy-170,50,62,0,0,7);g.fill();g.fillStyle='rgba(60,20,0,.3)';g.fillRect(0,0,480,40)
@@ -1117,6 +1125,7 @@ const BES=[
 {t:'deer',n:'Cervo',r:0,sp:'Média',dg:0,d:'Animal calmo que aparece nas sombras da floresta. Inofensivo, mas denuncia que algo está por perto.'},
 {t:'smiler',n:'Smiler',r:0,sp:'Média',dg:3,d:'Corpo escuro e um sorriso enorme que brilha no escuro. Aparece de repente e persegue de longe.'},
 {t:'neander',n:'Neandertal',r:2,sp:'Média',dg:4,d:'Homem de Neandertal de pele escura e sobrancelha pesada. Vive em tribo no parque aquático abandonado e caça com porrete.'},
+{t:'fog',n:'Fog',r:2,sp:'Média',dg:3,d:'Neblina espessa de cor de poeira que se move contra o vento. Dentro dela há uma sombra alta com dois olhos laranja.'},
 {t:'bact',n:'Bacteria (Howler)',r:2,sp:'Rápida',dg:4,d:'Silhueta preta, altíssima e esquelética, com membros finos como gravetos e uma cabeça redonda com aba. Corre pelos corredores amarelos.'},
 {t:'wretch',n:'Wretch',r:2,sp:'Média',dg:4,d:'Humanoide de pele vermelha e brilhante, pescoço longo e enrugado e um sorriso de dentes pálidos. Fica parado na penumbra até você virar as costas.'},
 {t:'party',n:'Partygoer',r:1,sp:'Lenta',dg:2,d:'Figura de tubo verde com rosto desenhado e um balão vermelho. Flutua sorrindo pelas salas vazias e se aproxima de quem está sozinho.'},
@@ -1276,7 +1285,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 102 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 103 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
