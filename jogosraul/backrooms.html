@@ -213,10 +213,10 @@ function pickSnd(){if(!AC)return;const o=AC.createOscillator();o.type='triangle'
 const LV=[
 {id:'0',name:'LEVEL 0',sub:'The Lobby',type:'maze',n:10,wallH:3,wall:'yellow',floor:'carpet',ceil:'ceil',fog:[0x1a1508,.075],amb:.8,pl:[0xffe8a0,1.0],hum:58,flick:1,item:'Água de Amêndoa',need:4,ents:[['smiler',2],['hound',1],['stealer',1],['duller',1],['bact',1]]},
 {id:'1',name:'LEVEL 1',sub:'Habitable Zone',type:'garage',n:25,wallH:3.4,wall:'garagew',floor:'garagef',ceil:'garagec',fog:[0x060606,.085],amb:.45,pl:[0xfff2d8,1.3],hum:45,flick:1,item:'Peça de rádio',need:3,ents:[['smiler',2],['stealer',2],['hound',1],['hairworm',2],['party',1],['fog',1]]},
-{id:'2',name:'LEVEL 2',sub:'Pipe Dreams',type:'maze',n:9,wallH:2.6,wall:'rust',floor:'metal',ceil:'rust',fog:[0x1a0d05,.1],amb:.4,pl:[0xffb070,1.3],hum:72,item:'Válvula',need:3,ents:[['stealer',3],['smiler',1],['clump',1],['wretch',1]],steam:1},
+{id:'2',name:'LEVEL 2',sub:'Pipe Dreams',type:'maze',n:9,wallH:2.6,wall:'rust',floor:'metal',ceil:'rust',fog:[0x1a0d05,.1],amb:.4,pl:[0xffb070,1.3],hum:72,item:'Válvula',need:3,ents:[['stealer',3],['smiler',1],['clump',1],['wretch',1],['membri',1]],steam:1},
 {id:'3',name:'LEVEL 3',sub:'Electrical Station',type:'maze',n:10,wallH:3.4,wall:'metal',floor:'concrete',ceil:'metal',fog:[0x020204,.12],amb:.3,pl:[0xaad0ff,1.1],hum:120,flick:2,item:'Fusível',need:3,ents:[['smiler',3],['hound',1],['duller',1],['party',1]]},
 {id:'4',name:'LEVEL 4',sub:'Abandoned Office',type:'maze',n:10,wallH:3,wall:'office',floor:'carpet',ceil:'ceil',fog:[0x0a0d12,.09],amb:.5,pl:[0xdfe8ff,1.0],hum:50,flick:1,item:'Chave de sala',need:3,ents:[['faceling',3],['smiler',1],['clump',1],['wretch',1],['bact',1]]},
-{id:'6',name:'LEVEL 6',sub:'Lights Out',type:'maze',n:12,wallH:3.2,wall:'concrete',floor:'concrete',ceil:'concrete',fog:[0x000000,.12],amb:.03,pl:[0x000000,0],hum:26,item:'Interruptor',need:3,ents:[['smiler',5],['hound',1],['stealer',1],['duller',1]]},
+{id:'6',name:'LEVEL 6',sub:'Lights Out',type:'maze',n:12,wallH:3.2,wall:'concrete',floor:'concrete',ceil:'concrete',fog:[0x000000,.12],amb:.03,pl:[0x000000,0],hum:26,item:'Interruptor',need:3,ents:[['smiler',5],['hound',1],['stealer',1],['duller',1],['membri',1]]},
 {id:'7',name:'LEVEL 7',sub:'Thalassophobia',type:'maze',n:11,wallH:3,wall:'flood',floor:'tarpet',ceil:'ceil',fog:[0x0a1512,.09],amb:.4,pl:[0xffe0a0,1.0],hum:30,flick:1,water:1,item:'Peça do barco',need:3,ents:[['angler',3],['smiler',1]]},
 {id:'33',name:'LEVEL 33',sub:'Empty Mall',type:'maze',n:11,wallH:4.5,wall:'mall',floor:'mallf',ceil:'mallc',fog:[0x15140f,.055],amb:.55,pl:[0xeaeeff,1.0],hum:40,flick:1,item:'Vale-presente',need:3,ents:[['smiler',2],['faceling',2],['stealer',1]]},
 {id:'37',name:'LEVEL 37',sub:'Poolrooms',type:'maze',n:10,wallH:4.2,wall:'tile',floor:'tile',ceil:'tile',fog:[0x9fd3d0,.035],amb:.75,pl:[0xbfffff,.3],hum:38,water:1,item:'Boia',need:3,ents:[['faceling',2],['smiler',2]]},
@@ -243,7 +243,7 @@ const LV=[
 {id:'188',name:'LEVEL 188',sub:'Courtyard of Windows',type:'court',wallH:14,wall:'windows',floor:'concrete',fog:[0x161c28,.045],amb:.55,pl:[0xffe0b0,1.1],hum:44,item:'Chave de quarto',need:3,ents:[['window',6]]},
 {id:'118',name:'LEVEL 118',sub:'Camp',type:'open',n:26,wallH:7,wall:'bark',floor:'grass',fog:[0x000000,.09],amb:.32,pl:[0xffd29a,2.2],hum:36,lamps:7,item:'Lampião',need:3,ents:[['hound',2],['faceling',2],['moth',4],['guide',4],['deer',2]]}
 ];
-const NAMES={fog:'Fog',bact:'Bacteria (Howler)',wretch:'Wretch',party:'Partygoer',hairworm:'Hair Worm',clump:'Clump',duller:'Duller',smiler:'Smiler',hound:'Hound',stealer:'Skin-Stealer',tall:'Homem Alto',neander:'Neandertal',faceling:'Faceling',watcher:'Neighborhood Watch',window:'Window',anim:'Animation',moth:'Deathmoth',guide:'Light Guide',deer:'Cervo',angler:'Peixe-Abissal'};
+const NAMES={membri:'Aranea',fog:'Fog',bact:'Bacteria (Howler)',wretch:'Wretch',party:'Partygoer',hairworm:'Hair Worm',clump:'Clump',duller:'Duller',smiler:'Smiler',hound:'Hound',stealer:'Skin-Stealer',tall:'Homem Alto',neander:'Neandertal',faceling:'Faceling',watcher:'Neighborhood Watch',window:'Window',anim:'Animation',moth:'Deathmoth',guide:'Light Guide',deer:'Cervo',angler:'Peixe-Abissal'};
 
 /* ---------- three setup ---------- */
 const cv=$('c');
@@ -478,6 +478,11 @@ function build(type){
     for(let q=0;q<16;q++){const p=sph(rnd(.4,.8),fm(),1,rnd(.9,1.6),1);p.position.set(rnd(-.7,.7),rnd(.4,1.9),rnd(-.7,.7));p.userData.b=p.scale.clone();p.userData.o=rnd(0,6);g.add(p);PF.push(p)}
     for(let q=0;q<6;q++){const w=new THREE.Mesh(new THREE.ConeGeometry(.12,rnd(1.2,2),5),fm());w.position.set(rnd(-.8,.8),rnd(.3,1),rnd(-.8,.8));w.rotation.set(rnd(-.5,.5),0,rnd(-.8,.8));g.add(w)}
     g.userData={sp:1.2,sight:11,puffs:PF}}
+  else if(type==='membri'){g=new THREE.Group();const SP=[];const nv=mat(0x12123a,{roughness:.55}),wh=new THREE.MeshBasicMaterial({color:0xeeeeee});
+    const tr=sph(.26,nv,1,1.25,1);tr.position.y=.95;g.add(tr);const hd=sph(.13,nv);hd.position.set(0,1.35,.1);g.add(hd);const pt=sph(.13,wh,.7,1.1,.4);pt.position.set(0,.95,.22);g.add(pt);
+    const seg=(vx,vy,r1,r2)=>{const L=Math.hypot(vx,vy);const c=cyl(r1,r2,L,nv);c.position.set(vx/2,vy/2,0);c.rotation.z=-Math.atan2(vx,vy);return c};
+    for(let q=0;q<4;q++){const lg=new THREE.Group();lg.position.y=.9;const up=seg(.55,.65,.09,.075);lg.add(up);const lo=seg(.35,-1.55,.075,.05);lo.position.x+=.55;lo.position.y+=.65;lg.add(lo);const kn=sph(.085,nv);kn.position.set(.55,.65,0);lg.add(kn);const a=q/4*Math.PI*2+.4;lg.rotation.y=a;lg.userData.b=a;g.add(lg);SP.push(lg)}
+    g.userData={sp:2.6,sight:13,spl:SP}}
   else if(type==='wretch'){g=humanoid({h:2.1,col:0x6a2420,hr:.11,hy:1.78,hu:.08,arm:1.15,eyes:0});g.userData.sp=2.0;g.userData.sight=13}
   else if(type==='duller'){g=humanoid({h:2.1,col:0x020202,hr:.1,arm:1.2,eyes:0});const U=g.userData;U.sp=1.9;U.sight=14}
   else if(type==='tall'){g=humanoid({h:3.5,col:0x040404,hr:.1,hy:2.4,hu:.07,arm:1.9,eyes:0});const U=g.userData;U.sp=1.6;U.sight=18;U.head.scale.set(.8,1.5,.8)}
@@ -832,6 +837,7 @@ function updateEnts(dt,tm){
     if(u.limbs){u.limbs.forEach((l,q)=>{l.rotation.z=l.userData.bz+Math.sin(ph*1.3+q*1.7)*.35;l.rotation.x=l.userData.bx+Math.cos(ph*1.1+q*2.3)*.35});e.g.scale.set(1.15,1.15*(1+Math.sin(ph*1.2)*.07),1.15);e.g.position.y=Math.abs(Math.sin(ph*.6))*.12}
     if(u.segs){u.segs.forEach((sg,q)=>{sg.position.x=Math.sin(ph*1.6-q*.55)*(.05+q*.012)})}
     if(u.puffs){u.puffs.forEach(p=>{const b=p.userData.b,k=1+Math.sin(tm*1.2+p.userData.o)*.12;p.scale.set(b.x*k,b.y*k,b.z*k);p.position.x+=Math.sin(tm*.8+p.userData.o)*.002})}
+    if(u.spl){u.spl.forEach((l,q)=>{l.rotation.y=l.userData.b+Math.sin(ph*1.6+q*1.7)*.28});e.g.position.y=Math.abs(Math.sin(ph*.8))*.1}
     if(u.eye){e.g.rotation.y=Math.atan2(dx,dz)}
     if(ign){let sr=HIDE.mode==='under'?3.2:2.4,st=HIDE.mode==='under'?3:5;if(UQ.loud>0){sr=9;st=2}if(hostile&&pd<sr){e.sn=(e.sn||0)+dt;if(e.sn>st&&state==='play'){HIDE.on=false;$('hid').style.display='none';caught(e);return}}else e.sn=0}
     else if(hostile&&pd<.9&&!(e.stun>0)&&state==='play'){caught(e);return}
@@ -855,6 +861,7 @@ function drawFace(type,cv0){
     g.fillStyle='#f4f2ea';for(let k=0;k<=34;k++){const t=k/34,[x,y]=MP(t,0),w=4+4*Math.sin(t*Math.PI),h=20+26*Math.sin(t*Math.PI);g.beginPath();g.moveTo(x-w,y+6);g.lineTo(x+rnd(-1,1),y-h);g.lineTo(x+w,y+6);g.fill()}
     for(let k=0;k<=30;k++){const t=k/30,[x,y]=MP(t,-34-30*Math.sin(t*Math.PI)),w=3+3*Math.sin(t*Math.PI),h=10+14*Math.sin(t*Math.PI);g.beginPath();g.moveTo(x-w,y);g.lineTo(x,y+h);g.lineTo(x+w,y);g.fill()}
     g.globalCompositeOperation='source-over';
+  }else if(type==='membri'){g.fillStyle='#12123a';g.beginPath();g.ellipse(cx,cy,85,130,0,0,7);g.fill();g.strokeStyle='#12123a';g.lineWidth=34;g.lineCap='round';for(const s of [-1,1]){g.beginPath();g.moveTo(cx+s*50,cy-20);g.quadraticCurveTo(cx+s*210,cy-190,cx+s*200,cy+150);g.stroke()}g.fillStyle='#eee';g.beginPath();g.ellipse(cx+10,cy+10,26,50,.2,0,7);g.fill();g.fillStyle='rgba(255,220,150,.12)';g.fillRect(0,0,480,360)
   }else if(type==='fog'){const gr=g.createRadialGradient(cx,cy,10,cx,cy,230);gr.addColorStop(0,'rgba(210,175,150,.9)');gr.addColorStop(1,'rgba(60,35,28,0)');g.fillStyle=gr;g.fillRect(0,0,480,360);g.fillStyle='rgba(200,165,140,.6)';g.fillRect(0,0,480,360)
   }else if(type==='bact'){g.fillStyle='#0a0806';g.fillRect(cx-8,cy-30,16,260);g.beginPath();g.ellipse(cx,cy-100,70,18,0,0,7);g.fill();g.beginPath();g.ellipse(cx,cy-125,38,32,0,0,7);g.fill();g.strokeStyle='#0a0806';g.lineWidth=5;for(let i=0;i<14;i++){g.beginPath();g.moveTo(cx+rnd(-12,12),cy-60+i*8);g.lineTo(cx+rnd(-190,190),cy+rnd(-100,200));g.stroke()}g.fillStyle='rgba(255,230,120,.1)';g.fillRect(0,0,480,360)
   }else if(type==='wretch'){g.fillStyle='#4a1510';g.beginPath();g.ellipse(cx,cy-40,95,125,0,0,7);g.fill();g.fillStyle='#7a2a22';g.beginPath();g.ellipse(cx,cy-40,80,110,0,0,7);g.fill();g.fillStyle='#000';for(const s of [-1,1]){g.beginPath();g.ellipse(cx+s*34,cy-80,14,9,0,0,7);g.fill()}g.fillStyle='#aebbd2';g.fillRect(cx-55,cy+5,110,30);g.fillStyle='#222';for(let i=-5;i<=5;i++)g.fillRect(cx+i*10,cy+5,2,30);g.fillStyle='#6a2018';g.fillRect(cx-35,cy+60,70,170);g.fillStyle='rgba(60,20,0,.3)';g.fillRect(0,0,480,40)
@@ -1123,6 +1130,7 @@ const BES=[
 {t:'deer',n:'Cervo',r:0,sp:'Média',dg:0,d:'Animal calmo que aparece nas sombras da floresta. Inofensivo, mas denuncia que algo está por perto.'},
 {t:'smiler',n:'Smiler',r:0,sp:'Média',dg:3,d:'Corpo escuro e um sorriso enorme que brilha no escuro. Aparece de repente e persegue de longe.'},
 {t:'neander',n:'Neandertal',r:2,sp:'Média',dg:4,d:'Homem de Neandertal de pele escura e sobrancelha pesada. Vive em tribo no parque aquático abandonado e caça com porrete.'},
+{t:'membri',n:'Aranea',r:2,sp:'Rápida',dg:4,d:'Criatura azul-escura de quatro membros longos e dobrados como pernas de aranha, com uma mancha branca no peito. Corre de lado pelos corredores.'},
 {t:'fog',n:'Fog',r:2,sp:'Média',dg:3,d:'Não é um monstro: é só uma neblina espessa que se move sozinha. Quem é tocado por ela morre, sem aviso e sem motivo.'},
 {t:'bact',n:'Bacteria (Howler)',r:2,sp:'Rápida',dg:4,d:'Silhueta preta, altíssima e esquelética, com membros finos como gravetos e uma cabeça redonda com aba. Corre pelos corredores amarelos.'},
 {t:'wretch',n:'Wretch',r:2,sp:'Média',dg:4,d:'Humanoide de pele vermelha e brilhante, pescoço longo e enrugado e um sorriso de dentes pálidos. Fica parado na penumbra até você virar as costas.'},
@@ -1283,7 +1291,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 104 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 106 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
