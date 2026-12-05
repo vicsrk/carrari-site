@@ -235,7 +235,7 @@ const LV=[
 {id:'17',name:'LEVEL 17',sub:'Corredor do Navio',type:'maze',n:10,wallH:2.5,wall:'shipw',floor:'shipf',ceil:'shipc',fog:[0x0a100e,.07],amb:.55,pl:[0xeaffee,1.25],hum:48,flick:1,item:'Válvula de casco',need:3,ents:[['imprint',3]]},
 {id:'33',name:'LEVEL 33',sub:'Empty Mall',type:'maze',big:[[9,9,4],[7,9,0]],n:13,wallH:4.5,wall:'mall',floor:'mallf',ceil:'mallc',fog:[0x15140f,.055],amb:.55,pl:[0xeaeeff,1.0],hum:40,flick:1,item:'Vale-presente',need:3,ents:[['smiler',2],['faceling',2],['stealer',1]]},
 {id:'73',name:'LEVEL 73',sub:'Never-Ending Mall',type:'maze',n:15,wallH:5,wall:'shop73',floor:'mallf73',ceil:'mallc73',fog:[0xd8d4c8,.022],amb:.7,pl:[0xf4f4ee,1.05],hum:34,item:'Sacola de compras',need:3,ents:[['faceling',1]]},
-{id:'104',name:'LEVEL 104',sub:'Pântano da Fortaleza',type:'open',n:28,wallH:7,wall:'fort104',floor:'mud104',fog:[0x7f8b82,.04],amb:.8,pl:[0xe4ebe0,.2],hum:16,day:1,item:'Botas de borracha',need:3,ents:[['hound',1],['stealer',1],['smiler',1]]},{id:'37',name:'LEVEL 37',sub:'Poolrooms',type:'maze',big:[[9,9,0],[11,11,0,'o'],[10,9,0,'L']],n:12,wallH:4.2,wall:'tile',floor:'tile',ceil:'tile',fog:[0xd6e8e4,.03],amb:.8,pl:[0xf4fff4,.35],hum:38,water:1,item:'Boia',need:3,ents:[]},
+{id:'104',name:'LEVEL 104',sub:'Pântano da Fortaleza',type:'open',n:28,wallH:7,wall:'fort104',floor:'mud104',fog:[0x7f8b82,.04],amb:.8,pl:[0xe4ebe0,.2],hum:16,day:1,item:'Botas de borracha',need:3,ents:[]},{id:'37',name:'LEVEL 37',sub:'Poolrooms',type:'maze',big:[[9,9,0],[11,11,0,'o'],[10,9,0,'L']],n:12,wallH:4.2,wall:'tile',floor:'tile',ceil:'tile',fog:[0xd6e8e4,.03],amb:.8,pl:[0xf4fff4,.35],hum:38,water:1,item:'Boia',need:3,ents:[]},
 {id:'37.1',name:'LEVEL 37.1',sub:'Deep Poolrooms',type:'maze',big:[[9,9,0],[8,10,0],[11,11,0,'o']],n:13,wallH:6,wall:'tile',floor:'tile',ceil:'tile',fog:[0x03121a,.1],amb:.32,pl:[0x6fd8ff,.55],hum:30,flick:1,water:1,item:'Boia',need:3,ents:[['faceling',2],['angler',2],['smiler',1]]},
 {id:'43',name:'LEVEL 43',sub:'Water World',type:'maze',n:11,wallH:3.6,wall:'aq',floor:'aqf',ceil:'aqc',fog:[0x062a3a,.07],amb:.55,pl:[0x7fe0ff,1.1],hum:34,item:'Ingresso',need:3,ents:[['angler',2],['faceling',2],['smiler',1],['hairworm',2]]},
 {id:'45',name:'LEVEL 45',sub:'Floating Skyscrapers',type:'maze',n:10,wallH:3,wall:'office',floor:'tile',ceil:'ceil',fog:[0x050404,.07],amb:.35,pl:[0xffd9a0,1.1],hum:22,flick:1,item:'Xícara de café',need:3,ents:[['faceling',3],['smiler',2]]},
@@ -403,7 +403,7 @@ function genCourt(){GW=GH=27;grid=Array.from({length:GH},()=>Array(GW).fill(1));
   for(let k=0;k<22;k++){const x=ri(6,20),y=ri(6,20);if(Math.abs(x-13)>1&&Math.abs(y-13)>1)grid[y][x]=1}}
 function genOpen(n){GW=GH=n;grid=Array.from({length:GH},()=>Array(GW).fill(0));for(let i=0;i<GW;i++){grid[0][i]=grid[GH-1][i]=1;grid[i][0]=grid[i][GW-1]=1}
   for(let j=2;j<GH-2;j++)for(let i=2;i<GW-2;i++){if(Math.random()<.13&&!(i<5&&j<5))grid[j][i]=1}}
-let FORT=new Map();
+let FORT=new Map(),PITS=[];
 function genFort(){FORT=new Map();const a=10,b=17;
  for(let j=a-1;j<=b+1;j++)for(let i=a-1;i<=b+1;i++)grid[j][i]=0;
  for(let i=a;i<=b;i++)for(const [x,y] of [[i,a],[i,b],[a,i],[b,i]]){grid[y][x]=1;FORT.set(x+','+y,'r')}
@@ -646,6 +646,8 @@ function loadLevel(i){
       else if(L.id==='7'){const h=edge?10:rnd(1.4,3.2);const rk=new THREE.Mesh(new THREE.DodecahedronGeometry(T*.6,0),new THREE.MeshStandardMaterial({color:0x2a3138,roughness:1,flatShading:true}));rk.scale.set(1,h/(T*.6)*.9,1);rk.position.set(x,h*.3-.4,z);rk.rotation.y=rnd(0,6);S.add(rk)}
       else{const h=edge?12:rnd(6,10);const t=cyl(.3,.4,h,new THREE.MeshStandardMaterial({map:tex('bark'),roughness:1}));t.position.set(x,h/2,z);S.add(t);for(let q=0;q<3;q++){const c=new THREE.Mesh(new THREE.ConeGeometry(1.7-q*.3,h*.45,7),mat(0x0d2a10));c.position.set(x,h*(.45+q*.22),z);S.add(c)}}
     });
+    if(L.id==='104'){PITS=[];const fr=[];for(let j=2;j<GH-2;j++)for(let k=2;k<GW-2;k++)if(!solid(k,j)&&!(k>=8&&k<=19&&j>=8&&j<=19)&&k+j>9)fr.push([k,j]);
+      for(let q=0;q<9&&fr.length;q++){const [k,j]=fr.splice(ri(0,fr.length-1),1)[0];const [px,pz]=ctr(k,j);PITS.push({x:px,z:pz,r:2.6});const pd=new THREE.Mesh(new THREE.CircleGeometry(2.6,20),new THREE.MeshStandardMaterial({color:0x050403,roughness:.15,metalness:.2}));pd.rotation.x=-Math.PI/2;pd.position.set(px,.04,pz);S.add(pd)}}
     if(L.id==='104'){const a=10,b=17,cx=(a+b+1)/2*T;const fm=new THREE.Mesh(new THREE.PlaneGeometry((b-a+1)*T,(b-a+1)*T),new THREE.MeshStandardMaterial({map:tex('fortf104',4,4),roughness:1}));fm.rotation.x=-Math.PI/2;fm.position.set(cx,.03,cx);S.add(fm);
       const tm=new THREE.MeshStandardMaterial({map:tex('fort104',2,2),roughness:1});for(const [kx,kz] of [[a,a],[b,a],[a,b],[b,b]]){const tw=new THREE.Mesh(new THREE.CylinderGeometry(T*.62,T*.7,10,12),tm);tw.position.set((kx+.5)*T,5,(kz+.5)*T);S.add(tw);const rf=new THREE.Mesh(new THREE.ConeGeometry(T*.75,3,12),mat(0x2a2a32,{roughness:.9}));rf.position.set((kx+.5)*T,11.5,(kz+.5)*T);S.add(rf)}
       for(const [tx2,tz2] of [[11.6,11.6],[16.4,11.6],[11.6,16.4],[16.4,16.4]]){const bz=cyl(.25,.4,.8,mat(0x2a2622,{roughness:.8}));bz.position.set(tx2*T/1,.4,tz2*T/1);bz.position.set((tx2)*T-T*.0,.4,(tz2)*T);S.add(bz);const gl=glow(0xffa860,2.2);gl.position.set(tx2*T,1.2,tz2*T);S.add(gl);const pl2=new THREE.PointLight(0xffa860,1.1,15,2);pl2.position.set(tx2*T,1.8,tz2*T);S.add(pl2)}}
@@ -1093,7 +1095,7 @@ function drawMap(){
 const clk=new THREE.Clock();let tmG=0;
 function updatePlay(dt){
   tmG+=dt;levelT+=dt;totalT+=dt;
-  let spd=(L.speed||3.3)*UPG.spd;if(L.id==='104'){const pk=Math.floor(P.x/T),pj=Math.floor(P.z/T);if(!(pk>=10&&pk<=17&&pj>=10&&pj<=17))spd*=.6}let mv=0,tr=0;
+  let spd=(L.speed||3.3)*UPG.spd;if(L.id==='104'){const pk=Math.floor(P.x/T),pj=Math.floor(P.z/T);if(!(pk>=10&&pk<=17&&pj>=10&&pj<=17))spd*=.6;for(const q of PITS)if(Math.hypot(P.x-q.x,P.z-q.z)<q.r){spd*=.4;break}}let mv=0,tr=0;
   const wantRun=(keys.Shift||keys.shift)&&(keys.ArrowUp||keys.w||keys.W||JOY.y<-.25);
   if(STA.tired&&STA.v>.3)STA.tired=false;
   if(wantRun&&!STA.tired&&STA.v>0){spd*=1.6;STA.v=Math.max(0,STA.v-dt/(7*UPG.sta));if(STA.v<=0)STA.tired=true}else STA.v=Math.min(1,STA.v+dt/(STA.tired?5:3.5));
@@ -1376,7 +1378,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 120 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 121 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
