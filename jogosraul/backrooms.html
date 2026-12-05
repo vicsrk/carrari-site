@@ -885,13 +885,12 @@ function loadLevel(i){
     const dirsOpen=(k,j)=>{const o=[];if(!solid(k+2,j))o.push(0);if(!solid(k-1,j))o.push(Math.PI);if(!solid(k,j+2))o.push(Math.PI/2);if(!solid(k,j-1))o.push(-Math.PI/2);return o};
     const runs=[];for(let j=2;j<GH-3;j++)for(let k=2;k<GW-3;k++)if(clearB(k,j)&&dirsOpen(k,j).length)runs.push([k,j]);
     const ra=runs.length?runs.splice(ri(0,runs.length-1),1)[0]:null;const rb=ra?runs.filter(r=>Math.abs(r[1]-ra[1])>=3||Math.abs(r[0]-ra[0])>=3):[];const rc=rb.length?rb[ri(0,rb.length-1)]:null;
-    const sm=new THREE.MeshStandardMaterial({map:tex('tile37',2,1),roughness:.5,side:THREE.DoubleSide}),RO=3.7,RI=1.6,NS=24,GH2=.4;
+    const sm=new THREE.MeshStandardMaterial({map:tex('tile37',2,1),roughness:.5,side:THREE.DoubleSide}),RO=3.8,RI=1.5,NS=24,GH2=.4;
     const mk=(r,dir)=>{const cx=(r[0]+1)*T,cz=(r[1]+1)*T,h=dir>0?2.6:2.0,ds=dirsOpen(r[0],r[1]),ad=ds[ri(0,ds.length-1)],a0=ad-GH2,a1=a0+Math.PI*2,yb=dir>0?-.55:-.55-h-.4,top=L.wallH;
       STAIRS.push({cx,cz,ri:RI,ro:RO,a0,a1,a:a0,dir,h,gh:GH2,ad});
       const col=new THREE.Mesh(new THREE.CylinderGeometry(RI,RI,top-yb,28),sm);col.position.set(cx,(top+yb)/2,cz);S.add(col);
-      for(let i=0;i<NS;i++){const phi=a0+(i+.5)*(Math.PI*2/NS),tp=-.55+dir*(i+1)*h/NS,hh=Math.abs(tp-yb);const m=new THREE.Mesh(new THREE.BoxGeometry(RO-RI,hh,2*Math.PI*((RO+RI)/2)/NS*1.08),sm);m.position.set(cx+Math.cos(phi)*(RO+RI)/2,(tp+yb)/2,cz+Math.sin(phi)*(RO+RI)/2);m.rotation.y=-phi;S.add(m)}
-      const thc=Math.PI/2-ad,wall=new THREE.Mesh(new THREE.CylinderGeometry(RO,RO,top-yb,40,1,true,thc+GH2,Math.PI*2-2*GH2),sm);wall.position.set(cx,(top+yb)/2,cz);S.add(wall);
-      if(dir<0){const lw=new THREE.Mesh(new THREE.CylinderGeometry(RO,RO,-.55-yb,40,1,true),sm);lw.position.set(cx,(-.55+yb)/2,cz);S.add(lw);const bt=new THREE.Mesh(new THREE.CircleGeometry(RO,40),sm);bt.rotation.x=-Math.PI/2;bt.position.set(cx,yb+.02,cz);S.add(bt);
+      for(let i=0;i<NS;i++){const phi=a0+(i+.5)*(Math.PI*2/NS),tp=-.55+dir*(i+1)*h/NS,hh=.24;const m=new THREE.Mesh(new THREE.BoxGeometry(RO-RI,hh,2*Math.PI*((RO+RI)/2)/NS*1.08),sm);m.position.set(cx+Math.cos(phi)*(RO+RI)/2,tp-.12,cz+Math.sin(phi)*(RO+RI)/2);m.rotation.y=-phi;S.add(m)}
+            if(dir<0){const lw=new THREE.Mesh(new THREE.CylinderGeometry(RO,RO,-.55-yb,40,1,true),sm);lw.position.set(cx,(-.55+yb)/2,cz);S.add(lw);const bt=new THREE.Mesh(new THREE.CircleGeometry(RO,40),sm);bt.rotation.x=-Math.PI/2;bt.position.set(cx,yb+.02,cz);S.add(bt);
         const sh=new THREE.Shape();sh.moveTo(-W/2,-H/2);sh.lineTo(W/2,-H/2);sh.lineTo(W/2,H/2);sh.lineTo(-W/2,H/2);sh.lineTo(-W/2,-H/2);const hl=new THREE.Path();hl.absarc(cx-W/2,H/2-cz,RO,0,Math.PI*2,true);sh.holes.push(hl);
         const gm=new THREE.ShapeGeometry(sh),uv=gm.attributes.uv,ps=gm.attributes.position;for(let q=0;q<uv.count;q++)uv.setXY(q,(ps.getX(q)+W/2)/W,(ps.getY(q)+H/2)/H);fl.geometry=gm}};
     if(ra)mk(ra,1);if(rc)mk(rc,-1)}
@@ -1552,7 +1551,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 155 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 156 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
