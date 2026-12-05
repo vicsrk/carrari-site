@@ -111,7 +111,7 @@ const texCache={};
 function tex(kind,rx=1,ry=1){
   const k=kind+rx+'_'+ry; if(texCache[k])return texCache[k];
   const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
-  const base={yellow:'#c2ab3d',carpet:'#8c7c3a',ceil:'#b9b3a1',concrete:'#6e6e69',rust:'#6b3f22',metal:'#2c3034',office:'#7b8693',tile:'#dbe8e6',red:'#5c1010',asphalt:'#2b2b2d',grass:'#1c3b1b',house:'#8b7e6e',clay:'#cfc0a4',bark:'#3b2b1d',windows:'#2b2620',sky:'#000',garagef:'#5b5b58',garagec:'#44443f',garagew:'#6c6c66',hazard:'#d9b82a',aq:'#0f3d52',aqf:'#0a2230',aqc:'#12485e',exh:'#18231f',exhf:'#0e1414',exhc:'#090d0e',grass2:'#5f9a42',wp:'#bfae86',wpf:'#4a8c90',wpc:'#2c3236',flood:'#8f8d80',tarpet:'#171513',plank:'#6a4a2a',tower:'#241f1a',mall:'#cfc9bb',mallf:'#a89f8a',mallc:'#2a2c2f',mansion:'#d9cdb0',woodf:'#8a5e3a',sand:'#cbbd9c',plain:'#8f7a66',hostel:'#d8d2b4',linol:'#7d6f55',pinks:'#f2b4c6',leaves:'#2a1612',dream:'#c8b4dc',dreamf:'#b4c8dc',pinkh:'#f6a6c6',plushf:'#f8dce6'}[kind]||'#777';
+  const base={yellow:'#c2ab3d',carpet:'#8c7c3a',ceil:'#b9b3a1',concrete:'#6e6e69',rust:'#6b3f22',metal:'#2c3034',office:'#7b8693',tile:'#dbe8e6',red:'#5c1010',asphalt:'#2b2b2d',grass:'#1c3b1b',house:'#8b7e6e',clay:'#cfc0a4',bark:'#3b2b1d',windows:'#2b2620',sky:'#000',garagef:'#5b5b58',garagec:'#44443f',garagew:'#6c6c66',hazard:'#d9b82a',aq:'#0f3d52',aqf:'#0a2230',aqc:'#12485e',exh:'#18231f',exhf:'#0e1414',exhc:'#090d0e',grass2:'#5f9a42',wp:'#bfae86',wpf:'#4a8c90',wpc:'#2c3236',flood:'#8f8d80',tarpet:'#171513',plank:'#6a4a2a',tower:'#241f1a',mall:'#cfc9bb',mallf:'#a89f8a',mallc:'#2a2c2f',mansion:'#d9cdb0',woodf:'#8a5e3a',sand:'#cbbd9c',plain:'#8f7a66',hostel:'#d8d2b4',linol:'#7d6f55',pinks:'#f2b4c6',leaves:'#2a1612',dream:'#c8b4dc',dreamf:'#b4c8dc',pinkh:'#f6a6c6',plushf:'#f8dce6',shipw:'#cfd3c6',shipf:'#1d3558',shipc:'#b4b7ae'}[kind]||'#777';
   g.fillStyle=base;g.fillRect(0,0,256,256);
   const speck=(n,a)=>{for(let i=0;i<n;i++){g.fillStyle=`rgba(${Math.random()<.5?0:255},${Math.random()<.5?0:255},${Math.random()<.5?0:255},${a*Math.random()})`;g.fillRect(Math.random()*256,Math.random()*256,2,2);}};
   if(kind==='yellow'){for(let x=0;x<256;x+=16){g.fillStyle='rgba(110,90,15,.28)';g.fillRect(x,0,3,256);g.fillStyle='rgba(255,240,150,.08)';g.fillRect(x+5,0,2,256)}speck(3000,.12);for(let i=0;i<6;i++){const r=g.createRadialGradient(Math.random()*256,Math.random()*256,2,Math.random()*256,Math.random()*256,60);r.addColorStop(0,'rgba(70,45,10,.25)');r.addColorStop(1,'rgba(70,45,10,0)');g.fillStyle=r;g.fillRect(0,0,256,256)}}
@@ -119,6 +119,9 @@ function tex(kind,rx=1,ry=1){
   else if(kind==='ceil'){g.strokeStyle='rgba(40,40,35,.7)';g.lineWidth=3;for(let i=0;i<=256;i+=64){g.beginPath();g.moveTo(i,0);g.lineTo(i,256);g.moveTo(0,i);g.lineTo(256,i);g.stroke()}speck(2500,.1)}
   else if(kind==='concrete'||kind==='asphalt'){speck(7000,.18);g.strokeStyle='rgba(0,0,0,.4)';for(let i=0;i<5;i++){g.beginPath();let x=Math.random()*256,y=Math.random()*256;g.moveTo(x,y);for(let j=0;j<6;j++){x+=rnd(-30,30);y+=rnd(-30,30);g.lineTo(x,y)}g.stroke()}}
   else if(kind==='rust'){for(let x=0;x<256;x+=4){g.fillStyle=`rgba(${ri(0,90)},${ri(0,40)},0,.25)`;g.fillRect(x,0,ri(1,4),256)}speck(3000,.15);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,120,256,10)}
+  else if(kind==='shipw'){g.fillStyle='#1a2c4a';g.fillRect(0,214,256,42);g.fillStyle='rgba(255,255,255,.06)';g.fillRect(0,0,256,6);g.strokeStyle='rgba(90,100,90,.35)';g.lineWidth=2;g.beginPath();g.moveTo(0,120);g.lineTo(256,120);g.stroke();g.fillStyle='#b0221e';g.font='bold 22px monospace';g.fillText('FR 104',150,70);g.fillText('FIRE',14,60);speck(2500,.08)}
+  else if(kind==='shipf'){speck(5000,.35);g.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<60;i++)g.fillRect(rnd(0,256),rnd(0,256),2,2)}
+  else if(kind==='shipc'){g.fillStyle='#e4e6de';g.fillRect(0,30,256,34);g.fillRect(0,150,256,22);g.fillStyle='#2a2c2a';for(let i=0;i<9;i++){g.fillRect(0,80+i*6,256,3)}g.fillStyle='rgba(0,0,0,.2)';g.fillRect(0,64,256,4);g.fillRect(0,172,256,4);speck(1500,.1)}
   else if(kind==='metal'){g.strokeStyle='rgba(120,130,140,.5)';g.lineWidth=2;for(let i=0;i<256;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i,256);g.moveTo(0,i);g.lineTo(256,i);g.stroke()}speck(3000,.12)}
   else if(kind==='office'){g.fillStyle='rgba(30,40,55,.35)';g.fillRect(0,150,256,106);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(0,146,256,4);speck(3500,.12)}
   else if(kind==='tile'){g.strokeStyle='#8db0ae';g.lineWidth=3;for(let i=0;i<=256;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i,256);g.moveTo(0,i);g.lineTo(256,i);g.stroke()}speck(1500,.08)}
@@ -218,6 +221,7 @@ const LV=[
 {id:'4',name:'LEVEL 4',sub:'Abandoned Office',type:'maze',n:10,wallH:3,wall:'office',floor:'carpet',ceil:'ceil',fog:[0x0a0d12,.09],amb:.5,pl:[0xdfe8ff,1.0],hum:50,flick:1,item:'Chave de sala',need:3,ents:[['faceling',3],['smiler',1],['clump',1],['wretch',1],['bact',1]]},
 {id:'6',name:'LEVEL 6',sub:'Lights Out',type:'maze',n:12,wallH:3.2,wall:'concrete',floor:'concrete',ceil:'concrete',fog:[0x000000,.12],amb:.03,pl:[0x000000,0],hum:26,item:'Interruptor',need:3,ents:[['smiler',5],['hound',1],['stealer',1],['duller',1],['membri',1]]},
 {id:'7',name:'LEVEL 7',sub:'Thalassophobia',type:'maze',n:11,wallH:3,wall:'flood',floor:'tarpet',ceil:'ceil',fog:[0x0a1512,.09],amb:.4,pl:[0xffe0a0,1.0],hum:30,flick:1,water:1,item:'Peça do barco',need:3,ents:[['angler',3],['smiler',1]]},
+{id:'17',name:'LEVEL 17',sub:'Corredor do Navio',type:'maze',n:10,wallH:2.5,wall:'shipw',floor:'shipf',ceil:'shipc',fog:[0x0a100e,.07],amb:.55,pl:[0xeaffee,1.25],hum:48,flick:1,item:'Válvula de casco',need:3,ents:[['imprint',3]]},
 {id:'33',name:'LEVEL 33',sub:'Empty Mall',type:'maze',n:11,wallH:4.5,wall:'mall',floor:'mallf',ceil:'mallc',fog:[0x15140f,.055],amb:.55,pl:[0xeaeeff,1.0],hum:40,flick:1,item:'Vale-presente',need:3,ents:[['smiler',2],['faceling',2],['stealer',1]]},
 {id:'37',name:'LEVEL 37',sub:'Poolrooms',type:'maze',n:10,wallH:4.2,wall:'tile',floor:'tile',ceil:'tile',fog:[0x9fd3d0,.035],amb:.75,pl:[0xbfffff,.3],hum:38,water:1,item:'Boia',need:3,ents:[['faceling',2],['smiler',2]]},
 {id:'43',name:'LEVEL 43',sub:'Water World',type:'maze',n:11,wallH:3.6,wall:'aq',floor:'aqf',ceil:'aqc',fog:[0x062a3a,.07],amb:.55,pl:[0x7fe0ff,1.1],hum:34,item:'Ingresso',need:3,ents:[['angler',2],['faceling',2],['smiler',1],['hairworm',2]]},
@@ -243,7 +247,7 @@ const LV=[
 {id:'188',name:'LEVEL 188',sub:'Courtyard of Windows',type:'court',wallH:14,wall:'windows',floor:'concrete',fog:[0x161c28,.045],amb:.55,pl:[0xffe0b0,1.1],hum:44,item:'Chave de quarto',need:3,ents:[['window',6]]},
 {id:'118',name:'LEVEL 118',sub:'Camp',type:'open',n:26,wallH:7,wall:'bark',floor:'grass',fog:[0x000000,.09],amb:.32,pl:[0xffd29a,2.2],hum:36,lamps:7,item:'Lampião',need:3,ents:[['hound',2],['faceling',2],['moth',4],['guide',4],['deer',2]]}
 ];
-const NAMES={membri:'Aranea',fog:'Fog',bact:'Bacteria (Howler)',wretch:'Wretch',party:'Partygoer',hairworm:'Hair Worm',clump:'Clump',duller:'Duller',smiler:'Smiler',hound:'Hound',stealer:'Skin-Stealer',tall:'Homem Alto',neander:'Neandertal',faceling:'Faceling',watcher:'Neighborhood Watch',window:'Window',anim:'Animation',moth:'Deathmoth',guide:'Light Guide',deer:'Cervo',angler:'Peixe-Abissal'};
+const NAMES={imprint:'Imprint',membri:'Aranea',fog:'Fog',bact:'Bacteria (Howler)',wretch:'Wretch',party:'Partygoer',hairworm:'Hair Worm',clump:'Clump',duller:'Duller',smiler:'Smiler',hound:'Hound',stealer:'Skin-Stealer',tall:'Homem Alto',neander:'Neandertal',faceling:'Faceling',watcher:'Neighborhood Watch',window:'Window',anim:'Animation',moth:'Deathmoth',guide:'Light Guide',deer:'Cervo',angler:'Peixe-Abissal'};
 
 /* ---------- three setup ---------- */
 const cv=$('c');
@@ -308,7 +312,7 @@ function placeDoors(n){DOORS=[];DS=new Set();RECTS=[];if(!n)return;
     const [a,b]=c.nb[ri(0,c.nb.length-1)],cx=(c.k+.5)*T,cz=(c.j+.5)*T;
     DOORS.push({i:c.k,j:c.j,dx:a,dz:b,cx,cz,fx:cx+a*T/2,fz:cz+b*T/2,open:false,ang:0,t:0,piv:null});DS.add(c.k+','+c.j)}}
 const LO={t:6,f:0};
-const DSTYLE={'6':{p:0x2e3236,i:0x1c1f22,f:0x1a1a1a,r:.5,m:.6,k:'steel'},'0':{p:0x8a7a4a,i:0x6e6038,f:0x5a4c20,r:.8,k:'wood'},'1':{p:0x7a7d80,i:0x55585a,f:0x3a3a3a,r:.5,m:.6,k:'steel'},'2':{p:0x6b3a22,i:0x4a2814,f:0x2a2a28,r:.6,m:.5,k:'hatch'},'3':{p:0x555a62,i:0x3a3f46,f:0x222226,r:.5,m:.6,k:'elec'},'4':{p:0x6a5038,i:0x54402c,f:0x3a3d44,r:.7,k:'office'},'974':{p:0xff9ec4,i:0xe070a0,f:0x8a2a50,r:.6,k:'wood'},'99':{p:0xc8a8e0,i:0xa088c0,f:0x504068,r:.5,k:'wood'},'65':{p:0x4a2a28,i:0x2a1614,f:0x140a08,r:.8,k:'wood'},'87':{p:0xe88cb0,i:0xc86890,f:0x6a2a48,r:.6,k:'wood'},'76':{p:0x6a5a44,i:0x4a3c2c,f:0x2a2218,r:.7,k:'wood'},'80':{p:0x6a6c70,i:0x4a4c50,f:0x2a2c30,r:.5,m:.6,k:'steel'},'29':{p:0x6a4a34,i:0x4a3220,f:0x2a1c10,r:.8,k:'wood'},'50':{p:0x8a6a4a,i:0x6a4a2a,f:0x3a2a1a,r:.7,k:'wood'},'72':{p:0xd8c8e8,i:0xb8a8c8,f:0x6a5a7a,r:.6,k:'wood'},'90':{p:0xf0ece0,i:0xd8d2c0,f:0x6a5a4a,r:.6,k:'wood'},'33':{p:0x8a8f96,i:0x6a6f76,f:0x3a3a3a,r:.4,m:.5,k:'steel'},'58':{p:0x3f8a86,i:0x2a6a66,f:0x2a2a28,r:.6,k:'pool'},'91':{p:0x6a5a46,i:0x4a3e30,f:0x3a3228,r:.9,k:'old'},'66':{p:0x1a2e2a,i:0x101c1a,f:0x0a1010,r:.5,m:.2,k:'pool'},'43':{p:0x1d6f8a,i:0x124a5e,f:0x0a2a38,r:.4,m:.3,k:'pool'},'37':{p:0xe8f2f0,i:0xbfd8d6,f:0x9fd3d0,r:.3,k:'pool'},'9':{p:0xf0efe8,i:0xd7d5cc,f:0x6a5a4a,r:.6,k:'house'},'94':{p:0xe7a59b,i:0xa8c8a0,f:0xd9c9a0,r:1,k:'clay'},'188':{p:0x3a2a1c,i:0x2a1c12,f:0x555555,r:.9,k:'old'},'118':{p:0x5a3d22,i:0x3d2814,f:0x3a2a18,r:1,k:'planks'}};
+const DSTYLE={'17':{p:0xc4c8bb,i:0xa4a89a,f:0x2a2e34,r:.5,m:.5,k:'steel'},'6':{p:0x2e3236,i:0x1c1f22,f:0x1a1a1a,r:.5,m:.6,k:'steel'},'0':{p:0x8a7a4a,i:0x6e6038,f:0x5a4c20,r:.8,k:'wood'},'1':{p:0x7a7d80,i:0x55585a,f:0x3a3a3a,r:.5,m:.6,k:'steel'},'2':{p:0x6b3a22,i:0x4a2814,f:0x2a2a28,r:.6,m:.5,k:'hatch'},'3':{p:0x555a62,i:0x3a3f46,f:0x222226,r:.5,m:.6,k:'elec'},'4':{p:0x6a5038,i:0x54402c,f:0x3a3d44,r:.7,k:'office'},'974':{p:0xff9ec4,i:0xe070a0,f:0x8a2a50,r:.6,k:'wood'},'99':{p:0xc8a8e0,i:0xa088c0,f:0x504068,r:.5,k:'wood'},'65':{p:0x4a2a28,i:0x2a1614,f:0x140a08,r:.8,k:'wood'},'87':{p:0xe88cb0,i:0xc86890,f:0x6a2a48,r:.6,k:'wood'},'76':{p:0x6a5a44,i:0x4a3c2c,f:0x2a2218,r:.7,k:'wood'},'80':{p:0x6a6c70,i:0x4a4c50,f:0x2a2c30,r:.5,m:.6,k:'steel'},'29':{p:0x6a4a34,i:0x4a3220,f:0x2a1c10,r:.8,k:'wood'},'50':{p:0x8a6a4a,i:0x6a4a2a,f:0x3a2a1a,r:.7,k:'wood'},'72':{p:0xd8c8e8,i:0xb8a8c8,f:0x6a5a7a,r:.6,k:'wood'},'90':{p:0xf0ece0,i:0xd8d2c0,f:0x6a5a4a,r:.6,k:'wood'},'33':{p:0x8a8f96,i:0x6a6f76,f:0x3a3a3a,r:.4,m:.5,k:'steel'},'58':{p:0x3f8a86,i:0x2a6a66,f:0x2a2a28,r:.6,k:'pool'},'91':{p:0x6a5a46,i:0x4a3e30,f:0x3a3228,r:.9,k:'old'},'66':{p:0x1a2e2a,i:0x101c1a,f:0x0a1010,r:.5,m:.2,k:'pool'},'43':{p:0x1d6f8a,i:0x124a5e,f:0x0a2a38,r:.4,m:.3,k:'pool'},'37':{p:0xe8f2f0,i:0xbfd8d6,f:0x9fd3d0,r:.3,k:'pool'},'9':{p:0xf0efe8,i:0xd7d5cc,f:0x6a5a4a,r:.6,k:'house'},'94':{p:0xe7a59b,i:0xa8c8a0,f:0xd9c9a0,r:1,k:'clay'},'188':{p:0x3a2a1c,i:0x2a1c12,f:0x555555,r:.9,k:'old'},'118':{p:0x5a3d22,i:0x3d2814,f:0x3a2a18,r:1,k:'planks'}};
 function doorDeco(piv,ds){
  const add=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);piv.add(o);return o};const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
  const brass=mat(0xc9a94a,{metalness:.8,roughness:.4}),steel=mat(0x9aa0a6,{metalness:.8,roughness:.35}),dd=mat(ds.i,{roughness:.9,metalness:ds.m||0});const k=ds.k;const both=fn=>{fn(1);fn(-1)};
@@ -483,6 +487,7 @@ function build(type){
     const seg=(vx,vy,r1,r2)=>{const L=Math.hypot(vx,vy);const c=cyl(r1,r2,L,nv);c.position.set(vx/2,vy/2,0);c.rotation.z=-Math.atan2(vx,vy);return c};
     for(let q=0;q<4;q++){const lg=new THREE.Group();lg.position.y=.9;const up=seg(.55,.65,.09,.075);lg.add(up);const lo=seg(.35,-1.55,.075,.05);lo.position.x+=.55;lo.position.y+=.65;lg.add(lo);const kn=sph(.085,nv);kn.position.set(.55,.65,0);lg.add(kn);const a=q/4*Math.PI*2+.4;lg.rotation.y=a;lg.userData.b=a;g.add(lg);SP.push(lg)}
     g.userData={sp:2.6,sight:13,spl:SP}}
+  else if(type==='imprint'){g=humanoid({h:1.8,col:0xaad4ff,hr:.1,arm:1,eyes:0});g.traverse(o=>{if(o.isMesh)o.material=new THREE.MeshBasicMaterial({color:0xaad4ff,transparent:true,opacity:.32,depthWrite:false})});g.userData.sp=0;g.userData.sight=0;g.userData.imprint=1}
   else if(type==='wretch'){g=humanoid({h:2.1,col:0x6a2420,hr:.11,hy:1.78,hu:.08,arm:1.15,eyes:0});g.userData.sp=2.0;g.userData.sight=13}
   else if(type==='duller'){g=humanoid({h:2.1,col:0x020202,hr:.1,arm:1.2,eyes:0});const U=g.userData;U.sp=1.9;U.sight=14}
   else if(type==='tall'){g=humanoid({h:3.5,col:0x040404,hr:.1,hy:2.4,hu:.07,arm:1.9,eyes:0});const U=g.userData;U.sp=1.6;U.sight=18;U.head.scale.set(.8,1.5,.8)}
@@ -779,18 +784,26 @@ function loadLevel(i){
 function spawnEnt(type,x,z,o={}){
   const g=build(type);g.position.set(x,0,z);S.add(g);
   const e={type,g,x,z,u:g.userData,ph:Math.random()*6,tile:null,tgt:null,hold:o.delay||0,orbit:o.orbit,horde:o.horde,y:type==='guide'?2.4:(type==='moth'?1.5:0),ay:0,last:-1,ox:x,oz:z};
-  if(o.delay)g.visible=false;ents.push(e);return e;
+  if(o.delay||type==='imprint')g.visible=false;ents.push(e);return e;
 }
 function updItems(){$('it').innerHTML=L.need?`${L.item}: <b>${got}/${L.need}</b>`:'Corra!'}
 
 /* ---------- entity AI ---------- */
 function tileOf(x,z){return [Math.floor(x/T),Math.floor(z/T)]}
+let TRL=[];
 function updateEnts(dt,tm){
   const [pi,pj]=tileOf(P.x,P.z);
   if(!dmap||(tm-dmap.t)>.35){dmap={d:bfs(Math.max(0,Math.min(GW-1,pi)),Math.max(0,Math.min(GH-1,pj)),40),t:tm}}
   let near=99;
+  if(TRL.lv!==L.id){TRL=[];TRL.lv=L.id}
+  if(state==='play'){TRL.push([tm,P.x,P.z,P.yaw]);while(TRL.length&&tm-TRL[0][0]>50)TRL.shift()}
   for(const e of ents){
     const u=e.u;
+    if(u.imprint){if(!e.dly)e.dly=rnd(6,24);const tt=tm-e.dly;let a=null;for(let q=TRL.length-1;q>=0;q--){if(TRL[q][0]<=tt){a=TRL[q];break}}
+      if(!a){e.g.visible=false;continue}
+      const mv=Math.hypot(a[1]-e.x,a[2]-e.z);e.g.visible=true;e.g.position.set(a[1],0,a[2]);e.g.rotation.y=a[3]+Math.PI;e.x=a[1];e.z=a[2];e.ph+=Math.min(mv*6,dt*14)||0;
+      if(u.legs){u.legs.forEach((l,q)=>{l.rotation.x=Math.sin(e.ph+(q%2?Math.PI:0))*(mv>.001?.6:0)});if(u.arms)u.arms.forEach((a2,q)=>a2.rotation.x=Math.sin(e.ph+(q%2?0:Math.PI))*(mv>.001?.5:0))}
+      continue}
     if(e.hold>0){e.hold-=dt;if(e.hold<=0){e.g.visible=true;if(e.horde)stingSnd()}else continue}
     const dx=P.x-e.x,dz=P.z-e.z,pd=Math.hypot(dx,dz);
     const hostile=e.type!=='deer';
@@ -1011,7 +1024,7 @@ function drawMap(){
   for(const f of furn){const ti=Math.floor(f.x/T),tj=Math.floor(f.z/T);if(EXP.v[tj]&&EXP.v[tj][ti]){mg.fillStyle=f.kind==='locker'?'#5aa0ff':'#ffb050';mg.fillRect(cx+(f.x/T-px0)*s-2.5,cx+(f.z/T-pz0)*s-2.5,5,5)}}
   for(const d of DOORS){if(EXP.v[d.j]&&EXP.v[d.j][d.i]){mg.fillStyle=d.open?'#8a6a3a':'#e0a040';mg.fillRect(cx+(d.cx/T-px0)*s-3,cx+(d.cz/T-pz0)*s-3,6,6)}}
   for(const e of ents){if(!e.g.visible)continue;const dx=(e.x/T-px0)*s,dz=(e.z/T-pz0)*s;if(Math.abs(dx)>cx-4||Math.abs(dz)>cx-4)continue;
-    const hostile=e.type!=='deer';const pulse=1+.35*Math.sin(performance.now()/180);
+    const hostile=e.type!=='deer'&&e.type!=='imprint';const pulse=1+.35*Math.sin(performance.now()/180);
     mg.fillStyle=hostile?'#ff2020':'#aaaaaa';mg.shadowColor=hostile?'#ff0000':'transparent';mg.shadowBlur=hostile?6:0;mg.beginPath();mg.arc(cx+dx,cx+dz,3.2*(hostile?pulse:1),0,7);mg.fill();mg.shadowBlur=0}
   const ang=Math.atan2(-Math.cos(P.yaw),-Math.sin(P.yaw));
   mg.save();mg.translate(cx,cx);mg.rotate(ang);mg.fillStyle=SKINS[OPT.skin|0].a;mg.beginPath();mg.moveTo(7,0);mg.lineTo(-5,-5);mg.lineTo(-3,0);mg.lineTo(-5,5);mg.closePath();mg.fill();mg.restore();
@@ -1130,6 +1143,7 @@ const BES=[
 {t:'deer',n:'Cervo',r:0,sp:'Média',dg:0,d:'Animal calmo que aparece nas sombras da floresta. Inofensivo, mas denuncia que algo está por perto.'},
 {t:'smiler',n:'Smiler',r:0,sp:'Média',dg:3,d:'Corpo escuro e um sorriso enorme que brilha no escuro. Aparece de repente e persegue de longe.'},
 {t:'neander',n:'Neandertal',r:2,sp:'Média',dg:4,d:'Homem de Neandertal de pele escura e sobrancelha pesada. Vive em tribo no parque aquático abandonado e caça com porrete.'},
+{t:'imprint',n:'Imprint',r:1,sp:'—',dg:1,d:'Vulto azulado de um explorador que já passou pelo Level 17. Repete exatamente os passos que você deu alguns segundos antes. Não interage e não ataca.'},
 {t:'membri',n:'Aranea',r:2,sp:'Rápida',dg:4,d:'Criatura azul-escura de quatro membros longos e dobrados como pernas de aranha, com uma mancha branca no peito. Corre de lado pelos corredores.'},
 {t:'fog',n:'Fog',r:2,sp:'Média',dg:3,d:'Não é um monstro: é só uma neblina espessa que se move sozinha. Quem é tocado por ela morre, sem aviso e sem motivo.'},
 {t:'bact',n:'Bacteria (Howler)',r:2,sp:'Rápida',dg:4,d:'Silhueta preta, altíssima e esquelética, com membros finos como gravetos e uma cabeça redonda com aba. Corre pelos corredores amarelos.'},
@@ -1220,7 +1234,7 @@ function updVM(dt,mv){const u=VM.userData;VM.visible=!HIDE.on;const m=mv?1:0;u.r
   if(s>0&&s<1)VM.position.y-=Math.sin(s*Math.PI)*.05}}
 function renderSkins(){const g=$('skg');g.innerHTML='';SKINS.forEach((s,i)=>{const d=document.createElement('div');d.className='sk'+(i===(OPT.skin|0)?' on':'');d.style.setProperty('--c',s.a);const c=document.createElement('canvas');c.width=90;c.height=120;drawSkin(c,s);d.appendChild(c);const t=document.createElement('div');t.textContent=s.n;t.style.cssText='text-align:center;margin-top:4px';d.appendChild(t);d.onclick=()=>{OPT.skin=i;saveOpt();applySkin();renderSkins()};g.appendChild(d)})}
 $('ss').onclick=()=>{renderSkins();$('skn').style.display='flex'};$('skb').onclick=()=>{$('skn').style.display='none'};
-const CODES={'0':'LBY-4821','1':'HAB-7305','2':'PIP-1962','3':'ELE-5547','4':'OFC-3318','37':'POL-9026','!':'RUN-6674','9':'SUB-2149','94':'MOT-8853','188':'JAN-4407','118':'CMP-7791','7':'MAR-3076','6':'LUZ-0606','43':'AQU-4343','66':'EXH-6666','91':'FLD-9191','63':'SKY-6363','45':'ARR-4545','33':'MAL-3333','60':'BAY-6060','90':'HOM-9090','72':'POO-7272','50':'HWY-5050','29':'HYP-2929','80':'HWY-8080','76':'HOS-7676','87':'TRP-8787','65':'FOG-6565','99':'ANE-9999','974':'KIT-0974','58':'WTR-5858'};
+const CODES={'17':'SHP-1717','0':'LBY-4821','1':'HAB-7305','2':'PIP-1962','3':'ELE-5547','4':'OFC-3318','37':'POL-9026','!':'RUN-6674','9':'SUB-2149','94':'MOT-8853','188':'JAN-4407','118':'CMP-7791','7':'MAR-3076','6':'LUZ-0606','43':'AQU-4343','66':'EXH-6666','91':'FLD-9191','63':'SKY-6363','45':'ARR-4545','33':'MAL-3333','60':'BAY-6060','90':'HOM-9090','72':'POO-7272','50':'HWY-5050','29':'HYP-2929','80':'HWY-8080','76':'HOS-7676','87':'TRP-8787','65':'FOG-6565','99':'ANE-9999','974':'KIT-0974','58':'WTR-5858'};
 const nrm=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
 $('cs').onclick=()=>{$('cmsg').textContent='';$('cod').style.display='flex'};$('cb').onclick=()=>{$('cod').style.display='none'};
 ['keydown','keyup'].forEach(n=>$('ci').addEventListener(n,e=>e.stopPropagation()));
@@ -1291,7 +1305,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 106 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 107 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
