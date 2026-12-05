@@ -1209,7 +1209,17 @@ const SKINS=[
 {n:'Soldado',j:'#4b5a3a',p:'#38432c',g:'#161616',a:'#9bd36a',gear:'helmet2'},
 {n:'Pijama',j:'#7fa8e0',p:'#5b86c4',g:'#f0f0f0',a:'#bfe0ff',gear:'cap'},
 {n:'Ninja',j:'#101014',p:'#0a0a0d',g:'#101014',a:'#ff3030',gear:'mask'},
-{n:'Dourado',j:'#d8b23a',p:'#8a6d1c',g:'#fff2b0',a:'#ffd84a',gear:'hood'}];
+{n:'Dourado',j:'#d8b23a',p:'#8a6d1c',g:'#fff2b0',a:'#ffd84a',gear:'hood'},
+{n:'Bombeiro',j:'#b8281f',p:'#2b2b2f',g:'#3a3a3a',a:'#ff6a3a',gear:'helmet'},
+{n:'Médico',j:'#e8f0f2',p:'#3f8f96',g:'#a8e0e6',a:'#7fe0f0',gear:'cap'},
+{n:'Mergulhador',j:'#1e5fa8',p:'#10243f',g:'#222222',a:'#40d0ff',gear:'helmet'},
+{n:'Detetive',j:'#8a6a46',p:'#4a3a2a',g:'#2a1c12',a:'#ffc060',gear:'cap'},
+{n:'Vampiro',j:'#2a0d2a',p:'#14081a',g:'#2a0d2a',a:'#d060ff',gear:'hood'},
+{n:'Astronauta',j:'#f0f0f0',p:'#d6d6d6',g:'#b8b8b8',a:'#60a8ff',gear:'helmet'},
+{n:'Pop rosa',j:'#f27fb0',p:'#c85a8e',g:'#ffffff',a:'#ff9ad0',gear:'none'},
+{n:'Fantasma',j:'#cfd8e0',p:'#aab4bd',g:'#ffffff',a:'#e0f4ff',gear:'hood'},
+{n:'Lenhador',j:'#a83a2a',p:'#2f3a4a',g:'#222222',a:'#ff8a5a',gear:'cap'},
+{n:'Esqueleto',j:'#e8e4d4',p:'#cfcab6',g:'#f4f0e0',a:'#ffffff',gear:'mask'}];
 function drawSkin(c,s){const g=c.getContext('2d'),w=c.width,h=c.height,cx=w/2,u=w/90;g.fillStyle='#111';g.fillRect(0,0,w,h);
  g.fillStyle=s.p;g.fillRect(cx-17*u,h*.62,14*u,h*.32);g.fillRect(cx+3*u,h*.62,14*u,h*.32);
  g.fillStyle=s.j;g.fillRect(cx-22*u,h*.34,44*u,h*.3);g.fillRect(cx-33*u,h*.36,11*u,h*.26);g.fillRect(cx+22*u,h*.36,11*u,h*.26);
@@ -1319,7 +1329,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 108 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 109 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
