@@ -214,9 +214,9 @@ const LV=[
 {id:'0',name:'LEVEL 0',sub:'The Lobby',type:'maze',n:10,wallH:3,wall:'yellow',floor:'carpet',ceil:'ceil',fog:[0x1a1508,.075],amb:.8,pl:[0xffe8a0,1.0],hum:58,flick:1,item:'Água de Amêndoa',need:4,ents:[['smiler',2],['hound',1],['stealer',1],['duller',1]]},
 {id:'1',name:'LEVEL 1',sub:'Habitable Zone',type:'garage',n:25,wallH:3.4,wall:'garagew',floor:'garagef',ceil:'garagec',fog:[0x060606,.085],amb:.45,pl:[0xfff2d8,1.3],hum:45,flick:1,item:'Peça de rádio',need:3,ents:[['smiler',2],['stealer',2],['hound',1]]},
 {id:'2',name:'LEVEL 2',sub:'Pipe Dreams',type:'maze',n:9,wallH:2.6,wall:'rust',floor:'metal',ceil:'rust',fog:[0x1a0d05,.1],amb:.4,pl:[0xffb070,1.3],hum:72,item:'Válvula',need:3,ents:[['stealer',3],['smiler',1],['clump',1]],steam:1},
-{id:'3',name:'LEVEL 3',sub:'Electrical Station',type:'maze',n:10,wallH:3.4,wall:'metal',floor:'concrete',ceil:'metal',fog:[0x020204,.12],amb:.3,pl:[0xaad0ff,1.1],hum:120,flick:2,item:'Fusível',need:3,ents:[['smiler',3],['hound',1]]},
-{id:'4',name:'LEVEL 4',sub:'Abandoned Office',type:'maze',n:10,wallH:3,wall:'office',floor:'carpet',ceil:'ceil',fog:[0x0a0d12,.09],amb:.5,pl:[0xdfe8ff,1.0],hum:50,flick:1,item:'Chave de sala',need:3,ents:[['faceling',3],['smiler',1]]},
-{id:'6',name:'LEVEL 6',sub:'Lights Out',type:'maze',n:12,wallH:3.2,wall:'concrete',floor:'concrete',ceil:'concrete',fog:[0x000000,.12],amb:.03,pl:[0x000000,0],hum:26,item:'Interruptor',need:3,ents:[['smiler',5],['hound',1],['stealer',1]]},
+{id:'3',name:'LEVEL 3',sub:'Electrical Station',type:'maze',n:10,wallH:3.4,wall:'metal',floor:'concrete',ceil:'metal',fog:[0x020204,.12],amb:.3,pl:[0xaad0ff,1.1],hum:120,flick:2,item:'Fusível',need:3,ents:[['smiler',3],['hound',1],['duller',1]]},
+{id:'4',name:'LEVEL 4',sub:'Abandoned Office',type:'maze',n:10,wallH:3,wall:'office',floor:'carpet',ceil:'ceil',fog:[0x0a0d12,.09],amb:.5,pl:[0xdfe8ff,1.0],hum:50,flick:1,item:'Chave de sala',need:3,ents:[['faceling',3],['smiler',1],['clump',1]]},
+{id:'6',name:'LEVEL 6',sub:'Lights Out',type:'maze',n:12,wallH:3.2,wall:'concrete',floor:'concrete',ceil:'concrete',fog:[0x000000,.12],amb:.03,pl:[0x000000,0],hum:26,item:'Interruptor',need:3,ents:[['smiler',5],['hound',1],['stealer',1],['duller',1]]},
 {id:'7',name:'LEVEL 7',sub:'Thalassophobia',type:'maze',n:11,wallH:3,wall:'flood',floor:'tarpet',ceil:'ceil',fog:[0x0a1512,.09],amb:.4,pl:[0xffe0a0,1.0],hum:30,flick:1,water:1,item:'Peça do barco',need:3,ents:[['angler',3],['smiler',1]]},
 {id:'33',name:'LEVEL 33',sub:'Empty Mall',type:'maze',n:11,wallH:4.5,wall:'mall',floor:'mallf',ceil:'mallc',fog:[0x15140f,.055],amb:.55,pl:[0xeaeeff,1.0],hum:40,flick:1,item:'Vale-presente',need:3,ents:[['smiler',2],['faceling',2],['stealer',1]]},
 {id:'37',name:'LEVEL 37',sub:'Poolrooms',type:'maze',n:10,wallH:4.2,wall:'tile',floor:'tile',ceil:'tile',fog:[0x9fd3d0,.035],amb:.75,pl:[0xbfffff,.3],hum:38,water:1,item:'Boia',need:3,ents:[['faceling',2],['smiler',2]]},
@@ -448,11 +448,11 @@ function dress(g,type){const U=g.userData,M=(c,r)=>mat(c,{roughness:r||.9}),B=c=
 function build(type){
   let g;
   if(type==='smiler'){g=humanoid({h:1.85,col:0x0b0b0e,hr:.105,grin:1,arm:1.35});g.userData.sp=2.7;g.userData.sight=10}
-  else if(type==='clump'){g=new THREE.Group();const sk=mat(0xd0903a,{roughness:.85}),sk2=mat(0xb87a2e,{roughness:.85});
+  else if(type==='clump'){g=new THREE.Group();const LM=[];const sk=mat(0xd0903a,{roughness:.85}),sk2=mat(0xb87a2e,{roughness:.85});
     for(let q=0;q<7;q++){const b=sph(rnd(.22,.34),q%2?sk:sk2,1,rnd(.8,1.2),rnd(1,1.5));b.position.set(rnd(-.35,.35),rnd(.4,.9),rnd(-.35,.35));b.rotation.set(rnd(0,3),rnd(0,3),rnd(0,3));g.add(b)}
-    for(let q=0;q<9;q++){const l=cyl(.05,.035,rnd(.8,1.2),sk);const a=rnd(0,6.28);l.position.set(Math.cos(a)*.4,.5,Math.sin(a)*.4);l.rotation.z=Math.cos(a)*(1.1+rnd(0,.5));l.rotation.x=-Math.sin(a)*(1.1+rnd(0,.5));g.add(l);const h2=sph(.06,sk2,1,.6,1.3);h2.position.set(Math.cos(a)*.95,.1+rnd(0,.15),Math.sin(a)*.95);g.add(h2)}
+    for(let q=0;q<9;q++){const l=cyl(.05,.035,rnd(.8,1.2),sk);const a=rnd(0,6.28);l.position.set(Math.cos(a)*.4,.5,Math.sin(a)*.4);l.rotation.z=Math.cos(a)*(1.1+rnd(0,.5));l.rotation.x=-Math.sin(a)*(1.1+rnd(0,.5));l.userData.bz=l.rotation.z;l.userData.bx=l.rotation.x;LM.push(l);g.add(l);const h2=sph(.06,sk2,1,.6,1.3);h2.position.set(Math.cos(a)*.95,.1+rnd(0,.15),Math.sin(a)*.95);g.add(h2)}
     for(let q=0;q<2;q++){const hd=sph(.12,sk,1,1.1,1);hd.position.set(rnd(-.2,.2),rnd(.8,1.1),rnd(-.2,.2));g.add(hd)}
-    g.scale.setScalar(1.15);g.userData={sp:1.7,sight:12}}
+    g.scale.setScalar(1.15);g.userData={sp:1.7,sight:12,limbs:LM}}
   else if(type==='duller'){g=humanoid({h:2.1,col:0x020202,hr:.1,arm:1.2,eyes:0});const U=g.userData;U.sp=1.9;U.sight=14}
   else if(type==='tall'){g=humanoid({h:3.5,col:0x040404,hr:.1,hy:2.4,hu:.07,arm:1.9,eyes:0});const U=g.userData;U.sp=1.6;U.sight=18;U.head.scale.set(.8,1.5,.8)}
   else if(type==='stealer'){g=humanoid({h:2.5,col:0xd4bc62,hr:.075,hy:1.6,hu:.06,arm:1.5,eyes:0});const U=g.userData;U.sp=2.3;U.sight=9;U.head.scale.set(.85,1.8,.85);
@@ -803,6 +803,7 @@ function updateEnts(dt,tm){
     if(u.swim){e.g.rotation.z=Math.sin(tm*3+e.ph)*.07;e.g.position.y=-.15+Math.sin(tm*2+e.ph)*.08}
     if(u.legs&&!u.step&&!u.four&&e.tgt&&e.y===0)e.g.position.y=Math.abs(Math.sin(ph))*.06;
     if(u.legs){u.legs.forEach((l,q)=>{l.rotation.x=Math.sin(ph+(q%2?Math.PI:0)+(u.four&&q>1?1.6:0))*(u.four?.7:.6)});if(u.arms)u.arms.forEach((a,q)=>a.rotation.x=Math.sin(ph+(q%2?0:Math.PI))*.5)}
+    if(u.limbs){u.limbs.forEach((l,q)=>{l.rotation.z=l.userData.bz+Math.sin(ph*1.3+q*1.7)*.35;l.rotation.x=l.userData.bx+Math.cos(ph*1.1+q*2.3)*.35});e.g.scale.set(1.15,1.15*(1+Math.sin(ph*1.2)*.07),1.15);e.g.position.y=Math.abs(Math.sin(ph*.6))*.12}
     if(u.eye){e.g.rotation.y=Math.atan2(dx,dz)}
     if(ign){let sr=HIDE.mode==='under'?3.2:2.4,st=HIDE.mode==='under'?3:5;if(UQ.loud>0){sr=9;st=2}if(hostile&&pd<sr){e.sn=(e.sn||0)+dt;if(e.sn>st&&state==='play'){HIDE.on=false;$('hid').style.display='none';caught(e);return}}else e.sn=0}
     else if(hostile&&pd<.9&&!(e.stun>0)&&state==='play'){caught(e);return}
@@ -1244,7 +1245,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 96 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 97 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
