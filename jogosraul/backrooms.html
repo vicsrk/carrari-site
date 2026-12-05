@@ -475,11 +475,9 @@ function build(type){
     g.scale.setScalar(1.15);g.userData={sp:1.7,sight:12,limbs:LM}}
   else if(type==='bact'){g=humanoid({h:3.0,col:0x0a0806,hr:.09,hy:1.1,hu:.03,arm:1.3,eyes:0});g.userData.sp=2.6;g.userData.sight=14}
   else if(type==='fog'){g=new THREE.Group();const PF=[];const fm=()=>new THREE.MeshBasicMaterial({color:0xc4a692,transparent:true,opacity:.2,depthWrite:false});
-    for(let q=0;q<16;q++){const p=sph(rnd(.4,.8),fm(),1,rnd(.9,1.6),1);p.position.set(rnd(-.5,.5),rnd(.5,1.9),rnd(-.5,.5));p.userData.b=p.scale.clone();p.userData.o=rnd(0,6);g.add(p);PF.push(p)}
-    const cr=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,2.1,8),new THREE.MeshBasicMaterial({color:0x1a0f0c,transparent:true,opacity:.55,depthWrite:false}));cr.position.y=1.05;g.add(cr);const hd=sph(.2,new THREE.MeshBasicMaterial({color:0x1a0f0c,transparent:true,opacity:.55,depthWrite:false}),1,1.2,1);hd.position.y=2.2;g.add(hd);
-    for(const sx of [-1,1]){const e=sph(.035,new THREE.MeshBasicMaterial({color:0xffb060}));e.position.set(sx*.08,2.25,.17);g.add(e)}
+    for(let q=0;q<16;q++){const p=sph(rnd(.4,.8),fm(),1,rnd(.9,1.6),1);p.position.set(rnd(-.7,.7),rnd(.4,1.9),rnd(-.7,.7));p.userData.b=p.scale.clone();p.userData.o=rnd(0,6);g.add(p);PF.push(p)}
     for(let q=0;q<6;q++){const w=new THREE.Mesh(new THREE.ConeGeometry(.12,rnd(1.2,2),5),fm());w.position.set(rnd(-.8,.8),rnd(.3,1),rnd(-.8,.8));w.rotation.set(rnd(-.5,.5),0,rnd(-.8,.8));g.add(w)}
-    g.userData={sp:1.5,sight:16,puffs:PF}}
+    g.userData={sp:1.2,sight:11,puffs:PF}}
   else if(type==='wretch'){g=humanoid({h:2.1,col:0x6a2420,hr:.11,hy:1.78,hu:.08,arm:1.15,eyes:0});g.userData.sp=2.0;g.userData.sight=13}
   else if(type==='duller'){g=humanoid({h:2.1,col:0x020202,hr:.1,arm:1.2,eyes:0});const U=g.userData;U.sp=1.9;U.sight=14}
   else if(type==='tall'){g=humanoid({h:3.5,col:0x040404,hr:.1,hy:2.4,hu:.07,arm:1.9,eyes:0});const U=g.userData;U.sp=1.6;U.sight=18;U.head.scale.set(.8,1.5,.8)}
@@ -857,7 +855,7 @@ function drawFace(type,cv0){
     g.fillStyle='#f4f2ea';for(let k=0;k<=34;k++){const t=k/34,[x,y]=MP(t,0),w=4+4*Math.sin(t*Math.PI),h=20+26*Math.sin(t*Math.PI);g.beginPath();g.moveTo(x-w,y+6);g.lineTo(x+rnd(-1,1),y-h);g.lineTo(x+w,y+6);g.fill()}
     for(let k=0;k<=30;k++){const t=k/30,[x,y]=MP(t,-34-30*Math.sin(t*Math.PI)),w=3+3*Math.sin(t*Math.PI),h=10+14*Math.sin(t*Math.PI);g.beginPath();g.moveTo(x-w,y);g.lineTo(x,y+h);g.lineTo(x+w,y);g.fill()}
     g.globalCompositeOperation='source-over';
-  }else if(type==='fog'){const gr=g.createRadialGradient(cx,cy,10,cx,cy,230);gr.addColorStop(0,'rgba(210,175,150,.9)');gr.addColorStop(1,'rgba(60,35,28,0)');g.fillStyle=gr;g.fillRect(0,0,480,360);g.fillStyle='#1a0f0c';g.beginPath();g.ellipse(cx,cy-20,55,110,0,0,7);g.fill();g.fillStyle='#ffb060';for(const s of [-1,1]){g.beginPath();g.ellipse(cx+s*26,cy-50,10,7,0,0,7);g.fill()}
+  }else if(type==='fog'){const gr=g.createRadialGradient(cx,cy,10,cx,cy,230);gr.addColorStop(0,'rgba(210,175,150,.9)');gr.addColorStop(1,'rgba(60,35,28,0)');g.fillStyle=gr;g.fillRect(0,0,480,360);g.fillStyle='rgba(200,165,140,.6)';g.fillRect(0,0,480,360)
   }else if(type==='bact'){g.fillStyle='#0a0806';g.fillRect(cx-8,cy-30,16,260);g.beginPath();g.ellipse(cx,cy-100,70,18,0,0,7);g.fill();g.beginPath();g.ellipse(cx,cy-125,38,32,0,0,7);g.fill();g.strokeStyle='#0a0806';g.lineWidth=5;for(let i=0;i<14;i++){g.beginPath();g.moveTo(cx+rnd(-12,12),cy-60+i*8);g.lineTo(cx+rnd(-190,190),cy+rnd(-100,200));g.stroke()}g.fillStyle='rgba(255,230,120,.1)';g.fillRect(0,0,480,360)
   }else if(type==='wretch'){g.fillStyle='#4a1510';g.beginPath();g.ellipse(cx,cy-40,95,125,0,0,7);g.fill();g.fillStyle='#7a2a22';g.beginPath();g.ellipse(cx,cy-40,80,110,0,0,7);g.fill();g.fillStyle='#000';for(const s of [-1,1]){g.beginPath();g.ellipse(cx+s*34,cy-80,14,9,0,0,7);g.fill()}g.fillStyle='#aebbd2';g.fillRect(cx-55,cy+5,110,30);g.fillStyle='#222';for(let i=-5;i<=5;i++)g.fillRect(cx+i*10,cy+5,2,30);g.fillStyle='#6a2018';g.fillRect(cx-35,cy+60,70,170);g.fillStyle='rgba(60,20,0,.3)';g.fillRect(0,0,480,40)
   }else if(type==='party'){g.fillStyle='#7d9230';g.fillRect(cx-70,cy-120,140,330);g.fillStyle='#e2a63c';g.beginPath();g.ellipse(cx,cy-120,70,90,0,0,7);g.fill();g.fillStyle='#2a1a08';for(const s of [-1,1]){g.beginPath();g.arc(cx+s*28,cy-130,11,0,7);g.fill()}g.fillRect(cx-35,cy-80,70,8);g.fillStyle='#d01820';g.beginPath();g.ellipse(cx+190,cy-170,50,62,0,0,7);g.fill();g.fillStyle='rgba(60,20,0,.3)';g.fillRect(0,0,480,40)
@@ -1125,7 +1123,7 @@ const BES=[
 {t:'deer',n:'Cervo',r:0,sp:'Média',dg:0,d:'Animal calmo que aparece nas sombras da floresta. Inofensivo, mas denuncia que algo está por perto.'},
 {t:'smiler',n:'Smiler',r:0,sp:'Média',dg:3,d:'Corpo escuro e um sorriso enorme que brilha no escuro. Aparece de repente e persegue de longe.'},
 {t:'neander',n:'Neandertal',r:2,sp:'Média',dg:4,d:'Homem de Neandertal de pele escura e sobrancelha pesada. Vive em tribo no parque aquático abandonado e caça com porrete.'},
-{t:'fog',n:'Fog',r:2,sp:'Média',dg:3,d:'Neblina espessa de cor de poeira que se move contra o vento. Dentro dela há uma sombra alta com dois olhos laranja.'},
+{t:'fog',n:'Fog',r:2,sp:'Média',dg:3,d:'Não é um monstro: é só uma neblina espessa que se move sozinha. Quem é tocado por ela morre, sem aviso e sem motivo.'},
 {t:'bact',n:'Bacteria (Howler)',r:2,sp:'Rápida',dg:4,d:'Silhueta preta, altíssima e esquelética, com membros finos como gravetos e uma cabeça redonda com aba. Corre pelos corredores amarelos.'},
 {t:'wretch',n:'Wretch',r:2,sp:'Média',dg:4,d:'Humanoide de pele vermelha e brilhante, pescoço longo e enrugado e um sorriso de dentes pálidos. Fica parado na penumbra até você virar as costas.'},
 {t:'party',n:'Partygoer',r:1,sp:'Lenta',dg:2,d:'Figura de tubo verde com rosto desenhado e um balão vermelho. Flutua sorrindo pelas salas vazias e se aproxima de quem está sozinho.'},
@@ -1285,7 +1283,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 103 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 104 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
