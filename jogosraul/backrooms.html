@@ -876,7 +876,10 @@ function loadLevel(i){
     const cand=[];for(let j=1;j<GH-1;j++)for(let k=1;k<GW-1;k++){if(!solid(k,j))continue;for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){if(!solid(k+dx,j+dz)&&k+dx>0&&j+dz>0&&k+dx<GW-1&&j+dz<GH-1)cand.push([k,j,dx,dz])}}
     let nw=0;for(let q=0;q<26&&cand.length;q++){const [k,j,dx,dz]=cand.splice(ri(0,cand.length-1),1)[0];const [bx,bz]=ctr(k,j);const px=bx+dx*(T/2+.03),pz=bz+dz*(T/2+.03);
       const pn=new THREE.Mesh(new THREE.PlaneGeometry(3.4,2.6),wm);pn.position.set(px,2.2,pz);pn.rotation.y=Math.atan2(dx,dz);S.add(pn);
-      if(nw<9){const pl=new THREE.PointLight(0xffe6b0,2.8,18);pl.position.set(px+dx*1.4,2.2,pz+dz*1.4);S.add(pl);nw++}}}
+      if(nw<9){const pl=new THREE.PointLight(0xffe6b0,2.8,18);pl.position.set(px+dx*1.4,2.2,pz+dz*1.4);S.add(pl);nw++}}
+    const dm=new THREE.MeshBasicMaterial({color:0x0a0a0c}),dg=new THREE.PlaneGeometry(.7,.7);let ng=0;
+    for(let q=0;q<cand.length&&ng<10;q++){const [k,j,dx,dz]=cand[q];if(Math.random()<.5)continue;const [bx,bz]=ctr(k,j);ng++;
+      for(const yy of [3.1,2.2])for(const o of [-1.5,-.5,.5,1.5]){const m=new THREE.Mesh(dg,dm);m.position.set(bx+dx*(T/2+.02)+(dx?0:o),yy,bz+dz*(T/2+.02)+(dz?0:o));m.rotation.y=Math.atan2(dx,dz);S.add(m)}}}
   if(L.id==='90'){const dc=[],dr=bfs(1,1);for(let j=1;j<GH-1;j++)for(let k=1;k<GW-1;k++)if(!solid(k,j)&&dr[j][k]>2)dc.push([k,j]);
     const wd=mat(0x6a4426,{roughness:.8}),lt=mat(0xf2f0e6,{roughness:.9}),sf=mat(0x7a3b3b,{roughness:.9}),bs=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
     for(let q=0;q<14&&dc.length;q++){const [k,j]=dc.splice(ri(0,dc.length-1),1)[0];const [bx,bz]=ctr(k,j);const g=new THREE.Group(),typ=q%4;
@@ -1530,7 +1533,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 151 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 152 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
