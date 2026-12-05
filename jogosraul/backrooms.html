@@ -410,13 +410,12 @@ function dress(g,type){const U=g.userData,M=(c,r)=>mat(c,{roughness:r||.9}),B=c=
   const fingers=(len,m,n)=>{n=n||4;const La=U.h*.42*U.al;for(const a of U.arms)for(let i=0;i<n;i++){const k=i-n/2+.5;a.add(cone(.013,len,m,k*.022,-La-len/2+.02,.01*(i%2),Math.PI,k*.12))}};
   const hang=(m,len,n)=>{const La=U.h*.42*U.al;for(const a of U.arms)for(let i=0;i<n;i++)a.add(cone(.02,len,m,rnd(-.03,.03),-La*(.3+i*.2),rnd(-.03,.03),Math.PI,rnd(-.3,.3)))};
   const ribs=(n,x,y,z0,dz,m,len)=>{for(let k=0;k<n;k++)for(const s of [-1,1]){const r=new THREE.Mesh(new THREE.BoxGeometry(.012,len,.03),m);r.position.set(s*x,y,z0+k*dz);r.rotation.z=s*.5;g.add(r)}};
-  if(type==='smiler'){const dk=M(0x0b0b0e);U.head.scale.x*=1.4;U.head.scale.y*=.9;fingers(.34,dk,5);hang(dk,.5,3);const wm=B(0xffffff);for(const sx of [-1,1]){const e=new THREE.Mesh(new THREE.BoxGeometry(.05,.012,.01),wm);e.position.set(sx*.055,.04,.105);e.rotation.z=-sx*.35;U.head.add(e)}
+  if(type==='smiler'){const dk=M(0x0b0b0e);U.head.scale.x*=1.4;U.head.scale.y*=.9;fingers(.34,dk,5);hang(dk,.5,3);const wm=B(0xffffff);for(const sx of [-1,1]){const e=sph(.026,wm);e.position.set(sx*.055,.04,.1);U.head.add(e)}
     const gl=glow(0xffffff,.5);gl.position.set(0,.04,.12);U.head.add(gl)}
   else if(type==='tall'){const dk=M(0x040404);fingers(.55,dk,4);const nk=cyl(.035,.045,U.h*.12,dk);nk.position.y=U.h*.85;g.add(nk);hang(dk,.9,3)}
-  else if(type==='stealer'){const sk=M(0xcfa99a),red=M(0x8a1a14,.6);fingers(.42,sk,4);ribs(5,.1,U.h*.64,-.02,.0,bone,.1);for(let k=0;k<5;k++)for(const s of [-1,1]){const r=new THREE.Mesh(new THREE.BoxGeometry(.012,.09,.03),bone);r.position.set(s*.115,U.h*.58+k*.04,.03);r.rotation.z=s*.35;g.add(r)}
+  else if(type==='stealer'){const sk=M(0xd4bc62),red=M(0x8a1a14,.6);fingers(.42,sk,4);ribs(5,.1,U.h*.64,-.02,.0,bone,.1);for(let k=0;k<5;k++)for(const s of [-1,1]){const r=new THREE.Mesh(new THREE.BoxGeometry(.012,.09,.03),bone);r.position.set(s*.115,U.h*.58+k*.04,.03);r.rotation.z=s*.35;g.add(r)}
     for(let q=0;q<4;q++){const p=sph(rnd(.03,.05),red,1,1,.3);p.position.set(rnd(-.08,.08),U.h*rnd(.55,.72),.12);g.add(p)}}
-  else if(type==='faceling'){const dk=B(0x120c0a),sk=M(0xcdb7a6),H=U.head,hr=U.hr;for(let q=0;q<5;q++){const e=sph(rnd(.012,.025),dk);e.position.set(rnd(-.7,.7)*hr,rnd(-.6,.7)*hr,hr*.9);H.add(e)}
-    const mo=new THREE.Mesh(new THREE.BoxGeometry(.07,.012,.01),dk);mo.position.set(hr*.45,-hr*.35,hr*.95);mo.rotation.z=1.2;H.add(mo);for(const [x,y] of [[-.95,.1],[.8,.5]]){const ea=sph(.03,sk,.5,1,1);ea.position.set(x*hr,y*hr,.2*hr);H.add(ea)}fingers(.3,sk,4)}
+  else if(type==='faceling'){const sk=M(0xd8c4b4,.35),H=U.head,hr=U.hr;H.material=sk;const nb=sph(hr*.12,sk,1,1.2,.8);nb.position.set(0,-hr*.1,hr*.98);H.add(nb);fingers(.3,sk,4)}
   else if(type==='neander'){const H=U.head,rd=B(0x8a1a10);for(const s of [-1,1]){const st=new THREE.Mesh(new THREE.BoxGeometry(.014,.09,.01),rd);st.position.set(s*.07,0,.14);st.rotation.z=s*.3;H.add(st)}
     const nc=new THREE.Mesh(new THREE.TorusGeometry(.12,.01,4,14),mat(0x4a3320,{roughness:1}));nc.rotation.x=Math.PI/2;nc.position.y=U.h*.78;g.add(nc);for(let k=0;k<5;k++){const a=-.9+k*.45;const bn=cone(.012,.07,bone,Math.sin(a)*.12,U.h*.745,Math.cos(a)*.12,Math.PI,0);g.add(bn)}}
   else if(type==='hound'){ribs(6,.2,.8,-.4,.15,bone,.2);for(const l of U.legs){const ln=-l.children[0].position.y*2;for(let k=-1;k<=1;k++)l.add(cone(.012,.1,bone,k*.03,-ln-.02,.1,Math.PI*.6,0))}
@@ -433,7 +432,7 @@ function dress(g,type){const U=g.userData,M=(c,r)=>mat(c,{roughness:r||.9}),B=c=
   else if(type==='window'){const w=B(0xeeeadc);for(const sx of [-1,1]){const pm=new THREE.Mesh(new THREE.BoxGeometry(.12,.14,.02),w);pm.position.set(sx*.3,1.5,.09);g.add(pm);for(let i=0;i<4;i++){const f=new THREE.Mesh(new THREE.BoxGeometry(.018,.15,.015),w);f.position.set(sx*.3+(i-1.5)*.028,1.65,.09);f.rotation.z=(i-1.5)*.06;g.add(f)}}
     const ck=B(0x1a0f08);for(const [x,y,r] of [[.25,1.6,.6],[-.2,.8,-.5],[.1,1.2,.2]]){const c=new THREE.Mesh(new THREE.BoxGeometry(.012,.5,.01),ck);c.position.set(x,y,.075);c.rotation.z=r;g.add(c)}
     const bd=B(0x5a0a0a);for(const x of [-.4,.15,.42]){const s=new THREE.Mesh(new THREE.PlaneGeometry(.045,rnd(.3,.6)),bd);s.position.set(x,1.4-rnd(0,.2),.07);g.add(s)}}
-  else if(type==='moth'){const dk=B(0x1a120c),rd=B(0xff3020);for(const wg of U.wings){const w=wg.children[0];for(const [x,y] of [[-.1,.08],[.1,-.07]]){const o=new THREE.Mesh(new THREE.CircleGeometry(.07,14),B(0xe8d8a0));o.position.set(x,y,.002);const p=new THREE.Mesh(new THREE.CircleGeometry(.035,12),dk);p.position.set(x,y,.003);w.add(o,p)}}
+  else if(type==='moth'){const dk=B(0x1a120c),rd=B(0xff3020);g.scale.setScalar(1.6);const sc=sph(.05,B(0xe6dcc0),1,1.3,.4);sc.position.set(0,.045,0);g.add(sc);for(const sx of [-1,1]){const eo=sph(.011,dk);eo.position.set(sx*.017,.058,.015);g.add(eo)}const jw=sph(.008,dk);jw.position.set(0,.028,.018);g.add(jw);for(const wg of U.wings){const w=wg.children[0];for(const [x,y] of [[-.1,.08],[.1,-.07]]){const o=new THREE.Mesh(new THREE.CircleGeometry(.07,14),B(0xe8d8a0));o.position.set(x,y,.002);const p=new THREE.Mesh(new THREE.CircleGeometry(.035,12),dk);p.position.set(x,y,.003);w.add(o,p)}}
     for(const sx of [-1,1]){g.add(cone(.012,.14,dk,sx*.03,-.04,.2,Math.PI/2+.3,sx*.4));const e=sph(.02,rd);e.position.set(sx*.05,.035,.14);g.add(e);for(let k=0;k<3;k++){const lg=cyl(.006,.004,.16,dk);lg.position.set(sx*.05,-.08,-.05+k*.06);lg.rotation.z=sx*.8;g.add(lg)}}}
   else if(type==='guide'){const wm=new THREE.MeshBasicMaterial({color:0xdff4ff,transparent:true,opacity:.45});for(let k=0;k<7;k++)g.add(cone(.02,rnd(.5,.9),wm,rnd(-.25,.25),-.3,rnd(-.1,.1),Math.PI,rnd(-.2,.2)));for(const [x,y] of [[-.12,.18],[.12,.18],[0,.28]]){const e=sph(.03,B(0xe8fbff));e.position.set(x,y,0);g.add(e)}}
 }
@@ -441,8 +440,8 @@ function build(type){
   let g;
   if(type==='smiler'){g=humanoid({h:1.85,col:0x0b0b0e,hr:.105,grin:1,arm:1.35});g.userData.sp=2.7;g.userData.sight=10}
   else if(type==='tall'){g=humanoid({h:3.5,col:0x040404,hr:.1,hy:2.4,hu:.07,arm:1.9,eyes:0});const U=g.userData;U.sp=1.6;U.sight=18;U.head.scale.set(.8,1.5,.8)}
-  else if(type==='stealer'){g=humanoid({h:2.5,col:0xcfa99a,hr:.075,hy:1.6,hu:.06,arm:1.5,eyes:0});const U=g.userData;U.sp=2.3;U.sight=9;U.head.scale.set(.85,1.8,.85);
-    const fl=mat(0xe3c4b0,{roughness:.9,side:THREE.DoubleSide}),bk=new THREE.MeshBasicMaterial({color:0x050000}),wh=new THREE.MeshBasicMaterial({color:0xf4f4ee});
+  else if(type==='stealer'){g=humanoid({h:2.5,col:0xd4bc62,hr:.075,hy:1.6,hu:.06,arm:1.5,eyes:0});const U=g.userData;U.sp=2.3;U.sight=9;U.head.scale.set(.85,1.8,.85);
+    const fl=mat(0xe6d27a,{roughness:.9,side:THREE.DoubleSide}),bk=new THREE.MeshBasicMaterial({color:0x050000}),wh=new THREE.MeshBasicMaterial({color:0xf4f4ee});
     for(const a of U.arms)for(let k=0;k<3;k++){const f=new THREE.Mesh(new THREE.PlaneGeometry(.13,.38),fl);f.position.set(0,-.3-k*.35,0);f.rotation.y=k*1.1;a.add(f)}
     for(let k=0;k<5;k++){const f=new THREE.Mesh(new THREE.PlaneGeometry(.2,.55),fl);f.position.set((k-2)*.07,1.5,.1);f.rotation.y=(k-2)*.45;g.add(f)}
     for(const sx of [-1,1]){const eb=sph(.026,bk,1,1.3,.6);eb.position.set(sx*.034,.02,.062);U.head.add(eb);const e=sph(.012,wh,1,1.3,.6);e.position.set(sx*.034,.02,.075);U.head.add(e)}
@@ -1221,7 +1220,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 87 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 88 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
