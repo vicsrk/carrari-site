@@ -212,9 +212,9 @@ function pickSnd(){if(!AC)return;const o=AC.createOscillator();o.type='triangle'
 /* ---------- levels ---------- */
 const LV=[
 {id:'0',name:'LEVEL 0',sub:'The Lobby',type:'maze',n:10,wallH:3,wall:'yellow',floor:'carpet',ceil:'ceil',fog:[0x1a1508,.075],amb:.8,pl:[0xffe8a0,1.0],hum:58,flick:1,item:'Água de Amêndoa',need:4,ents:[['smiler',2],['hound',1],['stealer',1],['duller',1]]},
-{id:'1',name:'LEVEL 1',sub:'Habitable Zone',type:'garage',n:25,wallH:3.4,wall:'garagew',floor:'garagef',ceil:'garagec',fog:[0x060606,.085],amb:.45,pl:[0xfff2d8,1.3],hum:45,flick:1,item:'Peça de rádio',need:3,ents:[['smiler',2],['stealer',2],['hound',1],['hairworm',2]]},
+{id:'1',name:'LEVEL 1',sub:'Habitable Zone',type:'garage',n:25,wallH:3.4,wall:'garagew',floor:'garagef',ceil:'garagec',fog:[0x060606,.085],amb:.45,pl:[0xfff2d8,1.3],hum:45,flick:1,item:'Peça de rádio',need:3,ents:[['smiler',2],['stealer',2],['hound',1],['hairworm',2],['party',1]]},
 {id:'2',name:'LEVEL 2',sub:'Pipe Dreams',type:'maze',n:9,wallH:2.6,wall:'rust',floor:'metal',ceil:'rust',fog:[0x1a0d05,.1],amb:.4,pl:[0xffb070,1.3],hum:72,item:'Válvula',need:3,ents:[['stealer',3],['smiler',1],['clump',1]],steam:1},
-{id:'3',name:'LEVEL 3',sub:'Electrical Station',type:'maze',n:10,wallH:3.4,wall:'metal',floor:'concrete',ceil:'metal',fog:[0x020204,.12],amb:.3,pl:[0xaad0ff,1.1],hum:120,flick:2,item:'Fusível',need:3,ents:[['smiler',3],['hound',1],['duller',1]]},
+{id:'3',name:'LEVEL 3',sub:'Electrical Station',type:'maze',n:10,wallH:3.4,wall:'metal',floor:'concrete',ceil:'metal',fog:[0x020204,.12],amb:.3,pl:[0xaad0ff,1.1],hum:120,flick:2,item:'Fusível',need:3,ents:[['smiler',3],['hound',1],['duller',1],['party',1]]},
 {id:'4',name:'LEVEL 4',sub:'Abandoned Office',type:'maze',n:10,wallH:3,wall:'office',floor:'carpet',ceil:'ceil',fog:[0x0a0d12,.09],amb:.5,pl:[0xdfe8ff,1.0],hum:50,flick:1,item:'Chave de sala',need:3,ents:[['faceling',3],['smiler',1],['clump',1]]},
 {id:'6',name:'LEVEL 6',sub:'Lights Out',type:'maze',n:12,wallH:3.2,wall:'concrete',floor:'concrete',ceil:'concrete',fog:[0x000000,.12],amb:.03,pl:[0x000000,0],hum:26,item:'Interruptor',need:3,ents:[['smiler',5],['hound',1],['stealer',1],['duller',1]]},
 {id:'7',name:'LEVEL 7',sub:'Thalassophobia',type:'maze',n:11,wallH:3,wall:'flood',floor:'tarpet',ceil:'ceil',fog:[0x0a1512,.09],amb:.4,pl:[0xffe0a0,1.0],hum:30,flick:1,water:1,item:'Peça do barco',need:3,ents:[['angler',3],['smiler',1]]},
@@ -243,7 +243,7 @@ const LV=[
 {id:'188',name:'LEVEL 188',sub:'Courtyard of Windows',type:'court',wallH:14,wall:'windows',floor:'concrete',fog:[0x161c28,.045],amb:.55,pl:[0xffe0b0,1.1],hum:44,item:'Chave de quarto',need:3,ents:[['window',6]]},
 {id:'118',name:'LEVEL 118',sub:'Camp',type:'open',n:26,wallH:7,wall:'bark',floor:'grass',fog:[0x000000,.09],amb:.32,pl:[0xffd29a,2.2],hum:36,lamps:7,item:'Lampião',need:3,ents:[['hound',2],['faceling',2],['moth',4],['guide',4],['deer',2]]}
 ];
-const NAMES={hairworm:'Hair Worm',clump:'Clump',duller:'Duller',smiler:'Smiler',hound:'Hound',stealer:'Skin-Stealer',tall:'Homem Alto',neander:'Neandertal',faceling:'Faceling',watcher:'Neighborhood Watch',window:'Window',anim:'Animation',moth:'Deathmoth',guide:'Light Guide',deer:'Cervo',angler:'Peixe-Abissal'};
+const NAMES={party:'Partygoer',hairworm:'Hair Worm',clump:'Clump',duller:'Duller',smiler:'Smiler',hound:'Hound',stealer:'Skin-Stealer',tall:'Homem Alto',neander:'Neandertal',faceling:'Faceling',watcher:'Neighborhood Watch',window:'Window',anim:'Animation',moth:'Deathmoth',guide:'Light Guide',deer:'Cervo',angler:'Peixe-Abissal'};
 
 /* ---------- three setup ---------- */
 const cv=$('c');
@@ -448,6 +448,13 @@ function dress(g,type){const U=g.userData,M=(c,r)=>mat(c,{roughness:r||.9}),B=c=
 function build(type){
   let g;
   if(type==='smiler'){g=humanoid({h:1.85,col:0x0b0b0e,hr:.105,grin:1,arm:1.35});g.userData.sp=2.7;g.userData.sight=10}
+  else if(type==='party'){g=new THREE.Group();const gr=mat(0x7d9230,{roughness:.8,side:THREE.DoubleSide}),gd=mat(0x5a7324,{roughness:.8,side:THREE.DoubleSide}),yl=mat(0xe2a63c,{roughness:.7}),bk=new THREE.MeshBasicMaterial({color:0x2a1a08});
+    const bd=new THREE.Mesh(new THREE.CylinderGeometry(.13,.22,1.05,10,1,true),gr);bd.position.y=.25;g.add(bd);const sk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,.3,10,1,true),gd);sk.position.y=-.4;g.add(sk);
+    const hd=sph(.15,yl,1,1.25,.8);hd.position.set(0,.85,.02);g.add(hd);const tp=new THREE.Mesh(new THREE.CylinderGeometry(.12,.13,.14,10),gr);tp.position.y=.98;g.add(tp);
+    for(const sx of [-1,1]){const e=sph(.025,bk);e.position.set(sx*.055,.88,.115);g.add(e)}const mo=new THREE.Mesh(new THREE.BoxGeometry(.1,.016,.01),bk);mo.position.set(0,.77,.12);g.add(mo);
+    for(const sx of [-1,1]){const ar=cyl(.022,.02,.75,yl);ar.position.set(sx*.4,.45,0);ar.rotation.z=sx*1.35;g.add(ar);const ha=sph(.04,yl);ha.position.set(sx*.76,.4,0);g.add(ha)}
+    const st=cyl(.004,.004,.9,new THREE.MeshBasicMaterial({color:0xdddddd}));st.position.set(.9,.9,0);g.add(st);const bl=sph(.17,new THREE.MeshStandardMaterial({color:0xd01820,roughness:.25}),1,1.2,1);bl.position.set(.9,1.5,0);g.add(bl);
+    g.position.y=0;g.userData={fly:1,sp:1.5,sight:14,float:1,sway:1}}
   else if(type==='hairworm'){g=new THREE.Group();const SG=[];const bm=mat(0xdcab82,{roughness:.55}),hm=mat(0xe0a24e,{roughness:.6});
     for(let q=0;q<34;q++){const r=.1-q*.0008;const sg=sph(r,q<1?hm:bm,1,1,1.7);sg.position.set(0,.12+Math.max(0,6-q)*.05,-q*.09);sg.userData.q=q;g.add(sg);SG.push(sg)}
     const tg=new THREE.Mesh(new THREE.ConeGeometry(.012,.2,4),new THREE.MeshBasicMaterial({color:0x58c8d8}));tg.rotation.x=Math.PI/2;tg.position.set(0,.4,.2);g.add(tg);SG.tg=tg;
@@ -778,6 +785,7 @@ function updateEnts(dt,tm){
       e.y=(e.type==='guide'?2.2+Math.sin(tm*.8+e.ph)*.4:1.4+Math.sin(tm*5+e.ph)*.5);
       e.g.position.set(e.x,e.y,e.z);
       if(e.type==='guide')e.g.lookAt(cam.position);else e.g.rotation.y=Math.atan2(ax,az);
+      if(u.sway){e.g.rotation.z=Math.sin(tm*2+e.ph)*.1}
       if(u.wings){const f=Math.sin(tm*40+e.ph)*.9;u.wings[0].rotation.z=f;u.wings[1].rotation.z=-f}
       if(hostile&&pd<(e.type==='guide'?.9:.8)&&state==='play'){caught(e);return}
       continue;
@@ -832,6 +840,7 @@ function drawFace(type,cv0){
     g.fillStyle='#f4f2ea';for(let k=0;k<=34;k++){const t=k/34,[x,y]=MP(t,0),w=4+4*Math.sin(t*Math.PI),h=20+26*Math.sin(t*Math.PI);g.beginPath();g.moveTo(x-w,y+6);g.lineTo(x+rnd(-1,1),y-h);g.lineTo(x+w,y+6);g.fill()}
     for(let k=0;k<=30;k++){const t=k/30,[x,y]=MP(t,-34-30*Math.sin(t*Math.PI)),w=3+3*Math.sin(t*Math.PI),h=10+14*Math.sin(t*Math.PI);g.beginPath();g.moveTo(x-w,y);g.lineTo(x,y+h);g.lineTo(x+w,y);g.fill()}
     g.globalCompositeOperation='source-over';
+  }else if(type==='party'){g.fillStyle='#7d9230';g.fillRect(cx-70,cy-120,140,330);g.fillStyle='#e2a63c';g.beginPath();g.ellipse(cx,cy-120,70,90,0,0,7);g.fill();g.fillStyle='#2a1a08';for(const s of [-1,1]){g.beginPath();g.arc(cx+s*28,cy-130,11,0,7);g.fill()}g.fillRect(cx-35,cy-80,70,8);g.fillStyle='#d01820';g.beginPath();g.ellipse(cx+190,cy-170,50,62,0,0,7);g.fill();g.fillStyle='rgba(60,20,0,.3)';g.fillRect(0,0,480,40)
   }else if(type==='hairworm'){g.strokeStyle='#dcab82';g.lineWidth=120;g.lineCap='round';g.beginPath();g.moveTo(cx-230,cy-120);g.quadraticCurveTo(cx+160,cy-200,cx+60,cy+60);g.stroke();g.fillStyle='#e0a24e';g.beginPath();g.ellipse(cx+60,cy+80,80,95,0,0,7);g.fill();g.fillStyle='#58c8d8';g.fillRect(cx+52,cy+170,6,70);g.fillStyle='rgba(60,20,0,.3)';g.fillRect(0,0,480,40)
   }else if(type==='clump'){g.fillStyle='#c98a36';for(let i=0;i<7;i++){g.beginPath();g.ellipse(cx+rnd(-70,70),cy+rnd(-60,70),rnd(50,85),rnd(55,95),rnd(0,3),0,7);g.fill()}g.strokeStyle='#b87a2e';g.lineWidth=16;g.lineCap='round';for(let i=0;i<9;i++){const a=i/9*6.28;g.beginPath();g.moveTo(cx,cy);g.quadraticCurveTo(cx+Math.cos(a)*120,cy+Math.sin(a)*130,cx+Math.cos(a+.4)*210,cy+Math.sin(a+.4)*160);g.stroke()}g.fillStyle='rgba(40,10,0,.45)';g.fillRect(0,0,480,40)
   }else if(type==='duller'){g.fillStyle='#000';g.beginPath();g.moveTo(cx,cy-190);g.quadraticCurveTo(cx+110,cy-120,cx+150,cy+170);g.lineTo(cx-150,cy+170);g.quadraticCurveTo(cx-110,cy-120,cx,cy-190);g.fill();g.fillStyle='rgba(255,255,255,.06)';g.fillRect(0,0,480,40)
@@ -1096,6 +1105,7 @@ const BES=[
 {t:'deer',n:'Cervo',r:0,sp:'Média',dg:0,d:'Animal calmo que aparece nas sombras da floresta. Inofensivo, mas denuncia que algo está por perto.'},
 {t:'smiler',n:'Smiler',r:0,sp:'Média',dg:3,d:'Corpo escuro e um sorriso enorme que brilha no escuro. Aparece de repente e persegue de longe.'},
 {t:'neander',n:'Neandertal',r:2,sp:'Média',dg:4,d:'Homem de Neandertal de pele escura e sobrancelha pesada. Vive em tribo no parque aquático abandonado e caça com porrete.'},
+{t:'party',n:'Partygoer',r:1,sp:'Lenta',dg:2,d:'Figura de tubo verde com rosto desenhado e um balão vermelho. Flutua sorrindo pelas salas vazias e se aproxima de quem está sozinho.'},
 {t:'hairworm',n:'Hair Worm',r:1,sp:'Rápida',dg:2,d:'Verme comprido, liso e cor de pele, sem olhos. Rasteja rápido pelo chão levantando a cabeça para farejar com a língua azul.'},
 {t:'clump',n:'Clump',r:2,sp:'Média',dg:3,d:'Massa de corpos humanos fundidos, cor de laranja, com membros demais. Se arrasta pelas pedras e agarra quem passa.'},
 {t:'duller',n:'Duller',r:1,sp:'Média',dg:3,d:'Figura encapuzada, toda preta e sem rosto, com a barra do manto rasgada. Desliza pelos corredores e some na escuridão.'},
@@ -1252,7 +1262,7 @@ function mpTick(dt){
   }catch(e){st.textContent='Não consegui entrar: '+((e&&e.code)||'erro')}
  };
 })();
-$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 98 · bateria 100s</div>');
+$('start').insertAdjacentHTML('beforeend','<div style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;opacity:.5">versão 99 · bateria 100s</div>');
 {const d=document.createElement('div');d.id='bat';d.style.cssText='position:fixed;left:16px;top:150px;font-size:15px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:9;display:none';document.body.appendChild(d)}
 // ===== MELHORIAS ENTRE FASES =====
 const UPG={spd:1,sta:1,bat:1,fcd:8,jump:4.3,torch:1,air:1,n:{}};
