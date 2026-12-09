@@ -32,8 +32,10 @@ h3{font-size:19px;margin:0 0 8px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
 .card p{margin:0;color:var(--muted);font-size:16px}
-ul.trail{list-style:none;padding:0;margin:0;columns:2;gap:40px}
-ul.trail li{padding:8px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:17px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+ul.trail{list-style:none;padding:0;margin:0}
+ul.trail span{display:block;color:var(--muted);font-size:15px;font-family:system-ui,sans-serif}
+ul.trail li{padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
 form{display:grid;gap:14px;max-width:560px}
 label{font-size:14px;color:var(--muted);display:grid;gap:6px}
 input,textarea{padding:12px;border:1px solid var(--line);border-radius:6px;font-size:16px;background:#fff}
@@ -41,7 +43,7 @@ input,textarea{padding:12px;border:1px solid var(--line);border-radius:6px;font-
 .ok{background:#e7f3ec;padding:14px;border-radius:6px;font-family:system-ui,sans-serif}
 .contact{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
 footer{padding:32px 0;color:var(--muted);font-size:14px;font-family:system-ui,sans-serif}
-@media(max-width:760px){.hero .wrap,.about,.cards,.contact{grid-template-columns:1fr}ul.trail{columns:1}nav{display:none}section{padding:48px 0}}
+@media(max-width:760px){.hero .wrap,.about,.cards,.contact{grid-template-columns:1fr}.two{grid-template-columns:1fr}nav{display:none}section{padding:48px 0}}
 </style>
 </head>
 <body>
@@ -78,16 +80,28 @@ footer{padding:32px 0;color:var(--muted);font-size:14px;font-family:system-ui,sa
 
 <section id="trajetoria"><div class="wrap">
 <h2>Trajetória</h2>
+<div class="two">
+<div>
+<h3>Experiência profissional</h3>
 <ul class="trail">
-<li>Google: vendas e liderança de times</li>
-<li>Spotify: vendas, 2022 a 2026</li>
-<li>Panadero: sócio, padaria artesanal</li>
-<li>The Parlor: sócio, coquetelaria autoral</li>
-<li>Insper e Duke: formação executiva</li>
-<li>IBGC: governança corporativa</li>
-<li>Mackenzie: Publicidade e Propaganda</li>
-<li>Formação em coaching e psicanálise</li>
+<li><strong>Spotify</strong><span>Diretor de Vendas</span></li>
+<li><strong>Isaac</strong><span>Diretor de Marketing</span></li>
+<li><strong>Google</strong><span>Gerente de Indústria</span></li>
+<li><strong>Panadero</strong><span>Sócio</span></li>
+<li><strong>The Parlor</strong><span>Sócio</span></li>
 </ul>
+</div>
+<div>
+<h3>Formação acadêmica</h3>
+<ul class="trail">
+<li><strong>Mackenzie</strong><span>Publicitário</span></li>
+<li><strong>Insper e Duke University</strong><span>Pós-graduação em negócios</span></li>
+<li><strong>IBGC</strong><span>Formação de Conselheiro</span></li>
+<li><strong>CEP</strong><span>Psicanalista</span></li>
+<li><strong>ACI</strong><span>Mentor e Coach</span></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="contato"><div class="wrap contact">
