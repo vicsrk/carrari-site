@@ -2134,8 +2134,8 @@ function startFall(){
   const sc=new THREE.Scene();sc.background=new THREE.Color(0x7fb0e6);sc.fog=new THREE.Fog(0xbcd6ee,2000,14000);
   sc.add(new THREE.HemisphereLight(0xffffff,0x557744,1.0));const sun=new THREE.DirectionalLight(0xfff2d0,1.1);sun.position.set(2000,3000,1000);sc.add(sun);
   const gm=new THREE.Mesh(new THREE.PlaneGeometry(40000,40000),new THREE.MeshStandardMaterial({map:tex('grass',700,700),roughness:1}));gm.rotation.x=-Math.PI/2;sc.add(gm);
-  const bm=[0x8c8c92,0xb7a99a,0x6f7782,0xa09088].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.9}));
-  for(let i=0;i<500;i++){const w=rnd(20,60),h=rnd(20,260)*(Math.random()<.2?2:1),d=rnd(20,60);const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),bm[ri(0,3)]);const a=rnd(0,6.28),r=Math.sqrt(Math.random())*2600;b.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r);sc.add(b)}
+  window.__fb=[];const bm=[0x8c8c92,0xb7a99a,0x6f7782,0xa09088].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.9}));
+  for(let i=0;i<500;i++){const w=rnd(20,60),h=rnd(20,260)*(Math.random()<.2?2:1),d=rnd(20,60);const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),bm[ri(0,3)]);const a=rnd(0,6.28),r=Math.sqrt(Math.random())*2600;b.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r);sc.add(b);window.__fb.push([b.position.x,b.position.z,w/2,d/2,h])}
   for(let i=0;i<60;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffffff,transparent:true,opacity:.7,depthWrite:false}));const sz=rnd(500,1400);s.scale.set(sz,sz*.5,1);s.position.set(rnd(-3500,3500),rnd(500,2600),rnd(-3500,3500));sc.add(s)}
   F={sc,y:2800,v:0,x:0,z:0,roll:0,pitch:-1.1,t:0,done:false};cam2.position.set(0,F.y,0);cam2.aspect=innerWidth/innerHeight;cam2.updateProjectionMatrix();
   toast('Você fez no-clip para o mundo real…',3000);
@@ -2145,9 +2145,9 @@ function updateFall(dt){
   F.t+=dt;F.v=Math.min(F.v+dt*40,95);F.y-=F.v*dt;
   const lr=Math.max(-1,Math.min(1,(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)+JOY.x)),ud=Math.max(-1,Math.min(1,(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0)-JOY.y));F.x+=lr*40*dt;F.z-=ud*40*dt;F.roll+=((-lr*.4)-F.roll)*dt*2;
   F.pitch=Math.max(-1.5,F.pitch-dt*.04);
-  cam2.position.set(F.x,Math.max(F.y,1.4),F.z);cam2.rotation.set(F.pitch,0,F.roll+Math.sin(F.t*3)*.02,'YXZ');
+  let gh=0;for(const q of window.__fb||[])if(Math.abs(F.x-q[0])<q[2]&&Math.abs(F.z-q[1])<q[3]&&q[4]>gh)gh=q[4];F.gh=gh+1.4;cam2.position.set(F.x,Math.max(F.y,F.gh),F.z);cam2.rotation.set(F.pitch,0,F.roll+Math.sin(F.t*3)*.02,'YXZ');
   if(AC)windG.gain.value=Math.min(.35,.03+F.v/95*.32);
-  if(F.y<=1.4&&!F.done){F.done=true;thump(45,1,.9);burst(.6,300,1);const f=$('flash');f.style.transition='none';f.style.opacity=1;if(AC)windG.gain.value=0;
+  if(F.y<=F.gh&&!F.done){F.done=true;thump(45,1,.9);burst(.6,300,1);const f=$('flash');f.style.transition='none';f.style.opacity=1;if(AC)windG.gain.value=0;
     setTimeout(()=>{f.style.transition='opacity 1.5s';f.style.background='#000';},60);setTimeout(()=>{state='end';$('stat').textContent=`Mortes durante o jogo: ${deaths} · Tempo: ${Math.floor(totalT/60)}min ${Math.floor(totalT%60)}s`;$('endov').style.display='flex'},1800)}
 }
 
