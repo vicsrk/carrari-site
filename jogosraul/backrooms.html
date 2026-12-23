@@ -441,7 +441,8 @@ const LV=[
 const LV_ALL=LV.slice();/* só as 10 primeiras fases ficam ativas; as outras continuam em LV_ALL (para reativar, esvazie ONLY10) */LV.push(Object.assign({},LV.find(l=>l.id==='3'),{id:'S1',secret:1,name:'FASE SECRETA 1',sub:'Versão rápida e escura',fog:[0x000003,.2],amb:.14,speed:4.6,flick:2,ents:[['hound',4],['faceling',3],['smiler',3],['moth',4]]}));
 LV.push(Object.assign({},LV.find(l=>l.id==='0'),{id:'S2',secret:1,name:'FASE SECRETA 2',sub:'Todos os bugs ligados',n:14,fog:[0x120a0a,.12],amb:.2,flick:2,ents:[['smiler',3],['bact',1],['hound',2],['faceling',2]]}));
 LV.push(Object.assign({},LV.find(l=>l.id==='!'),{id:'S3',secret:1,name:'FASE SECRETA 3',sub:'Sala bônus',L:30,alarm:0,hum:0,fog:[0x0a0a12,.05],pl:[0xaabbff,1.0],ents:[],speed:3.3}));
-const ONLY10=['0','1','2','3','4','37','!','9','94','188','S1','S2','S3'];if(ONLY10.length)for(let q=LV.length-1;q>=0;q--)if(!ONLY10.includes(LV[q].id))LV.splice(q,1);
+LV.push(Object.assign({},LV.find(l=>l.id==='0'),{id:'S4',secret:1,name:'FASE SECRETA 4',sub:'Sem sinal',n:12,fog:[0x050a26,.1],amb:.2,flick:0,pl:[0x6a8aff,1.0],ents:[['censor',2]]}));
+const ONLY10=['0','1','2','3','4','37','!','9','94','188','S1','S2','S3','S4'];if(ONLY10.length)for(let q=LV.length-1;q>=0;q--)if(!ONLY10.includes(LV[q].id))LV.splice(q,1);
 const NAMES={wizard:'The Wizard',keymaster:'The Keymaster',fuck:'F.U.C.K.',sun520:'O Sol',gravewatcher:'The Gravewatcher',lifeform:'The Lifeform',roach:'Oversized Roach',imprint:'Imprint',membri:'Aranea',macchina:'The Macchina',jerry:'Jerry',nguithr:"Nguithr'xurh",cannibal:'Cannibal Cuisine',leo:'Leo Castellos',leviathan:'Collagen Leviathan',drowned:'The Drowned',cleanbot:'Robô de Limpeza',wrangler:'Wrangler',deathrat:'Death Rat',photoshop:'Photoshop',fog:'Fog',bact:'Bacteria (Howler)',wretch:'Wretch',party:'Partygoer',hairworm:'Hair Worm',clump:'Clump',duller:'Duller',smiler:'Smiler',hound:'Hound',stealer:'Skin-Stealer',tall:'Homem Alto',neander:'Neandertal',faceling:'Faceling',watcher:'Neighborhood Watch',window:'Window',anim:'Animation',moth:'Deathmoth',guide:'Light Guide',deer:'Cervo',angler:'Peixe-Abissal'};
 
 /* ---------- three setup ---------- */
@@ -725,6 +726,9 @@ function build(type){
     for(const l of U.legs){const th=cyl(.07,.05,U.h*.2,sk);th.position.y=-U.h*.12;l.add(th)}
     const hh=U.head;hh.scale.set(.9,1.3,.9);for(const sx of [-1,1]){const e=sph(.012,bk,1,1.2,.6);e.position.set(sx*.028,.035,.052);hh.add(e)}const mo=sph(.022,bk,.9,1.8,.5);mo.position.set(0,-.03,.055);hh.add(mo)}
   else if(type==='faceling'){g=humanoid({h:1.8,col:0xcdb7a6,hr:.11,hy:1.2,arm:1});g.userData.sp=1.5;g.userData.sight=6}
+  else if(type==='censor'){g=humanoid({h:1.85,col:0x26262e,hr:.11,hy:1.2,arm:1.05});const U=g.userData;U.sp=2.1;U.sight=9;U.angel=true;U.head.visible=false;
+    const cv2=document.createElement('canvas');cv2.width=cv2.height=8;const tx=new THREE.CanvasTexture(cv2);tx.magFilter=THREE.NearestFilter;tx.minFilter=THREE.NearestFilter;
+    const bx=new THREE.Mesh(new THREE.BoxGeometry(.27,.3,.27),new THREE.MeshBasicMaterial({map:tx}));bx.position.copy(U.head.position);g.add(bx);U.mos={cv:cv2,tx,box:bx};if(window.__censorPaint)window.__censorPaint(U.mos)}
   else if(type==='neander'){g=humanoid({h:1.55,col:0x9c7653,hr:.13,hy:.95,hu:0,arm:1.15,eyes:0});const U=g.userData;U.sp=2.6;U.sight=10;
     const hair=mat(0x2a1a10,{roughness:1}),fur=mat(0x6b4a2a,{roughness:1});U.head.scale.set(1.15,.95,1.1);
     const br=new THREE.Mesh(new THREE.BoxGeometry(.3,.05,.08),hair);br.position.set(0,.045,.14);U.head.add(br);
@@ -1770,6 +1774,11 @@ function drawFace(type,cv0){
     g.fillStyle='#6a6a72';g.fillRect(cx-8,cy-45,16,70);
     for(let i=0;i<14;i++){g.fillStyle=['#00ffff88','#ff005588','#ffffff55'][i%3];g.fillRect(rnd(0,480),rnd(0,360),rnd(40,200),rnd(2,8))}
     g.fillStyle='#ff3030';g.font='bold 40px monospace';g.textAlign='center';g.fillText('NULL',cx+6,cy+140);g.fillStyle='#00ffff';g.fillText('NULL',cx-6,cy+144);g.globalCompositeOperation='source-over';return}
+  if(type==='censor'){g.fillStyle='#050508';g.fillRect(0,0,480,360);
+    g.fillStyle='#26262e';g.beginPath();g.ellipse(cx,cy+150,150,120,0,0,7);g.fill();g.fillRect(cx-22,cy-10,44,70);
+    for(let i=0;i<9;i++)for(let j=0;j<9;j++){const v=Math.floor(rnd(20,230));g.fillStyle='rgb('+v+','+v+','+Math.min(255,v+10)+')';g.fillRect(cx-90+i*20,cy-130+j*20,20,20)}
+    for(let i=0;i<14;i++){g.fillStyle=['#00ffff88','#ff005588','#ffffff55'][i%3];g.fillRect(rnd(0,480),rnd(0,360),rnd(40,200),rnd(2,8))}
+    g.fillStyle='#fff';g.font='bold 30px monospace';g.textAlign='center';g.fillText('SEM SINAL',cx,cy+160);return}
   if(type==='smiler'){
     g.fillStyle='#000';g.fillRect(0,0,480,360);g.globalCompositeOperation='lighter';
     for(const s of [-1,1]){for(const [dx,col,r] of [[-4,'rgba(60,110,255,.9)',24],[4,'rgba(255,120,30,.9)',24],[0,'rgba(255,255,255,1)',22]]){const rg2=g.createRadialGradient(cx+s*78+dx,cy-62,2,cx+s*78+dx,cy-62,r+16);rg2.addColorStop(0,col);rg2.addColorStop(.55,col);rg2.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg2;g.beginPath();g.arc(cx+s*78+dx,cy-62,r+16,0,7);g.fill()}}
@@ -2177,6 +2186,7 @@ function goFS(){try{const d=document,e=d.documentElement;if(d.fullscreenElement|
 $('fs').addEventListener('click',goFS);
 const RAR=[['COMUM','#9aa7a0'],['INCOMUM','#5fd16f'],['RARO','#4aa3ff'],['ÉPICO','#b36bff'],['LENDÁRIO','#ffb02e']];
 const BES=[
+{t:'censor',n:'Sem Sinal',r:2,sp:'Lenta: para quando você olha',dg:3,lv:'Fase secreta 4',d:'Uma figura humana com o rosto escondido por um mosaico de pixels, como numa fita censurada. Anda devagar e congela se você olha para ela.'},
 {t:'lifeform',n:'The Lifeform',r:0,sp:'Rápida',dg:1,d:'Criatura alta e magra de braços longos, de Found Footage #2. Aparece borrada e persegue quem se move perto das luzes verdes da Tiled Pool Area.'},
 {t:'gravewatcher',n:'The Gravewatcher',r:0,sp:'Rápida: carrega ao ver você',dg:5,d:'Figura cinza e magra de 3 m, braços até os joelhos e um único olho enorme que não pisca. Fica parada atrás dos túmulos e carrega quando vê você. Apontar a lanterna para o olho faz recuar. Só existe uma fotografia conhecida dele; o fotógrafo está morto.'},
 {t:'roach',n:'Barata Gigante',r:0,sp:'Lenta',dg:0,d:'Barata de 61 cm exclusiva do Level 610. Cega, barulhenta e inofensiva, mas o cheiro de peixe morto e o som estridente entregam onde ela está.'},
@@ -2322,7 +2332,7 @@ window.STORY=['0','1','3','4','!','37','2','9','94','188'];
 const NM=['O Início','Primeiros Sinais','A Falha','O Observador','Perseguição','O Labirinto','O Arquivo','Quase Lá','O Confronto','O Final'];
 const CD=['INICIO','SINAIS','FALHA','OLHOS','FUGA','LABIRINTO','ARQUIVO','QUASE','CONFRONTO','FINAL'];
 STORY.forEach((id,k)=>{const l=LV.find(x=>x.id===id);if(l){l.name='FASE '+String(k+1).padStart(2,'0');l.sub=NM[k];CODES[id]=CD[k]}});
-CODES.S1='6660';CODES.S2='GHOST';CODES.S3='ERROR';
+CODES.S1='6660';CODES.S2='GHOST';CODES.S3='ERROR';CODES.S4='NOSIGNAL';
 const SY={sc:null,lt:0,t:0,o:{}},V=new THREE.Vector3();
 function mkHuman(col){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:col,roughness:1});
  const b=new THREE.Mesh(new THREE.BoxGeometry(.5,1,.3),m);b.position.y=1.1;g.add(b);
@@ -2409,12 +2419,13 @@ lbl();
 (function(){
 const CR=window.__crch={d:0,on:false,touch:false};
 window.TVVID=window.TVVID||'';
-const TV={sc:null};
+const TV={sc:null};window.__TV=TV;
 (function(){const pad=document.getElementById('pad');if(!pad)return;const b=document.createElement('div');b.className='k';b.id='kCr';b.textContent='AGACHAR';b.style.cssText='left:calc(100% - 92px);bottom:170px;width:78px;font-size:14px';pad.appendChild(b);
  const on=e=>{CR.touch=true;e.preventDefault()},off=()=>{CR.touch=false};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,off))})();
 function drawScr(g,w,h,mode){
  if(mode==='noise'){const im=g.createImageData(w,h),d=im.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}g.putImageData(im,0,0);return}
- g.fillStyle='#0a1fe8';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font=Math.floor(h*.1)+'px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif';g.fillText('无信号',w/2,h/2)}
+ if(mode==='code'){g.fillStyle='#0a1fe8';g.fillRect(0,0,w,h);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font='bold '+Math.floor(h*.07)+'px monospace';g.fillText('SENHA',w/2,h*.34);g.font='bold '+Math.floor(h*.12)+'px monospace';g.fillText('NOSIGNAL',w/2+(Math.random()-.5)*4,h*.52);g.font=Math.floor(h*.05)+'px monospace';g.fillStyle='rgba(255,255,255,.7)';g.fillText('você ficou olhando',w/2,h*.72);for(let i=0;i<4;i++){g.fillStyle='rgba(255,255,255,'+(Math.random()*.4)+')';g.fillRect(0,Math.random()*h,w,1+Math.random()*3)}return}
+ g.fillStyle='#0a1fe8';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font=Math.floor(h*.1)+'px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif';g.fillText('无信号',w/2,h/2);g.font=Math.floor(h*.045)+'px monospace';g.fillStyle='rgba(255,255,255,.75)';g.fillText('backrooms.co',w/2,h*.9)}
 function build(){
  const dirs=[[1,0],[-1,0],[0,1],[0,-1]],cand=[];
  for(let j=1;j<GH-1;j++)for(let k=1;k<GW-1;k++){if(solid(k,j))continue;let n=0,open=null;for(const d of dirs){if(solid(k+d[0],j+d[1]))n++;else open=d}if(n!==3)continue;const [x,z]=ctr(k,j);if(Math.hypot(x-P.x,z-P.z)<10)continue;cand.push({k,j,x,z,d:open})}
@@ -2442,6 +2453,14 @@ window.__tvTick=function(dt){
  if(dtv<2.6&&!r.playing&&r.mode==='blue'&&r.mt<=0){r.mode='go';r.mt=window.TVVID?0:2.6;
    if(!r.found){r.found=true;window.shopOnce&&shopOnce('sec_tv',25);toast('SEGREDO ENCONTRADO: a TV sem sinal (+25 backcoins)',4500)}
    if(window.TVVID){const v=document.createElement('video');v.src=window.TVVID;v.playsInline=true;v.setAttribute('playsinline','');v.onended=()=>{r.playing=false;r.mode='blue';r.mt=8;r.sc.material.map=r.tx;r.sc.material.needsUpdate=true};r.vid=v;r.vtx=new THREE.VideoTexture(v);r.sc.material.map=r.vtx;r.sc.material.needsUpdate=true;r.playing=true;v.play().catch(()=>{r.playing=false;r.mode='blue'})}}
+ {const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),vx=r.tb-P.x,vz=r.tz-P.z,vl=Math.hypot(vx,vz)||1;
+  const lk=dtv<6&&(fx*vx+fz*vz)/vl>.93;
+  if(lk&&r.found&&r.mode==='blue')r.gz=(r.gz||0)+dt;else if(!lk||r.mode!=='code')r.gz=Math.max(0,(r.gz||0)-dt*2);
+  if(r.mode==='blue'){const f=(r.gz||0)>5?.75+.25*Math.random():1;r.sc.material.color.setScalar(f)}
+  if(r.mode==='blue'&&(r.gz||0)>=10){r.mode='code';r.ct=6.5;r.gz=0;try{thump(70,.6,.5)}catch(e){}
+   window.shopOnce&&shopOnce('sec_gaze',30);toast('SEGREDO DENTRO DO SEGREDO: a senha da TV (+30 backcoins)',5000)}
+  if(r.mode==='code'){r.ct-=dt;drawScr(r.g,256,192,'code');r.tx.needsUpdate=true;r.sc.material.color.setScalar(.85+.15*Math.random());
+   if(r.ct<=0){r.mode='blue';r.mt=8;r.sc.material.color.setScalar(1);drawScr(r.g,256,192,'blue');r.tx.needsUpdate=true}}}
  if(r.mode==='go'&&!window.TVVID){r.mt-=dt;drawScr(r.g,256,192,'noise');r.tx.needsUpdate=true;if(r.mt<=0){r.mode='blue';r.mt=8;drawScr(r.g,256,192,'blue');r.tx.needsUpdate=true}}
  else if(r.mode==='blue'&&r.mt>0)r.mt-=dt}
 window.__crTick=function(dt){const want=!!(keys.c||keys.C||keys.Control||CR.touch);CR.on=want||(CR.near&&TV.r&&true);const tgt=CR.on?.7:0;CR.d+=(tgt-CR.d)*Math.min(1,dt*10);if(!CR.on&&CR.d<.01)CR.d=0}
@@ -2477,6 +2496,52 @@ window.__lureTick=function(dt){
    if(LU.mk)S.remove(LU.mk);LU.mk=glow(0xff5030,1.2);LU.mk.position.set(LU.x,.35,LU.z);S.add(LU.mk)}}
  if(LU.t>0){LU.t-=dt;if(LU.mk)LU.mk.material.opacity=.5+.5*Math.sin(levelT*10);if(LU.t<=0){LU.map=null;if(LU.mk){S.remove(LU.mk);LU.mk=null}}}
  if(hud)hud.style.display=(state==='play')?'block':'none'}
+})();
+
+
+/* ---------- MONSTRO SEM SINAL (rosto censurado) ---------- */
+window.__censorPaint=function(m){const g=m.cv.getContext('2d');for(let i=0;i<8;i++)for(let j=0;j<8;j++){const v=Math.floor(15+Math.random()*(Math.random()<.12?240:150));g.fillStyle='rgb('+v+','+v+','+Math.min(255,v+8)+')';g.fillRect(i,j,1,1)}m.tx.needsUpdate=true};
+NAMES.censor='Sem Sinal';
+setInterval(()=>{try{if(typeof ents==='undefined'||!ents)return;for(const e of ents){if(e.type!=='censor'||!e.g||!e.g.userData.mos)continue;const m=e.g.userData.mos;window.__censorPaint(m);m.box.visible=Math.random()>.06}}catch(x){}},100);
+/* ---------- VHS PESADO (Fase secreta 4) ---------- */
+(function(){
+let ov=null,nc=null,ng=null,on=false,tk=0,bars=[];
+function make(){
+ ov=document.createElement('div');ov.id='vhs';ov.style.cssText='position:fixed;inset:0;z-index:8;pointer-events:none;display:none;overflow:hidden';
+ ov.innerHTML='<canvas id="vhsn" width="160" height="120" style="position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.5;mix-blend-mode:screen"></canvas>'
+ +'<div style="position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.4) 3px);"></div>'
+ +'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 40%,rgba(0,0,0,.75) 100%)"></div>'
+ +'<div id="vhst" style="position:absolute;left:0;right:0;height:16%;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(200,220,255,.22),rgba(255,255,255,0));animation:vhsT 3.2s linear infinite"></div>'
+ +'<div id="vhsb"></div>'
+ +'<div style="position:absolute;left:16px;bottom:44px;color:#fff;font:bold 20px monospace;text-shadow:2px 0 #f06,-2px 0 #0cf">&#9654; PLAY</div>'
+ +'<div id="vhsx" style="position:absolute;right:16px;bottom:44px;color:#fff;font:bold 18px monospace;text-shadow:2px 0 #f06,-2px 0 #0cf">SP 0:00:00</div>'
+ +'<div id="vhsa" style="position:absolute;left:50%;top:26%;transform:translateX(-50%);color:#fff;font:bold 22px monospace;text-shadow:2px 0 #f06,-2px 0 #0cf;display:none">AUTO TRACKING</div>';
+ document.body.appendChild(ov);nc=document.getElementById('vhsn');ng=nc.getContext('2d');
+ const st=document.createElement('style');st.textContent='@keyframes vhsT{from{top:-20%}to{top:110%}}';document.head.appendChild(st)}
+function tick(){
+ const want=!!(L&&L.id==='S4'&&state==='play');
+ const c=document.getElementById('c');
+ if(!want){if(on){on=false;if(ov)ov.style.display='none';c.style.filter='';c.style.transform=''}return}
+ if(!ov)make();
+ if(!on){on=true;ov.style.display='block'}
+ tk++;
+ const im=ng.createImageData(160,120),d=im.data;
+ for(let i=0;i<d.length;i+=4){const v=Math.random()<.5?Math.random()*255:0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.random()*110}
+ ng.putImageData(im,0,0);
+ // barras de rasgo
+ const bx=document.getElementById('vhsb');let h='';
+ const nb=Math.random()<.35?1+Math.floor(Math.random()*4):0;
+ for(let i=0;i<nb;i++){const y=Math.random()*100,t=2+Math.random()*6,col=Math.random()<.5?'rgba(255,255,255,.35)':(Math.random()<.5?'rgba(255,0,80,.3)':'rgba(0,220,255,.3)');
+  h+='<div style="position:absolute;left:0;right:0;top:'+y+'%;height:'+t+'px;background:'+col+'"></div>'}
+ bx.innerHTML=h;
+ const big=Math.random()<.05,jx=big?(Math.random()-.5)*60:(Math.random()-.5)*6,jy=(Math.random()-.5)*3;
+ const sk=big?(Math.random()-.5)*8:0;
+ c.style.transform='translate('+jx+'px,'+jy+'px) skewX('+sk+'deg)';
+ const cb=3+Math.random()*3,blur=.6+(big?2.5:0)+Math.random()*.4;
+ c.style.filter='saturate(1.8) contrast(1.3) brightness('+(.95+Math.random()*.2)+') hue-rotate('+((Math.random()-.5)*14)+'deg) blur('+blur+'px) drop-shadow('+cb+'px 0 0 rgba(255,0,60,.6)) drop-shadow('+(-cb)+'px 0 0 rgba(0,200,255,.6))';
+ const t=Math.floor(levelT),m=Math.floor(t/60),sec=t%60;document.getElementById('vhsx').textContent='SP 0:'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+ const a=document.getElementById('vhsa');a.style.display=(tk%90<12&&Math.random()<.9)?'block':'none'}
+setInterval(()=>{try{tick()}catch(e){}},60);
 })();
 /* ---------- FANTASMA DO BUG (Fases 01, 03 e 07) ---------- */
 (function(){
@@ -2518,7 +2583,9 @@ const LIST=[
  {k:()=>SHOP.own.cGHOST,t:'Créditos e senha GHOST',d:'A senha aparece na tela final da Fase 10.'},
  {k:()=>seen['L:S1'],t:'Fase secreta 1 (6660)',d:'Versão rápida e escura da Fase 03.'},
  {k:()=>seen['L:S2'],t:'Fase secreta 2 (GHOST)',d:'Todos os bugs ligados ao mesmo tempo.'},
- {k:()=>seen['L:S3'],t:'Fase secreta 3 (ERROR)',d:'A sala bônus com os registros da história.'}];
+ {k:()=>seen['L:S3'],t:'Fase secreta 3 (ERROR)',d:'A sala bônus com os registros da história.'},
+ {k:()=>SHOP.own.sec_gaze,t:'Segredo dentro do segredo',d:'Fique olhando a TV da Fase 01 por uns 10 segundos.'},
+ {k:()=>seen['L:S4'],t:'Fase secreta 4 (NOSIGNAL)',d:'A fase azul que a TV revela.'}];
 setInterval(()=>{try{const e=document.getElementById('endov');if(e&&e.style.display==='flex')window.shopOnce&&shopOnce('cGHOST',15)}catch(x){}},1000);
 function drawSec(){const g=document.getElementById('lvg');if(!g)return;let b=document.getElementById('secl');if(!b){b=document.createElement('div');b.id='secl';b.style.cssText='margin:6px 0 14px;padding:10px 12px;border:1px solid #e0b040;border-radius:8px;font-size:13px;text-align:left;background:#111';g.parentNode.insertBefore(b,g)}
  let n=0,h='';for(const q of LIST){const ok=!!q.k();if(ok)n++;h+='<div style="margin:3px 0;color:'+(ok?'#9fffb0':'#777')+'">'+(ok?'✔ '+q.t+' <span style="opacity:.7">— '+q.d+'</span>':'? ???')+'</div>'}
