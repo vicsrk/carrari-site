@@ -1936,7 +1936,7 @@ function placeArrow(id,tx,tz,color,label,yo=0){
 }
 function drawArrows(){
   if(!exitM)return;
-  if(!OPT.arr){$('a1').style.display='none';$('a2').style.display='none';$('a3').style.display='none';return}
+  if(!OPT.arr||(L&&L.id==='S4')){$('a1').style.display='none';$('a2').style.display='none';$('a3').style.display='none';return}
   let best=null,bd=1e9;let bb=null,bbd=1e9;for(const it of items){if(it.taken||!it.bat)continue;const d=Math.hypot(it.x-P.x,it.z-P.z);if(d<bbd){bbd=d;bb=it}}
   if(bb&&BAT.v<.3)placeArrow('a3',bb.x,bb.z,'#ffe14a','Bateria',96);else $('a3').style.display='none';
   for(const it of items){if(it.taken||it.bat)continue;const d=Math.hypot(it.x-P.x,it.z-P.z);if(d<bd){bd=d;best=it}}
@@ -1945,7 +1945,7 @@ function drawArrows(){
 }
 const mmC=$('mm'),mg=mmC.getContext('2d');let EXP=null;
 function drawMap(){
-  if(!grid||!exitM)return;mmC.style.display=OPT.map?'block':'none';
+  if(!grid||!exitM)return;mmC.style.display=(OPT.map&&!(L&&L.id==='S4'))?'block':'none';
   if(!EXP||EXP.g!==grid)EXP={g:grid,v:Array.from({length:GH},()=>Array(GW).fill(0))};
   const px0=P.x/T,pz0=P.z/T,pi=Math.floor(px0),pj=Math.floor(pz0);
   for(let j=pj-4;j<=pj+4;j++)for(let i=pi-4;i<=pi+4;i++)if(i>=0&&j>=0&&i<GW&&j<GH&&Math.hypot(i-pi,j-pj)<=4.3)EXP.v[j][i]=1;
