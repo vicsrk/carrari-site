@@ -3308,8 +3308,12 @@ function event(){
   const m=document.createElement('div');m.style.cssText='position:fixed;top:16px;right:16px;width:38px;height:38px;background:#fff;opacity:0;z-index:90';document.body.appendChild(m);
   let t=AC?AC.currentTime+.1:0,ms=100;for(const ch of 'HERE'){for(const sy of MORSE[ch]){const d=sy==='.'?.1:.3;if(AC)tone(t,d);setTimeout(()=>{m.style.opacity=1},ms);setTimeout(()=>{m.style.opacity=0},ms+d*1000);t+=d+.1;ms+=(d+.1)*1000}t+=.2;ms+=200}
   setTimeout(()=>m.remove(),ms+300)},7600);
- setTimeout(()=>{clearInterval(gl);ov.remove();cv.style.transform=pt;cv.style.filter=pf;cv.style.opacity=po;lv.textContent=lt;it.textContent=it0;if(humG)humG.gain.value=.05;if(state==='freeze')state='play';busy=false;window.shopOnce&&shopOnce('sec_ghost',30);toast('SEGREDO ENCONTRADO: NULL (+30 backcoins)',4500)},13200)}
-window.__ghEvent=event;const ZN='N̸̵͔̜̭̙̔̉͊̃̄Ư̴̸̥͕̼̂̅͌͋̄L̵̶̙̤̘͕̎ͧ̃ͦ͊L̸̵̡̩͕̜͋̉ͤ̇ͦ';NAMES.null=ZN;BES.push({t:'null',n:ZN,r:3,sp:'Não persegue',dg:2,lv:'Fases 01, 03 e 07',d:'Um vulto cinza que só aparece de longe e some quando você o encara. Ao ser visto, o jogo trava, o grito sobe e a tela se quebra. No fim ele deixa uma frase em árabe e outra em morse. Não ataca: o perigo é o jogo parecer quebrado.'});
+ setTimeout(()=>{clearInterval(gl);ov.remove();cv.style.transform=pt;cv.style.filter=pf;cv.style.opacity=po;lv.textContent=lt;it.textContent=it0;if(humG)humG.gain.value=.05;if(state==='freeze')state='play';busy=false;window.shopOnce&&shopOnce('sec_ghost',30);try{localStorage.setItem('bk_nullclose','1')}catch(e){}
+ if(window.__noNullClose){toast('SEGREDO ENCONTRADO: NULL (+30 backcoins)',4500);return}
+ state='freeze';const bk=document.createElement('div');bk.style.cssText='position:fixed;inset:0;z-index:99999;background:#000;color:#999;font:16px monospace;display:flex;align-items:center;justify-content:center;text-align:center';document.body.appendChild(bk);try{if(AC)AC.suspend()}catch(e){}try{document.title='Página encerrada'}catch(e){}
+ setTimeout(()=>{bk.textContent='O jogo foi encerrado.'},1800);
+ setTimeout(()=>{try{window.close()}catch(e){}location.reload()},4800)},13200)}
+window.__ghEvent=event;try{if(localStorage.getItem('bk_nullclose')==='1'){localStorage.removeItem('bk_nullclose');setTimeout(()=>toast('SEGREDO ENCONTRADO: NULL (+30 backcoins)',5000),1500)}}catch(e){}const ZN='N̸̵͔̜̭̙̔̉͊̃̄Ư̴̸̥͕̼̂̅͌͋̄L̵̶̙̤̘͕̎ͧ̃ͦ͊L̸̵̡̩͕̜͋̉ͤ̇ͦ';NAMES.null=ZN;BES.push({t:'null',n:ZN,r:3,sp:'Não persegue',dg:2,lv:'Fases 01, 03 e 07',d:'Um vulto cinza que só aparece de longe e some quando você o encara. Ao ser visto, o jogo trava, o grito sobe e a tela se quebra. No fim ele deixa uma frase em árabe e outra em morse. Não ataca: o perigo é o jogo parecer quebrado.'});
 window.__ghTick=function(dt){
  if(!L||!FASES.includes(L.id)){G.sc=null;return}
  if(G.sc!==S||levelT<(G.lt||0)){G.sc=S;G.g=null;G.done=false;G.at=Math.random()<.5?rnd(40,110):1e9;G.lk=0}G.lt=levelT;
