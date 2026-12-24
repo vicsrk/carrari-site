@@ -3066,7 +3066,7 @@ function mkNpc(){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({col
  const bm=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,7,6),new THREE.MeshBasicMaterial({color:0x9fffb0,transparent:true,opacity:.35,fog:false,depthWrite:false}));bm.position.y=3.5;g.add(bm);
  g.userData={legs,arms,lt,bm};return g}
 window.__npcInit=function(l){N=null;trail=[];
- if(!l||!window.STORY||l.id==='!'||STORY.indexOf(l.id)<0||Math.random()>.5)return;
+ if(!l||!window.STORY||l.id==='!'||STORY.indexOf(l.id)<0||(window.__svF===1?false:window.__svF===2?true:Math.random()>.5))return;
  const fr=[];for(let j=1;j<GH-1;j++)for(let k=1;k<GW-1;k++){if(solid(k,j))continue;const [x,z]=ctr(k,j);if(Math.hypot(x-P.x,z-P.z)<24)continue;if(exitM&&Math.hypot(exitM.position.x-x,exitM.position.z-z)<10)continue;fr.push([x,z])}
  if(!fr.length)return;const [x,z]=fr[ri(0,fr.length-1)];const g=mkNpc();g.position.set(x,0,z);S.add(g);
  N={g,x,z,st:'wait',hint:0,t0:performance.now()};
@@ -3243,6 +3243,55 @@ setInterval(()=>{try{if(!L||!L.dt||state!=='play')return;const t=performance.now
  }
 }catch(e){}},33);
 })();
+/* ---------- MINIQUESTS: ENTREGAR O PACOTE e ACHAR 3 PISTAS ---------- */
+(function(){
+let Q=null;window.__Q=()=>Q;
+function cells(f){const fr=[];for(let j=1;j<GH-1;j++)for(let k=1;k<GW-1;k++){if(solid(k,j))continue;const [x,z]=ctr(k,j);if(f(x,z))fr.push([x,z])}return fr}
+function far(x,z,a,d){return a.every(p=>Math.hypot(p[0]-x,p[1]-z)>=d)}
+function beam(c,h){const m=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,h,6),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.35,fog:false,depthWrite:false}));m.position.y=h/2;return m}
+function mkPkg(){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(.5,.4,.5),new THREE.MeshStandardMaterial({color:0x9a6a3a,roughness:1}));b.position.y=.3;g.add(b);
+ const r=new THREE.Mesh(new THREE.BoxGeometry(.52,.42,.1),new THREE.MeshStandardMaterial({color:0xd8a02a,roughness:.8}));r.position.y=.3;g.add(r);
+ const l=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),new THREE.MeshBasicMaterial({color:0xffb84a,fog:false}));l.position.y=3;g.add(l);g.add(beam(0xffb84a,7).translateY(0));g.children[g.children.length-1].position.y=3.5;g.userData.lt=l;return g}
+function mkDest(){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(.6,1.1,.5),new THREE.MeshStandardMaterial({color:0x2a5a8a,roughness:.8}));b.position.y=.55;g.add(b);
+ const t=new THREE.Mesh(new THREE.BoxGeometry(.4,.06,.3),new THREE.MeshBasicMaterial({color:0x9fe8ff}));t.position.set(0,1.0,.26);g.add(t);
+ const l=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),new THREE.MeshBasicMaterial({color:0x6fd8ff,fog:false}));l.position.y=3;g.add(l);const bm=beam(0x6fd8ff,7);bm.position.y=3.5;g.add(bm);g.userData.lt=l;return g}
+function mkClue(){const g=new THREE.Group(),p=new THREE.Mesh(new THREE.BoxGeometry(.34,.02,.44),new THREE.MeshStandardMaterial({color:0xf0e6b0,emissive:0x6a5a10,roughness:1}));p.position.y=.8;p.rotation.x=.25;g.add(p);
+ const l=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),new THREE.MeshBasicMaterial({color:0xffe46a,fog:false}));l.position.y=2.6;g.add(l);const bm=beam(0xffe46a,5);bm.position.y=2.5;g.add(bm);g.userData.p=p;return g}
+const _ni=window.__npcInit;
+window.__npcInit=function(l){
+ if(Q){try{Q.objs.forEach(o=>S.remove(o))}catch(e){}}Q=null;
+ let ok=!!(l&&window.STORY&&l.id!=='!'&&STORY.indexOf(l.id)>=0);const r=Math.random();
+ window.__svF=(ok&&r<.2)?1:2;try{_ni(l)}finally{window.__svF=null}
+ if(!ok||r<.2||r>=.6)return;
+ try{
+  const st=[P.x,P.z],ex=exitM?[exitM.position.x,exitM.position.z]:null;
+  if(r<.4){
+   const a=cells((x,z)=>far(x,z,[st],24)&&(!ex||far(x,z,[ex],8)));if(!a.length)return;const pa=a[ri(0,a.length-1)];
+   const b=cells((x,z)=>far(x,z,[st],12)&&far(x,z,[pa],18));if(!b.length)return;const pb=b[ri(0,b.length-1)];
+   const g=mkPkg(),d=mkDest();g.position.set(pa[0],0,pa[1]);d.position.set(pb[0],0,pb[1]);d.userData.lt.visible=false;d.children[d.children.length-1].visible=false;S.add(g);S.add(d);
+   Q={t:'pkg',g,d,pa,pb,has:0,done:0,objs:[g,d],hint:0};
+   setTimeout(()=>{try{if(Q&&Q.g===g)toast('Um pacote ficou perdido nesta fase. Ache a luz laranja, pegue com E e entregue.',5500)}catch(e){}},5000)
+  }else{
+   const pts=[];for(let n=0;n<3;n++){const a=cells((x,z)=>far(x,z,[st].concat(pts),n?12:14)&&(!ex||far(x,z,[ex],5)));if(!a.length)return;pts.push(a[ri(0,a.length-1)])}
+   const gs=pts.map(p=>{const g=mkClue();g.position.set(p[0],0,p[1]);S.add(g);return g});
+   Q={t:'clue',gs,pts,got:[0,0,0],n:0,objs:gs};
+   setTimeout(()=>{try{if(Q&&Q.gs===gs)toast('Há 3 pistas espalhadas nesta fase. Procure as luzes amarelas.',5500)}catch(e){}},5000)
+  }}catch(e){console.error('q2init',e);Q=null}};
+const _a=window.__npcAct;
+window.__npcAct=function(){if(_a&&_a())return true;
+ if(Q&&Q.t==='pkg'&&!Q.has&&state==='play'&&Math.hypot(P.x-Q.pa[0],P.z-Q.pa[1])<2.8){Q.has=1;Q.g.visible=false;const d=Q.d;d.userData.lt.visible=true;d.children[d.children.length-1].visible=true;try{toast('Pacote na mão! Entregue na caixa azul (luz azul).',4500);pickSnd()}catch(e){}return true}
+ return false};
+const _u=updatePlay;
+updatePlay=function(dt){_u(dt);try{if(!Q||state!=='play'||!L)return;const now=performance.now();
+ if(Q.t==='pkg'){
+  if(!Q.has){const d=Math.hypot(P.x-Q.pa[0],P.z-Q.pa[1]);if(d<9&&!Q.hint){Q.hint=1;toast('Um pacote! Aperte E perto dele.',3500)}Q.g.userData.lt.position.y=3+Math.sin(now/300)*.15}
+  else if(!Q.done&&Math.hypot(P.x-Q.pb[0],P.z-Q.pb[1])<2){Q.done=1;try{window.shopAdd&&shopAdd(30);toast('Pacote entregue! +30 backcoins',4500);pickSnd()}catch(e){}Q.d.userData.lt.visible=false;Q.d.children[Q.d.children.length-1].visible=false}
+ }else if(Q.t==='clue'){
+  Q.gs.forEach((g,i)=>{if(Q.got[i])return;g.userData.p.rotation.y=now/500;g.position.y=Math.sin(now/400+i)*.06;
+   if(Math.hypot(P.x-Q.pts[i][0],P.z-Q.pts[i][1])<1.6){Q.got[i]=1;Q.n++;g.visible=false;try{pickSnd();toast('Pista '+Q.n+'/3',2500);if(Q.n===3){window.shopAdd&&shopAdd(35);setTimeout(()=>toast('Todas as pistas! +35 backcoins',4500),1400)}}catch(e){}}})}
+}catch(e){console.error('q2u',e)}};
+})();
+
 /* ---------- MONSTRO SEM SINAL (rosto censurado) ---------- */
 window.__censorPaint=function(m){const g=m.cv.getContext('2d');for(let i=0;i<8;i++)for(let j=0;j<8;j++){const v=Math.floor(15+Math.random()*(Math.random()<.12?240:150));g.fillStyle='rgb('+v+','+v+','+Math.min(255,v+8)+')';g.fillRect(i,j,1,1)}m.tx.needsUpdate=true};
 NAMES.censor='Sem Sinal';NAMES.krampus='Krampus';NAMES.pumpkin='Cabeça de Abóbora';NAMES.paitempo='Pai Tempo';NAMES.mascarado='Mascarado';NAMES.coelho='Coelho de Páscoa';NAMES.espantalho='Espantalho';
