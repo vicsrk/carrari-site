@@ -1947,7 +1947,7 @@ function enterWin(){if(state!=='play')return;state='trans';const f=$('flash');f.
   setTimeout(()=>{loadLevel(LV.findIndex(l=>l.id==='188'));resize();f.style.opacity=0;setTimeout(()=>{f.style.transition='';state='play'},700)},900)}
 function doAct(){
   if(state!=='play')return;
-  if(window.__ttAct&&window.__ttAct())return;
+  if(window.__ttAct&&window.__ttAct())return;if(window.__benchAct&&window.__benchAct())return;
   if(HC.on){closeHC();return}
   if(HIDE.on){HIDE.on=false;$('hid').style.display='none';P.x=HIDE.save[0];P.z=HIDE.save[1];burst(.12,500,.25);return}
   if(window.__cr&&L.id==='1'){let cb=null,cd=1.9;for(const c of window.__cr){if(!c.g.visible||c.used)continue;const d=Math.hypot(c.x-P.x,c.z-P.z);if(d<cd){cd=d;cb=c}}if(cb){cb.used=true;burst(.2,300,.3);const r=Math.random();if(r<.3){STA.v=1;STA.tired=false;toast('Você achou comida enlatada! Fôlego recuperado.',2600);pickSnd()}else if(r<.5){STA.v=1;STA.tired=false;toast('Você achou uma garrafa de água! Fôlego recuperado.',2600);pickSnd()}else if(r<.68){BAT.v=1;BAT.dead=false;toast('Você achou pilhas! Lanterna recarregada.',2600);pickSnd()}else if(r<.78)toast('Um rato vivo pula da caixa e foge.',2400);else if(r<.86)toast('A caixa está cheia de cabelo. Você fecha de novo.',2600);else toast('Caixa vazia.',1600);return}}
@@ -2722,12 +2722,12 @@ window.__buildDream2=function(){
   for(const lk of (R.lakes||[])){}
  }
  // bancos de vidro virados para o pôr do sol
- {const wm=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.12,emissive:0xcfeaff,emissiveIntensity:.45});
+ window.__bn=[];window.__sit=null;{const wm=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.12,emissive:0xcfeaff,emissiveIntensity:.45});
   for(let q=0;q<4&&fr.length;q++){const [k,j]=fr.splice(ri(0,fr.length-1),1)[0];const [x,z]=ctr(k,j);const g=new THREE.Group();
    const seat=new THREE.Mesh(new THREE.BoxGeometry(2.2,.12,.8),wm);seat.position.y=.5;g.add(seat);
    const back=new THREE.Mesh(new THREE.BoxGeometry(2.2,.6,.08),wm);back.position.set(0,.85,-.36);back.rotation.x=-.15;g.add(back);
    for(const sx of [-.9,.9]){const lg=new THREE.Mesh(new THREE.BoxGeometry(.1,.5,.7),wm);lg.position.set(sx,.25,0);g.add(lg)}
-   g.position.set(x,0,z);g.rotation.y=Math.atan2(-1,.3)+Math.PI;S.add(g);(window.__blk=window.__blk||[]).push([k,j])}}
+   g.position.set(x,0,z);g.rotation.y=Math.atan2(-1,.3)+Math.PI;window.__bn.push({x,z,yaw:g.rotation.y+Math.PI});S.add(g);(window.__blk=window.__blk||[]).push([k,j])}}
  // aquário: túnel de vidro dentro de um volume de água
  if(fr.length){const [k,j]=fr.splice(ri(0,fr.length-1),1)[0];const [ax,az]=ctr(k,j);
   const LN=22,WD=10,HT=6.5;
@@ -2960,6 +2960,24 @@ setInterval(()=>{try{
  if(L&&L.id==='S8'&&state==='play'){const sp=window.__jb!=null?.06:0;for(const t of window.__tt){t.pl.rotation.y+=sp;t.pl2.rotation.y+=sp}}
  else if(window.__s8j&&(!L||L.id!=='S8')){window.__s8j=0;idx=-1;if(window.__jbStop)window.__jbStop()}
 }catch(e){}},33);
+})();
+
+/* ---------- SENTAR NOS BANCOS (Dream Pool) ---------- */
+(function(){
+function stand(){const S0=window.__sit;if(!S0)return;window.__sit=null;P.x=S0.px;P.z=S0.pz}
+window.__benchAct=function(){
+ if(window.__sit){stand();return true}
+ if(!L||L.id!=='S5'||!window.__bn)return false;
+ for(const b of window.__bn){if(Math.hypot(P.x-b.x,P.z-b.z)<3.2){window.__sit={px:P.x,pz:P.z,x:b.x,z:b.z,yaw:b.yaw};P.x=b.x;P.z=b.z;P.yaw=b.yaw;P.pitch=.05;try{toast('Sentado. Mexa para levantar.',2500)}catch(e){}return true}}
+ return false};
+const _up2=updatePlay;
+updatePlay=function(dt){
+ const st=window.__sit;
+ if(st){const mv=Math.abs(JOY.x)>.3||Math.abs(JOY.y)>.3||keys.w||keys.a||keys.s||keys.d||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight;
+  if(!window.__sitT)window.__sitT=0;window.__sitT+=dt;if(mv&&window.__sitT>.4){window.__sitT=0;stand()}}
+ else window.__sitT=0;
+ _up2(dt);
+ if(window.__sit&&L&&L.id==='S5'){const q=window.__sit;P.x=q.x;P.z=q.z;cam.position.set(q.x,1.05,q.z)}};
 })();
 /* ---------- MONSTRO SEM SINAL (rosto censurado) ---------- */
 window.__censorPaint=function(m){const g=m.cv.getContext('2d');for(let i=0;i<8;i++)for(let j=0;j<8;j++){const v=Math.floor(15+Math.random()*(Math.random()<.12?240:150));g.fillStyle='rgb('+v+','+v+','+Math.min(255,v+8)+')';g.fillRect(i,j,1,1)}m.tx.needsUpdate=true};
