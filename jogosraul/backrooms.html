@@ -473,7 +473,7 @@ let state='title',li=0,L=null,grid=null,GW=0,GH=0,dmap=null;
 let P={x:0,z:0,yaw:0,bob:0,pitch:0},ents=[],items=[],got=0,exitM=null,exitTile=null,levelT=0,deaths=0,totalT=0,toastT=0;
 let ambL,plL,flickT=0,lampLights=[],waterM=null,stepT=0,scareCool=0;
 const keys={};
-addEventListener('keydown',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=true;if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()});
+addEventListener('keydown',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=true;if((e.key.startsWith('Arrow')||e.key===' ')&&!/^(INPUT|TEXTAREA)$/.test((e.target&&e.target.tagName)||''))e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=false;if(e.key==='Shift')keys.Shift=false});
 function bindPad(id,key){const el=$(id);const on=e=>{keys[key]=true;e.preventDefault()},off=e=>{keys[key]=false;e.preventDefault()};el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off)}
 bindPad('kRun','Shift');
@@ -2804,12 +2804,12 @@ window.__askMem=function(go){
  ov.querySelector('#memc').onclick=()=>ov.remove();
  ov.querySelector('#memo').onclick=()=>{const r=window.__memCheck(ta.value);if(r!==true){mm.textContent=r;return}try{localStorage.setItem('bk_mem',ta.value.trim().slice(0,600))}catch(e){}ov.remove();window.__memNow=1;try{go()}finally{window.__memNow=0}}};
 window.__memCheck=function(t){t=(t||'').trim();const letters=(t.match(/\p{L}/gu)||[]).length,nonsp=t.replace(/\s/g,'').length;
- if(letters<110)return 'Escreva um pouco mais: faltam detalhes. Conte onde estava, quem estava com você e como se sentiu.';
+ if(letters<70)return 'Escreva um pouco mais: faltam detalhes. Conte onde estava, quem estava com você e como se sentiu.';
  if(letters/Math.max(1,nonsp)<.8)return 'Tem número e símbolo demais. Escreva com palavras, como se estivesse contando para um amigo.';
  if(/(.)\1{4,}/u.test(t))return 'Tem letras repetidas demais. Escreva a lembrança com frases de verdade.';
- const w=t.toLowerCase().match(/\p{L}+/gu)||[];if(w.length<22)return 'Use mais palavras. Uma lembrança precisa de um pouco mais de história.';
- if(new Set(w).size/w.length<.5)return 'Tem muita palavra repetida. Conte com mais detalhes diferentes.';
- const sen=t.split(/[.!?\n]+/).filter(x=>(x.match(/\p{L}+/gu)||[]).length>=3);if(sen.length<2)return 'Escreva pelo menos duas frases.';
+ const w=t.toLowerCase().match(/\p{L}+/gu)||[];if(w.length<12)return 'Use mais palavras. Uma lembrança precisa de um pouco mais de história.';
+ if(new Set(w).size/w.length<.45)return 'Tem muita palavra repetida. Conte com mais detalhes diferentes.';
+ const sen=t.split(/[.!?\n]+/).filter(x=>(x.match(/\p{L}+/gu)||[]).length>=3);if(sen.length<2&&w.length<18)return 'Escreva pelo menos duas frases.';
  if(!/\b(lembro|lembran|quando|foi|era|fomos|fui|tinha|tinham|naquele|naquela|aniversário|casa|amigos|amigas|festa|infância|criança|vov|avó|avô|mãe|pai|família|bolo|escola|brinc|viagem|dia)/i.test(t))return 'Isso ainda não parece uma lembrança. Conte algo que aconteceu, com tempo e lugar.';
  return true};
 function wrap(g,t,w){const out=[];for(const para of t.split(/\n/)){let line='';for(const word of para.split(/\s+/)){const x=line?line+' '+word:word;if(g.measureText(x).width>w&&line){out.push(line);line=word}else line=x}out.push(line)}return out}
@@ -2876,14 +2876,14 @@ window.__xm=function(l){const X=window.__xmS;X.snow=null;X.gift=null;X.bulbs=[];
  // luzinhas de Natal piscando
  const cols=[0xff2a2a,0x2aff5a,0xffd23a,0x4ab0ff,0xffffff].map(c=>new THREE.MeshBasicMaterial({color:c,transparent:true}));X.bulbs=cols;
  const hy=Math.min((L.wallH||3)-.25,3.6);
- for(let q=0;q<Math.min(28,fr.length);q++){const [k,j]=fr[ri(0,fr.length-1)];const [x,z]=ctr(k,j);const ax=Math.random()<.5;
+ for(let q=0;q<(L.ceil?Math.min(28,fr.length):0);q++){const [k,j]=fr[ri(0,fr.length-1)];const [x,z]=ctr(k,j);const ax=Math.random()<.5;
   const w=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,3.6,3),new THREE.MeshBasicMaterial({color:0x1a5a2a}));w.rotation.z=ax?Math.PI/2:0;w.rotation.x=ax?0:Math.PI/2;w.position.set(x,hy+.02,z);if(!L.sky)S.add(w);
   for(let i=0;i<9;i++){const f=-1.7+i*.425;const b=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),cols[(i+q)%5]);b.position.set(x+(ax?f:0),hy-.05-Math.sin(i/8*Math.PI)*.12,z+(ax?0:f));if(!L.sky)S.add(b)}}
  // neve em fases abertas e com céu
  if(L.sky||L.type==='open'||L.type==='court'){const N=380,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=rnd(-14,14);pos[i*3+1]=rnd(0,9);pos[i*3+2]=rnd(-14,14)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));const pt=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.16,map:(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');const gr=x.createRadialGradient(16,16,0,16,16,15);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)})(),transparent:true,opacity:.95,depthWrite:false,fog:false}));pt.frustumCulled=false;S.add(pt);X.snow={pt,pos,N}}
  // neve no chão
- {const sm=new THREE.MeshStandardMaterial({color:0xf4f8ff,roughness:.95,emissive:0x8aa0b8,emissiveIntensity:.22});
+ if(!L.water){const sm=new THREE.MeshStandardMaterial({color:0xf4f8ff,roughness:.95,emissive:0x8aa0b8,emissiveIntensity:.22});
   if(L.sky||L.type==='open'||L.type==='court'){const pl=new THREE.Mesh(new THREE.PlaneGeometry(GW*T,GH*T),sm);pl.rotation.x=-Math.PI/2;pl.position.set(GW*T/2,.03,GH*T/2);S.add(pl);
    for(let q=0;q<Math.min(60,fr.length*2);q++){const [k,j]=fr[ri(0,fr.length-1)];const [x,z]=ctr(k,j);const m=new THREE.Mesh(new THREE.SphereGeometry(rnd(.5,1.1),10,6),sm);m.scale.y=.22;m.position.set(x+rnd(-1.6,1.6),.02,z+rnd(-1.6,1.6));S.add(m)}}
   else{for(let q=0;q<Math.min(18,fr.length);q++){const [k,j]=fr[ri(0,fr.length-1)];const [x,z]=ctr(k,j);const m=new THREE.Mesh(new THREE.SphereGeometry(rnd(.5,1.0),10,6),sm);m.scale.y=.2;m.position.set(x+rnd(-1.4,1.4),.01,z+rnd(-1.4,1.4));S.add(m)}}}
