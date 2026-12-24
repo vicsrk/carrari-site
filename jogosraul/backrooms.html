@@ -2446,6 +2446,7 @@ function draw(){ov.innerHTML='';const h=document.createElement('h1');h.textConte
   if(SH.own[i.id]&&i.hint){const p=document.createElement('div');p.style.cssText='color:#9fffb0;margin-bottom:6px';p.textContent=i.hint;c.appendChild(p)}
   const k=document.createElement('button');k.style.cssText='width:100%;padding:8px;font:inherit';
   if(SH.own[i.id]){k.textContent='COMPRADO';k.disabled=true}else{k.textContent='COMPRAR — '+i.p;k.onclick=()=>{if(SH.coins<i.p){k.textContent='Faltam '+(i.p-SH.coins)+' backcoins';return}SH.coins-=i.p;SH.own[i.id]=1;save();lbl();try{pickSnd()}catch(e){}draw()}}
+  {const own=!!SH.own[i.id],can=SH.coins>=i.p;k.style.margin='0';if(own){k.style.background='#1a2a1a';k.style.borderColor='#4a4';k.style.color='#8c8'}else if(can){k.style.background='#1f6a30';k.style.borderColor='#6dffa8'}else{k.style.background='#2a2a2a';k.style.borderColor='#666';k.style.color='#999'}}
   c.appendChild(k);row.appendChild(c)}
  const x=document.createElement('button');x.textContent='FECHAR';x.style.margin='10px';x.onclick=()=>{ov.style.display='none'};ov.appendChild(x)}
 document.getElementById('shp').onclick=()=>{if(!ov){ov=document.createElement('div');ov.className='ov';ov.style.cssText='z-index:65;background:#000e;display:none;overflow-y:auto;justify-content:flex-start;color:#fff;text-align:center';document.body.appendChild(ov)}draw();ov.style.display='flex'};
@@ -2583,7 +2584,7 @@ window.loadLevel=function(i){
   else{l.flick=l.__f0;if(l.__lock){const b=l.amb;Object.defineProperty(l,'amb',{value:b,writable:true,configurable:true,enumerable:true});l.__lock=0}}}
  const r=ll.apply(this,arguments);
  if(window.MODE==='explorar'&&humG)humG.gain.value=.012;
- if(window.MODE==='explorar'&&l)setPal(l.id);if(window.XMAS&&l){try{window.__xm(l)}catch(e){console.error('xm',e)}}if(l&&l.id==='S8'){try{window.__buildSala()}catch(e){console.error('sala',e)}}if(l&&l.id==='S7'){try{setPal('S7');const h=JSON.parse(localStorage.getItem('bk_heard')||'[]');if(!h.includes(5)){h.push(5);localStorage.setItem('bk_heard',JSON.stringify(h))}}catch(e){}try{window.__buildNatal()}catch(e){console.error('natal',e)}}if(l&&l.id==='S6'){setPal('S6');try{window.__buildNost()}catch(e){console.error('nost',e)}}
+ if(window.MODE==='explorar'&&l)setPal(l.id);if(window.XMAS&&l){try{window.__xm(l)}catch(e){console.error('xm',e)}}if(l&&l.id==='0'){try{window.__fixHoleItems()}catch(e){console.error('hole',e)}}if(l&&l.id==='S8'){try{window.__buildSala()}catch(e){console.error('sala',e)}}if(l&&l.id==='S7'){try{setPal('S7');const h=JSON.parse(localStorage.getItem('bk_heard')||'[]');if(!h.includes(5)){h.push(5);localStorage.setItem('bk_heard',JSON.stringify(h))}}catch(e){}try{window.__buildNatal()}catch(e){console.error('natal',e)}}if(l&&l.id==='S6'){setPal('S6');try{window.__buildNost()}catch(e){console.error('nost',e)}}
  if(l&&l.id==='S5'){try{window.__buildTurb()}catch(e){console.error('turb',e)}try{window.__buildDream()}catch(e){console.error('dream',e)}try{window.__buildDream2()}catch(e){console.error('dream2',e)}try{window.__poster()}catch(e){console.error('poster',e)}window.__blockApply();setTimeout(()=>{try{window.__chime()}catch(e){}},700)}
  return r};
 // música generativa
@@ -2979,6 +2980,29 @@ updatePlay=function(dt){
  _up2(dt);
  if(window.__sit&&L&&L.id==='S5'){const q=window.__sit;P.x=q.x;P.z=q.z;cam.position.set(q.x,1.05,q.z)}};
 })();
+
+/* ---------- RECORDE POR MODO ---------- */
+(function(){
+const NM={normal:'Normal',dificil:'Difícil',hardcore:'Hardcore'};
+function ld(){try{return JSON.parse(localStorage.getItem('bk_best')||'{}')}catch(e){return{}}}
+function fm(t){return Math.floor(t/60)+'min '+String(Math.floor(t%60)).padStart(2,'0')+'s'}
+let rec=false,el=null;
+setInterval(()=>{try{
+ if(state==='end'){if(rec)return;rec=true;const md=window.MODE||'normal';if(md==='explorar')return;const b=ld(),t=Math.round(totalT*10)/10;let msg;
+  if(b[md]==null||t<b[md]){const old=b[md];b[md]=t;try{localStorage.setItem('bk_best',JSON.stringify(b))}catch(e){}msg=old==null?'Primeiro recorde no modo '+(NM[md]||md)+': '+fm(t)+'!':'NOVO RECORDE no modo '+(NM[md]||md)+': '+fm(t)+' (antes: '+fm(old)+')'}
+  else msg='Recorde do modo '+(NM[md]||md)+': '+fm(b[md]);
+  const st=document.getElementById('stat');if(st)st.textContent+=' · '+msg;return}
+ rec=false;
+ if(state==='title'){const mdd=document.getElementById('mdd');if(!mdd)return;if(!el){el=document.createElement('div');el.id='rcd';el.style.cssText='font-size:12px;color:#ffd27a;margin:0 0 8px';mdd.parentNode.insertBefore(el,mdd.nextSibling)}
+  const md=window.MODE||'normal',b=ld();el.textContent=md==='explorar'?'':(b[md]!=null?'\u{1F3C6} Recorde: '+fm(b[md]):'Sem recorde neste modo ainda.')}
+}catch(e){}},500);
+})();
+
+/* itens nunca ficam em cima dos buracos (Level 0) */
+window.__fixHoleItems=function(){const H=window.__holes0;if(!H||!H.length)return;
+ const bad=(x,z,r)=>H.some(h=>Math.abs(x-h[0])<r&&Math.abs(z-h[1])<r);
+ const fr=[];for(let j=1;j<GH-1;j++)for(let k=1;k<GW-1;k++){if(solid(k,j))continue;const [x,z]=ctr(k,j);if(bad(x,z,5))continue;if(items.some(i=>Math.hypot(i.x-x,i.z-z)<8))continue;if(exitM&&Math.hypot(exitM.position.x-x,exitM.position.z-z)<6)continue;fr.push([x,z])}
+ for(const it of items){if(it.taken||!bad(it.x,it.z,2.6))continue;if(!fr.length)break;const [x,z]=fr.splice(ri(0,fr.length-1),1)[0];it.x=x;it.z=z;it.g.position.set(x,0,z)}};
 /* ---------- MONSTRO SEM SINAL (rosto censurado) ---------- */
 window.__censorPaint=function(m){const g=m.cv.getContext('2d');for(let i=0;i<8;i++)for(let j=0;j<8;j++){const v=Math.floor(15+Math.random()*(Math.random()<.12?240:150));g.fillStyle='rgb('+v+','+v+','+Math.min(255,v+8)+')';g.fillRect(i,j,1,1)}m.tx.needsUpdate=true};
 NAMES.censor='Sem Sinal';NAMES.krampus='Krampus';
