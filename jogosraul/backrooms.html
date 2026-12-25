@@ -2468,7 +2468,7 @@ function draw(){ov.innerHTML='';const h=document.createElement('h1');h.textConte
   {const own=!!SH.own[i.id],can=SH.coins>=i.p;k.style.margin='0';if(own){k.style.background='#1a2a1a';k.style.borderColor='#4a4';k.style.color='#8c8'}else if(can){k.style.background='#1f6a30';k.style.borderColor='#6dffa8'}else{k.style.background='#2a2a2a';k.style.borderColor='#666';k.style.color='#999'}}
   c.appendChild(k);row.appendChild(c)}
  const x=document.createElement('button');x.textContent='FECHAR';x.style.margin='10px';x.onclick=()=>{ov.style.display='none'};ov.appendChild(x)}
-document.getElementById('shp').onclick=()=>{if(!ov){ov=document.createElement('div');ov.className='ov';ov.style.cssText='z-index:65;background:#000e;display:none;overflow-y:auto;justify-content:flex-start;color:#fff;text-align:center';document.body.appendChild(ov)}draw();ov.style.display='flex'};
+document.getElementById('shp').onclick=()=>{if(!ov){ov=document.createElement('div');ov.className='ov pany';ov.style.cssText='z-index:65;background:#000e;display:none;overflow-y:auto;justify-content:flex-start;color:#fff;text-align:center';document.body.appendChild(ov)}draw();ov.style.display='flex'};
 lbl();
 })();
 
@@ -3036,7 +3036,7 @@ let ov=null,btn=null;
 function mk(){btn=document.createElement('button');btn.textContent='\u{1F6E0} ADMIN';btn.style.cssText='position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:60;margin:0;padding:4px 10px;font-size:12px;opacity:.6;display:none';btn.onclick=open;document.body.appendChild(btn)}
 function row(parent,label,opts,cur,set){const r=document.createElement('div');r.style.cssText='margin:8px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap';const l=document.createElement('span');l.textContent=label;l.style.minWidth='110px';r.appendChild(l);
  opts.forEach(([t,v])=>{const b=document.createElement('button');b.textContent=t;const on=cur()===v;b.style.cssText='margin:0;padding:6px 12px;font-size:14px;background:'+(on?'#1f6a30':'#222')+';border-color:'+(on?'#6dffa8':'#666');b.onclick=()=>{set(v);ADM.used=1;draw()};r.appendChild(b)});parent.appendChild(r)}
-function draw(){ov.innerHTML='';const bx=document.createElement('div');bx.style.cssText='width:min(94vw,520px);max-height:90vh;overflow:auto;border:1px solid #6dffa8;padding:14px;background:#06100a;font-family:monospace;color:#cfe';ov.appendChild(bx);
+function draw(){ov.innerHTML='';const bx=document.createElement('div');bx.className='pany';bx.style.cssText='width:min(94vw,520px);max-height:90vh;overflow:auto;border:1px solid #6dffa8;padding:14px;background:#06100a;font-family:monospace;color:#cfe';ov.appendChild(bx);
  const h=document.createElement('div');h.textContent='\u{1F6E0} PAINEL DE ADMIN';h.style.cssText='font-size:18px;margin-bottom:6px';bx.appendChild(h);
  row(bx,'Modo deus',[['LIGADO',1],['DESLIGADO',0]],()=>ADM.god,v=>{ADM.god=v});
  row(bx,'Velocidade',[['1x',1],['2x',2],['3x',3],['4x',4]],()=>ADM.spd,v=>{ADM.spd=v});
@@ -3285,11 +3285,110 @@ const _u=updatePlay;
 updatePlay=function(dt){_u(dt);try{if(!Q||state!=='play'||!L)return;const now=performance.now();
  if(Q.t==='pkg'){
   if(!Q.has){const d=Math.hypot(P.x-Q.pa[0],P.z-Q.pa[1]);if(d<9&&!Q.hint){Q.hint=1;toast('Um pacote! Aperte E perto dele.',3500)}Q.g.userData.lt.position.y=3+Math.sin(now/300)*.15}
-  else if(!Q.done&&Math.hypot(P.x-Q.pb[0],P.z-Q.pb[1])<2){Q.done=1;try{window.shopAdd&&shopAdd(30);toast('Pacote entregue! +30 backcoins',4500);pickSnd()}catch(e){}Q.d.userData.lt.visible=false;Q.d.children[Q.d.children.length-1].visible=false}
+  else if(!Q.done&&Math.hypot(P.x-Q.pb[0],P.z-Q.pb[1])<2){Q.done=1;try{window.__dj&&__dj('pkg');window.shopAdd&&shopAdd(30);toast('Pacote entregue! +30 backcoins',4500);pickSnd()}catch(e){}Q.d.userData.lt.visible=false;Q.d.children[Q.d.children.length-1].visible=false}
  }else if(Q.t==='clue'){
   Q.gs.forEach((g,i)=>{if(Q.got[i])return;g.userData.p.rotation.y=now/500;g.position.y=Math.sin(now/400+i)*.06;
-   if(Math.hypot(P.x-Q.pts[i][0],P.z-Q.pts[i][1])<1.6){Q.got[i]=1;Q.n++;g.visible=false;try{pickSnd();toast('Pista '+Q.n+'/3',2500);if(Q.n===3){window.shopAdd&&shopAdd(35);setTimeout(()=>toast('Todas as pistas! +35 backcoins',4500),1400)}}catch(e){}}})}
+   if(Math.hypot(P.x-Q.pts[i][0],P.z-Q.pts[i][1])<1.6){Q.got[i]=1;Q.n++;g.visible=false;try{pickSnd();toast('Pista '+Q.n+'/3',2500);if(Q.n===3){window.__dj&&__dj('clue');window.shopAdd&&shopAdd(35);setTimeout(()=>toast('Todas as pistas! +35 backcoins',4500),1400)}}catch(e){}}})}
 }catch(e){console.error('q2u',e)}};
+})();
+
+/* ---------- DIÁRIO DO EXPLORADOR ---------- */
+(function(){
+const K='bk_diary';let D={};try{D=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){D={}}
+if(!D.st)D.st=Date.now();D.v=D.v||{};D.c=D.c||{};D.q=D.q||{};D.t=D.t||0;D.d=D.d||0;
+let sv=0;function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}save();
+window.__dj=function(k){D.q[k]=(D.q[k]||0)+1;save()};
+const _ll=loadLevel;loadLevel=function(i){const r=_ll.apply(this,arguments);try{const l=LV[i];if(l){D.v[l.id]=(D.v[l.id]||0)+1;save()}}catch(e){}return r};
+const _cg=caught;caught=function(e){const r=_cg.apply(this,arguments);try{if(state==='dead'&&e&&e.type){D.c[e.type]=(D.c[e.type]||0)+1;D.d++;save()}}catch(x){}return r};
+const _sf=startFall;startFall=function(){try{if(L&&L.id==='188'&&!D.fin){D.fin=Date.now();save()}}catch(e){}return _sf.apply(this,arguments)};
+const _up=updatePlay;updatePlay=function(dt){_up(dt);try{if(state==='play'){D.t+=dt;sv+=dt;if(sv>10){sv=0;save()}}}catch(e){}};
+const st=document.createElement('style');st.textContent=`
+#dj,#dj *,.pany,.pany *{touch-action:pan-y;overscroll-behavior:contain}#dj .bx,.pany button{touch-action:manipulation}#dj{display:none;position:fixed;inset:0;z-index:60;background:rgba(10,6,2,.96);overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
+#dj .bk{max-width:640px;margin:0 auto;font-family:'Segoe Print','Bradley Hand','Comic Sans MS','Chalkboard SE',cursive;color:#2a1c10}
+#dj .pg{position:relative;background:#d9c99c;background-image:repeating-linear-gradient(transparent 0 27px,rgba(70,50,20,.22) 27px 28px);border-radius:3px;padding:22px 22px 26px 46px;margin:0 0 18px;box-shadow:0 4px 18px rgba(0,0,0,.6);overflow:hidden;line-height:28px;font-size:16px}
+#dj .pg:before{content:'';position:absolute;left:34px;top:0;bottom:0;width:2px;background:rgba(150,30,30,.45)}
+#dj h2{margin:0 0 6px;font-size:22px;line-height:30px;color:#3a2412;text-align:left}
+#dj .cv{background:#3a2a1a;color:#e8d8a8;text-align:center;padding:40px 20px;background-image:none}
+#dj .cv:before{display:none}
+#dj .cv h1{font-size:28px;margin:0 0 10px;color:#e8d8a8;letter-spacing:2px}
+#dj .sm{font-size:13px;opacity:.75;line-height:20px}
+#dj .rw{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(60,40,15,.35)}
+#dj .nt{margin:10px 0 14px;transform:rotate(-.6deg)}
+#dj .nt:nth-child(even){transform:rotate(.7deg)}
+#dj .ds{font-size:13px;opacity:.7;display:block;line-height:18px}
+#dj .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:10px}
+#dj .mn{background:#e8dcb4;padding:6px 6px 8px;box-shadow:0 2px 6px rgba(0,0,0,.4);transform:rotate(-1.5deg);text-align:center;line-height:16px;font-size:12px;position:relative}
+#dj .mn:nth-child(even){transform:rotate(1.8deg)}
+#dj .mn:before{content:'';position:absolute;top:-8px;left:38%;width:34%;height:14px;background:rgba(220,200,130,.75);transform:rotate(-3deg)}
+#dj .mn canvas{width:100%;height:auto;filter:grayscale(1) sepia(.7) contrast(1.35) brightness(.9);mix-blend-mode:multiply;display:block}
+#dj .mn.lk canvas{filter:brightness(0) opacity(.35)}
+#dj .bl{position:absolute;pointer-events:none;width:80px;height:80px;background:radial-gradient(ellipse 32% 26% at 36% 40%,rgba(112,8,8,.9) 0 80%,transparent 84%),radial-gradient(circle at 70% 26%,rgba(100,8,8,.85) 0 9%,transparent 11%),radial-gradient(circle at 18% 74%,rgba(100,8,8,.85) 0 6%,transparent 8%),radial-gradient(circle at 78% 66%,rgba(100,8,8,.8) 0 4%,transparent 6%),radial-gradient(circle at 56% 84%,rgba(100,8,8,.8) 0 3%,transparent 5%)}
+#dj .bl:after{content:'';position:absolute;left:25px;top:40px;width:6px;height:52px;border-radius:0 0 6px 6px;background:linear-gradient(rgba(110,8,8,.85),rgba(70,5,5,.9))}
+#dj .tn{clip-path:polygon(0 0,100% 0,100% 62%,94% 66%,97% 72%,90% 78%,95% 84%,86% 90%,90% 96%,80% 100%,0 100%)}
+#dj .tx{position:absolute;right:0;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,#d9c99c)}
+#dj .pen{position:absolute;left:330px;top:96px;height:5px;background:#1a1410;width:130px;transform:rotate(72deg);transform-origin:left top;border-radius:3px}
+#dj .fl{font-size:19px;letter-spacing:.5px}
+#dj .bx{display:block;margin:0 auto 14px;padding:8px 18px;font-size:14px}
+#djb{position:fixed;left:150px;top:66px;z-index:12;padding:8px 12px;font-size:14px;margin:0;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.5);display:none}
+`;document.head.appendChild(st);
+const ov=document.createElement('div');ov.id='dj';document.body.appendChild(ov);
+const djb=document.createElement('button');djb.id='djb';djb.textContent='📓 Diário (J)';document.body.appendChild(djb);
+const tb=document.createElement('button');tb.id='djt';tb.textContent='DIÁRIO';tb.style.cssText='background:#222;border-color:#c8a060;color:#e8c888;margin-top:10px';
+const lq=document.getElementById('lq');if(lq&&lq.parentNode)lq.parentNode.insertBefore(tb,lq.nextSibling);
+setInterval(()=>{try{const b=document.getElementById('bb');djb.style.display=(b&&b.style.display==='block'&&!dOpen)?'block':'none'}catch(e){}},400);
+const fd=ms=>new Date(ms).toLocaleDateString('pt-BR');
+const tm=s=>{const m=Math.floor(s/60);return m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'};
+const NOTES=[
+ {a:1,t:'Dia 1. Entrei pela porta errada. O corredor amarelo cheira a carpete molhado. Regra número um: nunca ficar parado.'},
+ {a:1,t:'Fique perto das paredes. No meio do salão eles te veem primeiro.',d:'dica'},
+ {a:1,t:'Se o zumbido ficar mais alto, ele está perto. Corra para a luz.',d:'dica'},
+ {a:1,t:'Conte seus passos. Se contar diferente na volta, não volte.',d:'dica'},
+ {a:1,bl:1,t:'Se você está lendo isto, não pare de correr. Eu parei uma vez.'},
+ {a:1,tn:1,t:'Se você ouvir um zumbido baixo e constante, não olhe para trás, não pare e não'},
+ {a:1,t:'O chão está esquisito hoje. Parece mais fino.'},
+ {a:()=>!!seen['null'],bl:1,t:'Não olhe para o Null. Ele sabe quando você olha.'},
+ {a:()=>(window.__resc?__resc():0)>0,t:'Achei um sobrevivente. Ele me seguiu até a porta sem falar nada. Não esperava que desse certo.'},
+ {a:()=>(D.q.pkg||0)>0,t:'Entreguei um pacote numa caixa azul. Não sei o que tinha dentro. Preferi não saber.'},
+ {a:()=>(D.q.clue||0)>0,t:'Juntei três papéis espalhados por uma fase. Fazem sentido só pela metade.'},
+ {a:()=>D.d>=5,bl:1,t:()=>'Já me pegaram '+D.d+' vezes. Cada vez eu acordo na mesma fase, mais cansado.'},
+ {a:1,t:'Tem uma luz embaixo das paredes. Parece dia.'}
+];
+function render(){
+ let h='<div class="bk"><button class="bx" id="djx">FECHAR ✕</button>';
+ h+='<div class="pg cv"><h1>DIÁRIO DO EXPLORADOR</h1><div>iniciado em '+fd(D.st)+'</div><div class="sm" style="margin-top:14px">Se alguém encontrou isto, eu não voltei.</div></div>';
+ const vis=LV.filter(l=>D.v[l.id]||seen['L:'+l.id]);
+ const sc=Object.keys(D.c).reduce((a,k)=>a+D.c[k],0);
+ h+='<div class="pg"><h2>Anotações de campo</h2>';
+ h+='<div class="rw"><span>Tempo andando por aí</span><span>'+tm(D.t)+'</span></div>';
+ h+='<div class="rw"><span>Fases visitadas</span><span>'+vis.length+'</span></div>';
+ h+='<div class="rw"><span>Vezes que me pegaram</span><span>'+D.d+'</span></div>';
+ h+='<div class="rw"><span>Sobreviventes salvos</span><span>'+(window.__resc?__resc():0)+'</span></div>';
+ h+='<div class="rw"><span>Pacotes entregues</span><span>'+(D.q.pkg||0)+'</span></div>';
+ h+='<div class="rw"><span>Pistas completas</span><span>'+(D.q.clue||0)+'</span></div></div>';
+ h+='<div class="pg"><h2>Lugares onde estive</h2>';
+ if(!vis.length)h+='<div class="sm">Nenhum ainda.</div>';
+ vis.forEach(l=>{const n=D.v[l.id];h+='<div class="rw"><span>'+(l.name||l.id)+' <span class="ds">'+(l.sub||'')+'</span></span><span>'+(n?n+'x':'—')+'</span></div>'});
+ h+='</div>';
+ const ms=BES.filter(m=>seen[m.t]);
+ h+='<div class="pg"><h2>O que vi por aí</h2><div class="sm">Desenhei de memória. Só desenho o que consegui ver.</div><div class="mg" id="djm">';
+ ms.forEach(m=>{const n=D.c[m.t]||0;h+='<div class="mn"><canvas data-t="'+m.t+'" width="160" height="120"></canvas>'+'<div style="max-height:34px;overflow:hidden">'+(NAMES[m.t]||m.n)+'</div><span style="opacity:.7">'+(n?'me pegou '+n+'x':'ainda não me pegou')+'</span></div>'});
+ if(!ms.length)h+='<div class="sm">Ainda não vi nada. Isso não é bom sinal.</div>';
+ h+='</div></div>';
+ h+='<div class="pg"><h2>Páginas soltas</h2>';
+ NOTES.forEach(n=>{const ok=typeof n.a==='function'?n.a():n.a;if(!ok)return;h+='<div class="nt'+(n.tn?' tn':'')+'" style="position:relative;padding:4px 6px">'+(n.bl?'<div class="bl" style="right:-14px;top:-10px"></div>':'')+(n.d?'<span class="ds">'+n.d+'</span>':'')+(typeof n.t==='function'?n.t():n.t)+(n.tn?'<div class="tx"></div>':'')+'</div>'});
+ h+='</div>';
+ if(D.fin){h+='<div class="pg" style="min-height:220px"><div class="sm">última página escrita</div><div class="fl" style="margin-top:10px">eu finalmente terminei<br>eu final mente vou termina-</div><div class="pen"></div><div class="bl" style="right:12px;bottom:10px;top:auto"></div></div><div class="pg" style="min-height:120px"></div><div class="pg" style="min-height:120px"></div>'}
+ h+='</div>';ov.innerHTML=h;
+ ov.querySelectorAll('canvas[data-t]').forEach(c=>{try{drawFace(c.dataset.t,c)}catch(e){}});
+ document.getElementById('djx').onclick=close}
+let dOpen=false,pv=null;
+function open(){if(dOpen||bPrev!==null||lvOpen)return;if(state!=='play'&&state!=='title')return;clearKeys();pv=state;if(state==='play')state='pause';dOpen=true;render();ov.style.display='block';ov.scrollTop=0}
+function close(){if(!dOpen)return;clearKeys();ov.style.display='none';dOpen=false;if(state==='pause')state='play';clk.getDelta()}
+djb.onclick=open;tb.onclick=open;
+addEventListener('keydown',e=>{const k=e.key;if(dOpen&&(k==='b'||k==='B'||k==='c'||k==='C')){e.stopImmediatePropagation();e.preventDefault();return}
+ if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+ if(k==='j'||k==='J'){dOpen?close():open()}else if(k==='Escape'&&dOpen){close()}},true);
+window.__djOpen=open;window.__djData=()=>D;
 })();
 
 /* ---------- MONSTRO SEM SINAL (rosto censurado) ---------- */
