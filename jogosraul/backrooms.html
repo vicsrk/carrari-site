@@ -3298,7 +3298,7 @@ const K='bk_diary';let D={};try{D=JSON.parse(localStorage.getItem(K)||'{}')||{}}
 if(!D.st)D.st=Date.now();D.v=D.v||{};D.c=D.c||{};D.q=D.q||{};D.t=D.t||0;D.d=D.d||0;
 let sv=0;function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}save();
 window.__dj=function(k){D.q[k]=(D.q[k]||0)+1;save()};
-const _ll=loadLevel;loadLevel=function(i){const r=_ll.apply(this,arguments);try{const l=LV[i];if(l){D.v[l.id]=(D.v[l.id]||0)+1;save()}}catch(e){}return r};
+const _ll=loadLevel;loadLevel=function(i){const r=_ll.apply(this,arguments);try{const l=LV[i];if(l){D.v[l.id]=(D.v[l.id]||0)+1;D.o=(D.o||[]).filter(x=>x!==l.id);D.o.push(l.id);if(D.o.length>30)D.o.shift();save()}}catch(e){}return r};
 const _cg=caught;caught=function(e){const r=_cg.apply(this,arguments);try{if(state==='dead'&&e&&e.type){D.c[e.type]=(D.c[e.type]||0)+1;D.d++;save()}}catch(x){}return r};
 const _sf=startFall;startFall=function(){try{if(L&&L.id==='188'&&!D.fin){D.fin=Date.now();save()}}catch(e){}return _sf.apply(this,arguments)};
 const _up=updatePlay;updatePlay=function(dt){_up(dt);try{if(state==='play'){D.t+=dt;sv+=dt;if(sv>10){sv=0;save()}}}catch(e){}};
@@ -3362,6 +3362,7 @@ const NOTES=[
  {a:1,tn:1,t:'Se você ouvir um zumbido baixo e constante, não olhe para trás, não pare e não'},
  {a:1,t:'O chão está esquisito hoje. Parece mais fino.'},
  {a:()=>!!seen['null'],bl:1,t:'Não olhe para o Null. Ele sabe quando você olha.'},
+ {a:()=>!!(D.v['1']||seen['L:1']),bl:1,t:'Alguma coisa bateu no vidro. Nada bate no vidro.'},
  {a:()=>!!(seen['censor']||D.v.S4||seen['L:S4']),t:'Hoje encontrei uma tv sem sinal.'},
  {a:()=>(window.__resc?__resc():0)>0,t:'Achei um sobrevivente. Ele me seguiu até a porta sem falar nada. Não esperava que desse certo.'},
  {a:()=>(D.q.pkg||0)>0,t:'Entreguei um pacote numa caixa azul. Não sei o que tinha dentro. Preferi não saber.'},
@@ -3410,7 +3411,7 @@ function render(){
  ms.forEach(m=>{const n=D.c[m.t]||0;h+='<div class="mn"><canvas data-t="'+m.t+'" width="160" height="120"></canvas>'+'<div style="max-height:34px;overflow:hidden">'+(NAMES[m.t]||m.n)+'</div><span style="opacity:.7">'+(n?'me pegou '+n+'x':'ainda não me pegou')+'</span></div>'});
  if(!ms.length)h+='<div class="sm">Ainda não vi nada. Isso não é bom sinal.</div>';
  h+='</div></div>';
- const cvl=vis.filter(l=>(window.C2&&C2[l.id])||COVERS[l.id]).slice(0,3);
+ const rec=l=>{const i=(D.o||[]).indexOf(l.id);return i<0?-1:i};const vr=vis.slice().sort((a,b)=>rec(b)-rec(a));const cvl=vr.filter(l=>(window.C2&&C2[l.id])||COVERS[l.id]).slice(0,3);
  h+='<div class="pg"><h2>Colado no caderno</h2><div class="sm">Fotos que tirei antes de a câmera começar a falhar.</div><div class="ph">';
  const caps=['primeiro dia','não vi nada na hora','quem está no fundo?'];
  cvl.forEach((l,i)=>{h+='<div class="po"><canvas data-p="'+l.id+'" data-s="'+(i===2||(cvl.length<3&&i===cvl.length-1&&cvl.length>1)?1:0)+'" width="200" height="150"></canvas>'+(l.name||l.id)+'<br><span style="opacity:.7">'+caps[i]+'</span></div>'});
@@ -3418,7 +3419,7 @@ function render(){
  h+='</div>';
  if(D.v['3']||seen['L:3'])h+='<button class="vh" id="djtp"><div class="lb">NÃO ASSISTIR<br>FASE 03, dia 2</div><div class="rl" style="left:34px"></div><div class="rl" style="right:34px"></div><div class="pl">▶ toque para assistir</div></button>';
  h+='</div>';
- const mp=vis.slice(0,3);
+ const mp=vr.slice(0,3);
  if(mp.length){h+='<div class="pg mp"><h2>Mapas mal desenhados</h2><div class="sm">Eu me perdi mesmo assim.</div>';mp.forEach(l=>{h+='<canvas data-m="'+l.id+'"></canvas><div class="sm" style="text-align:center">'+(l.name||l.id)+'</div>'});h+='</div>'}
  h+='<div class="pg"><h2>Páginas soltas</h2>';
  NOTES.forEach(n=>{const ok=typeof n.a==='function'?n.a():n.a;if(!ok)return;h+='<div class="nt'+(n.tn?' tn':'')+'" style="position:relative;padding:4px 6px">'+(n.bl?'<div class="bl" style="right:-14px;top:-10px"></div>':'')+(n.d?'<span class="ds">'+n.d+'</span>':'')+(typeof n.t==='function'?n.t():n.t)+(n.tn?'<div class="tx"></div>':'')+'</div>'});
@@ -3437,6 +3438,19 @@ addEventListener('keydown',e=>{const k=e.key;if(dOpen&&(k==='b'||k==='B'||k==='c
  if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
  if(k==='j'||k==='J'){dOpen?close():open()}else if(k==='Escape'&&dOpen){close()}},true);
 window.__djOpen=open;window.__djData=()=>D;
+})();
+
+/* ---------- BATIDA NO VIDRO DO CARRO ---------- */
+(function(){
+let t=0,nx=0,n=0,sil=null;
+function silh(){if(!sil){sil=document.createElement('div');sil.style.cssText='position:fixed;right:9%;bottom:0;width:150px;height:260px;z-index:14;pointer-events:none;opacity:0;transition:opacity .15s;background:radial-gradient(circle at 50% 18%,#020202 0 22px,transparent 23px),radial-gradient(ellipse 62px 120px at 50% 105%,#020202 0 98%,transparent 100%);filter:blur(1.2px)';document.body.appendChild(sil)}return sil}
+function knock(){n++;try{window.__dj&&__dj('knock')}catch(e){}
+ [0,320,620].forEach((d,i)=>setTimeout(()=>{try{if(HIDE.on)thump(90-i*10,.28,.5)}catch(e){}},d));
+ setTimeout(()=>{try{if(!HIDE.on)return;const e=silh();e.style.opacity='.9';setTimeout(()=>{e.style.opacity='0'},650)}catch(x){}},700)}
+const _u=updatePlay;
+updatePlay=function(dt){_u(dt);try{
+ if(state==='play'&&HIDE.on&&HIDE.mode==='car'){t+=dt;if(!nx)nx=8+Math.random()*10;if(t>nx&&n<2){t=0;nx=0;knock()}}
+ else{t=0;nx=0;n=0}}catch(e){}};
 })();
 
 /* ---------- MONSTRO SEM SINAL (rosto censurado) ---------- */
