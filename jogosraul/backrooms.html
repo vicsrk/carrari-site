@@ -3347,6 +3347,7 @@ const NOTES=[
  {a:1,tn:1,t:'Se você ouvir um zumbido baixo e constante, não olhe para trás, não pare e não'},
  {a:1,t:'O chão está esquisito hoje. Parece mais fino.'},
  {a:()=>!!seen['null'],bl:1,t:'Não olhe para o Null. Ele sabe quando você olha.'},
+ {a:()=>!!(seen['censor']||D.v.S4||seen['L:S4']),t:'Hoje encontrei uma tv sem sinal.'},
  {a:()=>(window.__resc?__resc():0)>0,t:'Achei um sobrevivente. Ele me seguiu até a porta sem falar nada. Não esperava que desse certo.'},
  {a:()=>(D.q.pkg||0)>0,t:'Entreguei um pacote numa caixa azul. Não sei o que tinha dentro. Preferi não saber.'},
  {a:()=>(D.q.clue||0)>0,t:'Juntei três papéis espalhados por uma fase. Fazem sentido só pela metade.'},
