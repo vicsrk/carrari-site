@@ -3329,6 +3329,21 @@ const st=document.createElement('style');st.textContent=`
 #dj .pen{position:absolute;left:330px;top:96px;height:5px;background:#1a1410;width:130px;transform:rotate(72deg);transform-origin:left top;border-radius:3px}
 #dj .fl{font-size:19px;letter-spacing:.5px}
 #dj .bx{display:block;margin:0 auto 14px;padding:8px 18px;font-size:14px}
+#dj .ph{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:14px}
+#dj .po{background:#efe8d4;padding:8px 8px 6px;box-shadow:0 3px 8px rgba(0,0,0,.5);transform:rotate(-2.5deg);width:170px;font-size:12px;line-height:16px;text-align:center;position:relative}
+#dj .po:nth-child(even){transform:rotate(2.2deg)}
+#dj .po:before{content:'';position:absolute;top:-9px;left:30%;width:40%;height:16px;background:rgba(225,205,120,.72);transform:rotate(2deg)}
+#dj .po canvas{width:100%;height:auto;display:block;filter:sepia(.75) contrast(1.2) brightness(.82) saturate(.8)}
+#dj .vh{position:relative;width:210px;height:128px;background:#141414;border-radius:6px;box-shadow:0 3px 8px rgba(0,0,0,.6);transform:rotate(3deg);cursor:pointer;margin:12px auto 0;border:0;padding:0;font-family:inherit;display:block}
+#dj .vh .lb{position:absolute;left:12px;right:12px;top:10px;height:52px;background:#e8e0c4;color:#2a1c10;font-size:13px;line-height:17px;padding:6px 8px;text-align:left}
+#dj .vh .rl{position:absolute;bottom:14px;width:36px;height:36px;border-radius:50%;background:#2a2a2a;border:5px solid #0a0a0a}
+#dj .vh .pl{position:absolute;left:0;right:0;bottom:2px;text-align:center;color:#999;font-size:10px;line-height:12px}
+#dj .mp canvas{width:100%;height:auto;display:block;margin-top:8px}
+#vhs{position:fixed;inset:0;z-index:75;background:#000;display:none;font-family:monospace;color:#ddd}
+#vhs canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+#vhs .tx{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:20px;line-height:34px;padding:0 20px;text-shadow:0 0 6px #000}
+#vhs .rc{position:absolute;left:14px;top:12px;font-size:15px;color:#f66}
+#vhs .cl{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;opacity:.6}
 #djb{position:fixed;left:150px;top:66px;z-index:12;padding:8px 12px;font-size:14px;margin:0;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.5);display:none}
 `;document.head.appendChild(st);
 const ov=document.createElement('div');ov.id='dj';document.body.appendChild(ov);
@@ -3354,6 +3369,26 @@ const NOTES=[
  {a:()=>D.d>=5,bl:1,t:()=>'Já me pegaram '+D.d+' vezes. Cada vez eu acordo na mesma fase, mais cansado.'},
  {a:1,t:'Tem uma luz embaixo das paredes. Parece dia.'}
 ];
+const PL=[['DRM-3300','A água aqui é morna. Quase dormi na beira. Acordei com os pés molhados e não lembro de ter entrado.'],['TOR-0666','Não gosto do cheiro daqui. Anotei a saída e não olhei para as paredes.'],['MAN-0000','Sala isolada. Só entrei porque a porta estava aberta. Agora não acho a porta.'],['GRV-0272','Cinza até onde a vista alcança. Andei muito e a paisagem não mudou. Não vi fim.'],['RED-0074','Tudo vermelho. Dá vontade de falar baixo.'],['HUB-0000','Portas para todo lado. Escolhi uma. Acho que escolhi errado.'],['MOT-0941','Disseram que o rei nunca vem aqui. Fiquei mais atento por causa disso.'],['ACE-0083','O chão balança. Um navio no meio do nada, sem ninguém no convés.'],['LHT-0097','Farol numa ilha. A luz gira e nunca encontra ninguém.'],['HTL-0005','Hotel sem hóspedes. Alguém fez a minha cama.'],['LUZ-0606','Apagou tudo. Só ouvi meus passos. Depois ouvi outros.'],['MAL-3333','Shopping vazio com música de elevador. Todas as lojas fechadas, todas com a luz acesa.'],['WHT-0010','Um campo de trigo. O céu parece de verdade, e é isso que me assusta.'],['HSP-0147','Corredor de hospital pequeno, com desenhos nas paredes. Não fiquei.'],['CH0-0520','Uma tv ligada num canal que não existe.'],['NEG-0008','Um cinema ao ar livre. O filme era eu chegando.'],['INV-0015','Tudo de cabeça para baixo. Pisei no teto sem perceber.'],['HOM-9090','Casa enorme. Todos os quartos arrumados para alguém que acabou de sair.']];
+function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}let a=h>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function wob(c,r,x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.quadraticCurveTo((x1+x2)/2+(r()-.5)*5,(y1+y2)/2+(r()-.5)*5,x2,y2);c.stroke()}
+function sketchMap(cv,id,name){const r=rng('m'+id),c=cv.getContext('2d');cv.width=300;cv.height=190;c.strokeStyle='#2a1c10';c.lineWidth=2;c.lineCap='round';c.fillStyle='#2a1c10';
+ const rooms=[];for(let n=0;n<6;n++){let x,y,w,h,ok,t=0;do{x=14+r()*190;y=14+r()*100;w=44+r()*44;h=30+r()*34;ok=rooms.every(q=>x>q.x+q.w+10||x+w+10<q.x||y>q.y+q.h+10||y+h+10<q.y);t++}while(!ok&&t<30);if(ok)rooms.push({x,y,w,h})}
+ rooms.forEach(q=>{wob(c,r,q.x,q.y,q.x+q.w,q.y);wob(c,r,q.x+q.w,q.y,q.x+q.w,q.y+q.h);wob(c,r,q.x+q.w,q.y+q.h,q.x,q.y+q.h);wob(c,r,q.x,q.y+q.h,q.x,q.y)});
+ c.setLineDash([5,4]);c.lineWidth=1.5;for(let i=1;i<rooms.length;i++){const a=rooms[i-1],b=rooms[i];c.beginPath();c.moveTo(a.x+a.w/2,a.y+a.h/2);c.lineTo(b.x+b.w/2,a.y+a.h/2);c.lineTo(b.x+b.w/2,b.y+b.h/2);c.stroke()}c.setLineDash([]);
+ c.font='13px "Segoe Print","Bradley Hand","Comic Sans MS",cursive';const a=rooms[0],z=rooms[rooms.length-1];
+ c.beginPath();c.arc(a.x+a.w/2,a.y+a.h/2,5,0,7);c.fill();c.fillText('começo',a.x+2,a.y-3);
+ c.strokeStyle='#8a1010';c.fillStyle='#8a1010';c.lineWidth=3;const zx=z.x+z.w/2,zy=z.y+z.h/2;c.beginPath();c.moveTo(zx-9,zy-9);c.lineTo(zx+9,zy+9);c.moveTo(zx+9,zy-9);c.lineTo(zx-9,zy+9);c.stroke();
+ const tx=Math.min(170,Math.max(6,zx-60)),ty=Math.min(182,zy+34);c.font='bold 14px "Segoe Print","Bradley Hand","Comic Sans MS",cursive';c.fillText('NÃO IR AQUI',tx,ty);c.lineWidth=2;c.beginPath();c.ellipse(tx+54,ty-5,66,14,-.04,0,7);c.stroke()}
+function photo(cv,id,sil){const im=new Image();im.onload=()=>{const c=cv.getContext('2d');cv.width=200;cv.height=150;c.drawImage(im,0,0,200,150);
+  if(sil){c.save();c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=6;c.fillStyle='rgba(6,6,6,.78)';const x=142,y=66;c.beginPath();c.arc(x,y,4.5,0,7);c.fill();c.beginPath();c.moveTo(x-6,y+6);c.lineTo(x+6,y+6);c.lineTo(x+8,y+40);c.lineTo(x-8,y+40);c.closePath();c.fill();c.restore()}
+  const g=c.createRadialGradient(200,0,10,200,0,120);g.addColorStop(0,'rgba(20,8,0,.85)');g.addColorStop(1,'rgba(20,8,0,0)');c.fillStyle=g;c.fillRect(0,0,200,150)};im.src=(window.C2&&C2[id])||COVERS[id]}
+function tape(){const v=document.getElementById('vhs')||(()=>{const d=document.createElement('div');d.id='vhs';d.innerHTML='<canvas></canvas><div class="rc">● REC</div><div class="tx"></div><div class="cl">toque para fechar</div>';document.body.appendChild(d);return d})();
+ v.style.display='block';const cv=v.querySelector('canvas'),c=cv.getContext('2d');cv.width=160;cv.height=90;const tx=v.querySelector('.tx');tx.innerHTML='';const rc=v.querySelector('.rc');let t0=performance.now();
+ const iv=setInterval(()=>{const im=c.createImageData(160,90);for(let i=0;i<im.data.length;i+=4){const q=Math.random()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=q;im.data[i+3]=255}c.putImageData(im,0,0);rc.textContent='● REC 03:'+String(Math.floor((performance.now()-t0)/1000)+12).padStart(2,'0')},70);
+ const L=['…ainda gravando…','Se você está vendo isto, o corredor é o mesmo.','Eu não fui o primeiro a gravar aqui.','[a imagem treme e corta]'];const to=[];L.forEach((t,i)=>to.push(setTimeout(()=>{const d=document.createElement('div');d.textContent=t;tx.appendChild(d)},1200+i*2400)));
+ try{if(AC&&AC.state!=='closed'){const t=AC.currentTime,s=AC.createBufferSource();s.buffer=nbuf(3);const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;const g=AC.createGain();g.gain.setValueAtTime(.05,t);g.gain.linearRampToValueAtTime(.0001,t+3);s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t)}}catch(e){}
+ v.onclick=()=>{clearInterval(iv);to.forEach(clearTimeout);v.style.display='none'}}
 function render(){
  let h='<div class="bk"><button class="bx" id="djx">FECHAR ✕</button>';
  h+='<div class="pg cv"><h1>DIÁRIO DO EXPLORADOR</h1><div>iniciado em '+fd(D.st)+'</div><div class="sm" style="margin-top:14px">Se alguém encontrou isto, eu não voltei.</div></div>';
@@ -3375,12 +3410,24 @@ function render(){
  ms.forEach(m=>{const n=D.c[m.t]||0;h+='<div class="mn"><canvas data-t="'+m.t+'" width="160" height="120"></canvas>'+'<div style="max-height:34px;overflow:hidden">'+(NAMES[m.t]||m.n)+'</div><span style="opacity:.7">'+(n?'me pegou '+n+'x':'ainda não me pegou')+'</span></div>'});
  if(!ms.length)h+='<div class="sm">Ainda não vi nada. Isso não é bom sinal.</div>';
  h+='</div></div>';
+ const cvl=vis.filter(l=>(window.C2&&C2[l.id])||COVERS[l.id]).slice(0,3);
+ h+='<div class="pg"><h2>Colado no caderno</h2><div class="sm">Fotos que tirei antes de a câmera começar a falhar.</div><div class="ph">';
+ const caps=['primeiro dia','não vi nada na hora','quem está no fundo?'];
+ cvl.forEach((l,i)=>{h+='<div class="po"><canvas data-p="'+l.id+'" data-s="'+(i===2||(cvl.length<3&&i===cvl.length-1&&cvl.length>1)?1:0)+'" width="200" height="150"></canvas>'+(l.name||l.id)+'<br><span style="opacity:.7">'+caps[i]+'</span></div>'});
+ if(!cvl.length)h+='<div class="sm">Nenhuma foto ainda.</div>';
+ h+='</div>';
+ if(D.v['3']||seen['L:3'])h+='<button class="vh" id="djtp"><div class="lb">NÃO ASSISTIR<br>FASE 03, dia 2</div><div class="rl" style="left:34px"></div><div class="rl" style="right:34px"></div><div class="pl">▶ toque para assistir</div></button>';
+ h+='</div>';
+ const mp=vis.slice(0,3);
+ if(mp.length){h+='<div class="pg mp"><h2>Mapas mal desenhados</h2><div class="sm">Eu me perdi mesmo assim.</div>';mp.forEach(l=>{h+='<canvas data-m="'+l.id+'"></canvas><div class="sm" style="text-align:center">'+(l.name||l.id)+'</div>'});h+='</div>'}
  h+='<div class="pg"><h2>Páginas soltas</h2>';
  NOTES.forEach(n=>{const ok=typeof n.a==='function'?n.a():n.a;if(!ok)return;h+='<div class="nt'+(n.tn?' tn':'')+'" style="position:relative;padding:4px 6px">'+(n.bl?'<div class="bl" style="right:-14px;top:-10px"></div>':'')+(n.d?'<span class="ds">'+n.d+'</span>':'')+(typeof n.t==='function'?n.t():n.t)+(n.tn?'<div class="tx"></div>':'')+'</div>'});
  h+='</div>';
+ {const pl=PL.map(([c,t])=>{const l=LV.find(x=>CODES[x.id]===c);return l&&(D.v[l.id]||seen['L:'+l.id])?[l,t]:null}).filter(Boolean);
+ if(pl.length){h+='<div class="pg"><h2>Sobre outros lugares</h2>';pl.forEach(([l,t])=>{h+='<div class="nt" style="padding:4px 6px"><span class="ds">'+(l.name||l.id)+' — '+(l.sub||'')+'</span>'+t+'</div>'});h+='</div>'}}
  if(D.fin){h+='<div class="pg" style="min-height:220px"><div class="sm">última página escrita</div><div class="fl" style="margin-top:10px">eu finalmente terminei<br>eu final mente vou termina-</div><div class="pen"></div><div class="bl" style="right:12px;bottom:10px;top:auto"></div></div><div class="pg" style="min-height:120px"></div><div class="pg" style="min-height:120px"></div>'}
  h+='</div>';ov.innerHTML=h;
- ov.querySelectorAll('canvas[data-t]').forEach(c=>{try{drawFace(c.dataset.t,c)}catch(e){}});
+ ov.querySelectorAll('canvas[data-t]').forEach(c=>{try{drawFace(c.dataset.t,c)}catch(e){}});ov.querySelectorAll('canvas[data-p]').forEach(c=>{try{photo(c,c.dataset.p,c.dataset.s==='1')}catch(e){}});ov.querySelectorAll('canvas[data-m]').forEach(c=>{try{sketchMap(c,c.dataset.m)}catch(e){}});const tp=document.getElementById('djtp');if(tp)tp.onclick=tape;
  document.getElementById('djx').onclick=close}
 let dOpen=false,pv=null;
 function open(){if(dOpen||bPrev!==null||lvOpen)return;if(state!=='play'&&state!=='title')return;clearKeys();pv=state;if(state==='play')state='pause';dOpen=true;render();ov.style.display='block';ov.scrollTop=0}
