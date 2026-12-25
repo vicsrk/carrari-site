@@ -3295,13 +3295,16 @@ updatePlay=function(dt){_u(dt);try{if(!Q||state!=='play'||!L)return;const now=pe
 /* ---------- DIÁRIO DO EXPLORADOR ---------- */
 (function(){
 const K='bk_diary';let D={};try{D=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){D={}}
-if(!D.st)D.st=Date.now();D.v=D.v||{};D.c=D.c||{};D.q=D.q||{};D.t=D.t||0;D.d=D.d||0;
+if(!D.st)D.st=Date.now();D.v=D.v||{};D.c=D.c||{};D.fd=D.fd||{};D.lt=D.lt||{};D.ld=D.ld||{};D.dn=D.dn||{};D.q=D.q||{};D.t=D.t||0;D.d=D.d||0;
 let sv=0;function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}save();
 window.__dj=function(k){D.q[k]=(D.q[k]||0)+1;save()};
-const _ll=loadLevel;loadLevel=function(i){const r=_ll.apply(this,arguments);try{const l=LV[i];if(l){D.v[l.id]=(D.v[l.id]||0)+1;D.o=(D.o||[]).filter(x=>x!==l.id);D.o.push(l.id);if(D.o.length>30)D.o.shift();save()}}catch(e){}return r};
-const _cg=caught;caught=function(e){const r=_cg.apply(this,arguments);try{if(state==='dead'&&e&&e.type){D.c[e.type]=(D.c[e.type]||0)+1;D.d++;save()}}catch(x){}return r};
+const _ll=loadLevel;loadLevel=function(i){const r=_ll.apply(this,arguments);try{const l=LV[i];if(l){D.v[l.id]=(D.v[l.id]||0)+1;if(!D.fd[l.id])D.fd[l.id]=Date.now();D.o=(D.o||[]).filter(x=>x!==l.id);D.o.push(l.id);if(D.o.length>30)D.o.shift();save()}}catch(e){}return r};
+const _cg=caught;caught=function(e){const r=_cg.apply(this,arguments);try{if(state==='dead'&&e&&e.type){D.c[e.type]=(D.c[e.type]||0)+1;D.d++;if(L)D.ld[L.id]=(D.ld[L.id]||0)+1;save()}}catch(x){}return r};
 const _sf=startFall;startFall=function(){try{if(L&&L.id==='188'&&!D.fin){D.fin=Date.now();save()}}catch(e){}return _sf.apply(this,arguments)};
-const _up=updatePlay;updatePlay=function(dt){_up(dt);try{if(state==='play'){D.t+=dt;sv+=dt;if(sv>10){sv=0;save()}}}catch(e){}};
+const _up=updatePlay;updatePlay=function(dt){_up(dt);try{if(state==='play'){D.t+=dt;if(L)D.lt[L.id]=(D.lt[L.id]||0)+dt;sv+=dt;if(sv>10){sv=0;save()}}}catch(e){}};
+const _nx=nextLevel;nextLevel=function(){const id=L&&L.id,ok=state==='play';const r=_nx.apply(this,arguments);try{if(ok&&id){D.dn[id]=(D.dn[id]||0)+1;save()}}catch(e){}return r};
+const FLV=['O ar aqui é pesado.','Ouvi passos que não eram os meus.','A luz piscou duas vezes quando entrei.','Anotei a saída duas vezes e mesmo assim me perdi.','Não fiquei mais do que o necessário.','Tudo parecia igual, e eu sabia que não era.','Tive a impressão de que alguém andava atrás de mim, no mesmo ritmo.','O zumbido aqui muda de tom quando eu paro.'];
+let showAll=false;
 const st=document.createElement('style');st.textContent=`
 #dj,#dj *,.pany,.pany *{touch-action:pan-y;overscroll-behavior:contain}#dj .bx,.pany button{touch-action:manipulation}#dj{display:none;position:fixed;inset:0;z-index:60;background:rgba(10,6,2,.96);overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
 #dj .bk{max-width:640px;margin:0 auto;font-family:'Segoe Print','Bradley Hand','Comic Sans MS','Chalkboard SE',cursive;color:#2a1c10}
@@ -3406,6 +3409,21 @@ function render(){
  if(!vis.length)h+='<div class="sm">Nenhum ainda.</div>';
  vis.forEach(l=>{const n=D.v[l.id];h+='<div class="rw"><span>'+(l.name||l.id)+' <span class="ds">'+(l.sub||'')+'</span></span><span>'+(n?n+'x':'—')+'</span></div>'});
  h+='</div>';
+ {const ord=vis.slice().sort((a,b)=>(D.o||[]).indexOf(b.id)-(D.o||[]).indexOf(a.id));const lim=showAll?ord.length:12;
+  h+='<div class="pg"><h2>O que vivi em cada lugar</h2><div class="sm">As últimas fases primeiro.</div>';
+  ord.slice(0,lim).forEach(l=>{const n=D.v[l.id]||0,tt=D.lt[l.id]||0,d=D.ld[l.id]||0,dn=D.dn[l.id]||0;
+   const pr=PL.find(x=>CODES[l.id]===x[0]);const fr=rng('f'+l.id);
+   const mons=[...new Set((l.ents||[]).map(e=>e[0]))].filter(t=>NAMES[t]&&t!=='guide'&&t!=='moth');const sm=mons.filter(t=>seen[t]),hid=mons.length-sm.length;
+   let p='';
+   p+=n?'Entrei '+n+(n>1?' vezes':' vez')+(tt>=30?' e fiquei '+tm(tt):'')+'. ':'Já estive aqui, mas não anotei quando. ';
+   if(n)p+=d?'Me pegaram '+d+(d>1?' vezes':' vez')+' aqui. ':(tt>60?'Aqui ninguém me pegou. ':'');
+   if(n)p+=dn?'Consegui sair'+(dn>1?' '+dn+' vezes':'')+'. ':'Ainda não achei a saída. ';
+   if(l.need&&l.item)p+='Para abrir a porta precisei de '+l.need+' × '+l.item.toLowerCase()+'. ';
+   if(mons.length)p+=sm.length?'Por aqui vi: '+sm.map(t=>NAMES[t]).join(', ')+(hid?' e mais '+hid+' que não consegui ver':'')+'. ':'Sei que tem algo aqui, mas não vi nada. ';
+   p+=pr?pr[1]:FLV[Math.floor(fr()*FLV.length)];
+   h+='<div class="nt" style="padding:4px 6px"><span class="ds">'+(l.name||l.id)+' — '+(l.sub||'')+(D.fd[l.id]?' · '+fd(D.fd[l.id]):'')+'</span>'+p+'</div>'});
+  if(ord.length>12)h+='<button class="bx" id="djall" style="margin-top:8px">'+(showAll?'MOSTRAR MENOS':'MOSTRAR TODAS ('+ord.length+')')+'</button>';
+  h+='</div>'}
  const ms=BES.filter(m=>seen[m.t]);
  h+='<div class="pg"><h2>O que vi por aí</h2><div class="sm">Desenhei de memória. Só desenho o que consegui ver.</div><div class="mg" id="djm">';
  ms.forEach(m=>{const n=D.c[m.t]||0;h+='<div class="mn"><canvas data-t="'+m.t+'" width="160" height="120"></canvas>'+'<div style="max-height:34px;overflow:hidden">'+(NAMES[m.t]||m.n)+'</div><span style="opacity:.7">'+(n?'me pegou '+n+'x':'ainda não me pegou')+'</span></div>'});
@@ -3424,11 +3442,9 @@ function render(){
  h+='<div class="pg"><h2>Páginas soltas</h2>';
  NOTES.forEach(n=>{const ok=typeof n.a==='function'?n.a():n.a;if(!ok)return;h+='<div class="nt'+(n.tn?' tn':'')+'" style="position:relative;padding:4px 6px">'+(n.bl?'<div class="bl" style="right:-14px;top:-10px"></div>':'')+(n.d?'<span class="ds">'+n.d+'</span>':'')+(typeof n.t==='function'?n.t():n.t)+(n.tn?'<div class="tx"></div>':'')+'</div>'});
  h+='</div>';
- {const pl=PL.map(([c,t])=>{const l=LV.find(x=>CODES[x.id]===c);return l&&(D.v[l.id]||seen['L:'+l.id])?[l,t]:null}).filter(Boolean);
- if(pl.length){h+='<div class="pg"><h2>Sobre outros lugares</h2>';pl.forEach(([l,t])=>{h+='<div class="nt" style="padding:4px 6px"><span class="ds">'+(l.name||l.id)+' — '+(l.sub||'')+'</span>'+t+'</div>'});h+='</div>'}}
  if(D.fin){h+='<div class="pg" style="min-height:220px"><div class="sm">última página escrita</div><div class="fl" style="margin-top:10px">eu finalmente terminei<br>eu final mente vou termina-</div><div class="pen"></div><div class="bl" style="right:12px;bottom:10px;top:auto"></div></div><div class="pg" style="min-height:120px"></div><div class="pg" style="min-height:120px"></div>'}
  h+='</div>';ov.innerHTML=h;
- ov.querySelectorAll('canvas[data-t]').forEach(c=>{try{drawFace(c.dataset.t,c)}catch(e){}});ov.querySelectorAll('canvas[data-p]').forEach(c=>{try{photo(c,c.dataset.p,c.dataset.s==='1')}catch(e){}});ov.querySelectorAll('canvas[data-m]').forEach(c=>{try{sketchMap(c,c.dataset.m)}catch(e){}});const tp=document.getElementById('djtp');if(tp)tp.onclick=tape;
+ ov.querySelectorAll('canvas[data-t]').forEach(c=>{try{drawFace(c.dataset.t,c)}catch(e){}});ov.querySelectorAll('canvas[data-p]').forEach(c=>{try{photo(c,c.dataset.p,c.dataset.s==='1')}catch(e){}});ov.querySelectorAll('canvas[data-m]').forEach(c=>{try{sketchMap(c,c.dataset.m)}catch(e){}});const tp=document.getElementById('djtp');if(tp)tp.onclick=tape;const sa=document.getElementById('djall');if(sa)sa.onclick=()=>{const y=ov.scrollTop;showAll=!showAll;render();ov.scrollTop=y};
  document.getElementById('djx').onclick=close}
 let dOpen=false,pv=null;
 function open(){if(dOpen||bPrev!==null||lvOpen)return;if(state!=='play'&&state!=='title')return;clearKeys();pv=state;if(state==='play')state='pause';dOpen=true;render();ov.style.display='block';ov.scrollTop=0}
