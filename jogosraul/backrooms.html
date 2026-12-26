@@ -631,6 +631,7 @@ function humanoid(o){
   const arms=[limb(h*.42*(o.arm||1),.04,.028,m,-.21,h*.82,0),limb(h*.42*(o.arm||1),.04,.028,m,.21,h*.82,0)];
   const torso=cyl(.13,.11,h*.34,m);torso.position.y=h*.66;
   const head=sph(o.hr||.11,m,1,o.hy||1.15,1);head.position.y=h*.9+(o.hu||0);
+  const shb=cyl(.07,.07,.42,m);shb.rotation.z=Math.PI/2;shb.position.y=h*.8;g.add(shb);for(const sx of [-1,1]){const sj=sph(.058,m);sj.position.set(sx*.21,h*.82,0);g.add(sj)}
   g.add(...legs,...arms,torso,head);g.userData={legs,arms,head,h:o.h,al:o.arm||1,hr:o.hr||.11};
   if(o.grin){const gm=new THREE.MeshBasicMaterial({color:0xfff6d0});const gr=new THREE.Mesh(new THREE.TorusGeometry(.075,.012,6,16,Math.PI),gm);gr.rotation.z=Math.PI;gr.position.set(0,h*.9-.02,.1);const gr2=gr.clone();gr2.scale.set(1.15,.6,1);gr2.position.y-=.015;g.add(gr);
     for(const sx of [-1,1]){const e=sph(.017,gm);e.position.set(sx*.045,h*.9+.04,.105);g.add(e)}
