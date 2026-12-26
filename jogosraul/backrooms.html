@@ -3427,23 +3427,26 @@ const _u=updatePlay;
 updatePlay=function(dt){
  const r=_u.apply(this,arguments);
  try{
-  if(!window.ents||!dt)return r;
+  if(typeof ents==='undefined'||!ents||!dt)return r;
   for(const e of ents){
    const g=e&&e.g;if(!g||!g.visible)continue;const u=g.userData||{};
-   if(u.step||u.four||u.swim||u.limbs||u.segs||u.spl||u.puffs)continue;
+   if(e.type==='moth'||e.y!==0&&e.y!==undefined&&e.y>0)continue;if(u.step||u.four||u.swim||u.limbs||u.segs||u.spl||u.puffs)continue;
    if(e.__px===undefined){e.__px=e.x;e.__pz=e.z;e.__w=Math.random()*6;e.__a=0;g.rotation.order='YXZ'}
    let d=Math.hypot(e.x-e.__px,e.z-e.__pz);e.__px=e.x;e.__pz=e.z;if(d>1.5)d=0;
    const v=d/dt,h=u.h||1.8,tgt=v>.15?Math.min(1,.45+v*.2):0;
    e.__a+=(tgt-e.__a)*Math.min(1,dt*9);const a=e.__a;
    e.__w+=d*Math.PI/Math.max(.45,h*.3);const w=e.__w;
    const stun=e.stun>0;
+   let lead=0,wv=0;
+   if(!u.eye){const tg=g.rotation.y;if(e.__yw===undefined)e.__yw=tg;let df=Math.atan2(Math.sin(tg-e.__yw),Math.cos(tg-e.__yw));const st=df*Math.min(1,dt*5);e.__yw+=st;g.rotation.y=e.__yw;lead=Math.max(-.9,Math.min(.9,(df/Math.min(1,dt*8)-st)*.8));wv=Math.abs(st)/dt;
+    if(wv>.4&&d<.002){e.__a=Math.max(e.__a,Math.min(.5,wv*.2));e.__w+=wv*dt*.9}}
    if(u.legs&&u.legs.length>=2){
     const sw=.2+.55*a;
     u.legs.forEach((l,q)=>{const p=w+(q%2?Math.PI:0),s=Math.sin(p);l.rotation.x=s*sw;l.scale.y=1-.14*a*Math.max(0,Math.cos(p))});
     if(u.arms)u.arms.forEach((m,q)=>{m.rotation.x=Math.sin(w+(q%2?0:Math.PI))*(.1+.5*a)+Math.sin(performance.now()/900+q*2)*.03*(1-a)});
-    if(!stun){g.rotation.z=Math.sin(w)*.035*a;g.rotation.x=.1*a*Math.min(1,v/3.5)}
+    if(!stun){g.rotation.z=Math.sin(w)*.035*a-Math.sign(lead)*Math.min(.08,Math.abs(lead)*.1);g.rotation.x=.1*a*Math.min(1,v/3.5)}
     if(e.y===0)g.position.y=Math.abs(Math.sin(w))*.07*a*Math.min(1.4,h/1.8);
-    if(u.head){const hb=u.head.userData;if(hb.__r===undefined)hb.__r=u.head.rotation.x;u.head.rotation.x=hb.__r-.1*a+Math.sin(w*2)*.02*a}
+    if(u.head){const hb=u.head.userData;if(hb.__r===undefined){hb.__r=u.head.rotation.x;hb.__y=u.head.rotation.y}u.head.rotation.x=hb.__r-.1*a+Math.sin(w*2)*.02*a;u.head.rotation.y=hb.__y+lead}
    }else if(u.sp>.3&&!stun&&!u.eye){
     g.rotation.z=Math.sin(w)*.07*a;g.rotation.x=.06*a;if(e.y===0)g.position.y=Math.abs(Math.sin(w))*.05*a;
    }
