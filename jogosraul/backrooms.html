@@ -3420,6 +3420,37 @@ const anchor=document.getElementById('lgb')||document.getElementById('os');if(!a
 const b=document.createElement('button');b.id='svb';b.className=anchor.className;b.style.cssText=anchor.style.cssText;b.textContent='💾 CÓDIGO DE SALVAMENTO';b.onclick=open;anchor.parentNode.insertBefore(b,anchor.nextSibling);
 })();
 
+/* ---------- ANDAR NATURAL (todos os personagens) ---------- */
+(function(){
+const _u=updatePlay;
+updatePlay=function(dt){
+ const r=_u.apply(this,arguments);
+ try{
+  if(!window.ents||!dt)return r;
+  for(const e of ents){
+   const g=e&&e.g;if(!g||!g.visible)continue;const u=g.userData||{};
+   if(u.step||u.four||u.swim||u.limbs||u.segs||u.spl||u.puffs)continue;
+   if(e.__px===undefined){e.__px=e.x;e.__pz=e.z;e.__w=Math.random()*6;e.__a=0;g.rotation.order='YXZ'}
+   let d=Math.hypot(e.x-e.__px,e.z-e.__pz);e.__px=e.x;e.__pz=e.z;if(d>1.5)d=0;
+   const v=d/dt,h=u.h||1.8,tgt=v>.15?Math.min(1,.45+v*.2):0;
+   e.__a+=(tgt-e.__a)*Math.min(1,dt*9);const a=e.__a;
+   e.__w+=d*Math.PI/Math.max(.45,h*.3);const w=e.__w;
+   const stun=e.stun>0;
+   if(u.legs&&u.legs.length>=2){
+    const sw=.2+.55*a;
+    u.legs.forEach((l,q)=>{const p=w+(q%2?Math.PI:0),s=Math.sin(p);l.rotation.x=s*sw;l.scale.y=1-.14*a*Math.max(0,Math.cos(p))});
+    if(u.arms)u.arms.forEach((m,q)=>{m.rotation.x=Math.sin(w+(q%2?0:Math.PI))*(.1+.5*a)+Math.sin(performance.now()/900+q*2)*.03*(1-a)});
+    if(!stun){g.rotation.z=Math.sin(w)*.035*a;g.rotation.x=.1*a*Math.min(1,v/3.5)}
+    if(e.y===0)g.position.y=Math.abs(Math.sin(w))*.07*a*Math.min(1.4,h/1.8);
+    if(u.head){const hb=u.head.userData;if(hb.__r===undefined)hb.__r=u.head.rotation.x;u.head.rotation.x=hb.__r-.1*a+Math.sin(w*2)*.02*a}
+   }else if(u.sp>.3&&!stun&&!u.eye){
+    g.rotation.z=Math.sin(w)*.07*a;g.rotation.x=.06*a;if(e.y===0)g.position.y=Math.abs(Math.sin(w))*.05*a;
+   }
+  }
+ }catch(x){console.error('gait',x)}
+ return r};
+})();
+
 /* ---------- DIÁRIO DO EXPLORADOR ---------- */
 (function(){
 const K='bk_diary';let D={};try{D=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){D={}}
